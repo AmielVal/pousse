@@ -244,7 +244,7 @@ html.fete-nouvelan #accueil::after{background-image:radial-gradient(4px 8px at 8
 @keyframes breathe{0%,100%{transform:scale(1,1)}50%{transform:scale(1.018,1.032)}}
 @keyframes leaf{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
 .look{transform:translate(var(--ex,0px),var(--ey,0px));transition:transform .35s ease-out}
-#scene .hill{position:absolute;bottom:0;left:-6%;right:auto;width:112%;transition:transform .25s ease-out}
+#scene .hill{position:absolute;bottom:0;left:-6%;right:auto;width:112%;transition:transform .6s ease-out}
 #scene .h1{height:40%;transform:translate3d(calc(var(--px,0) * -6px),calc(var(--py,0) * -3px),0)}
 #scene .h2{height:30%;transform:translate3d(calc(var(--px,0) * -12px),calc(var(--py,0) * -5px),0)}
 #scene .h3{height:21%;transform:translate3d(calc(var(--px,0) * -20px),calc(var(--py,0) * -7px),0)}
@@ -917,7 +917,7 @@ function bravo(msg) { confettis(); danse(); vibrer([20, 40, 20]); toast(msg); }
 let bulleTimer = null;
 function poke(el) {
   el.classList.remove('poke'); void el.offsetWidth; el.classList.add('poke'); setTimeout(() => el.classList.remove('poke'), 750);
-  vibrer(15); demanderGyro();
+  vibrer(15);
   const now = new Date(), fe = fete(now), mo = moment(now);
   let pool = ['Hihi, ça chatouille !', 'Coucou Amiël ! 🌱', 'On fait une séance ensemble ?', 'Tu as bu de l’eau aujourd’hui ? 💧', 'Je pousse, je pousse…', 'Encore un câlin ?', 'Tu gères ! ✨', 'Raconte-moi ta journée !'];
   if (mo === 'nuit') pool = ['Chut… je dors 😴', 'Mmh… encore 5 minutes…', 'Va dormir toi aussi 🌙'];
@@ -1119,7 +1119,7 @@ $$('.sheet').forEach((s) => { s.hidden = true; });
 const acc = $('#accueil'); let y0 = null;
 acc.addEventListener('touchstart', (e) => { y0 = e.touches[0].clientY; }, {passive: true});
 acc.addEventListener('touchend', (e) => { if (y0 !== null && y0 - e.changedTouches[0].clientY > 25) versTuiles(); y0 = null; });
-acc.addEventListener('click', (e) => { demanderGyro(); if (e.target.closest('[data-poke]')) return; versTuiles(); });
+acc.addEventListener('click', (e) => { if (e.target.closest('[data-poke]')) return; versTuiles(); });
 acc.addEventListener('wheel', (e) => { if (e.deltaY > 8) versTuiles(); }, {passive: true});
 acc.addEventListener('keydown', (e) => { if (['Enter', ' ', 'ArrowDown'].includes(e.key)) { e.preventDefault(); versTuiles(); } });
 $$('[data-poke]').forEach((m) => m.addEventListener('click', (e) => { e.stopPropagation(); poke(m); }));
@@ -1203,18 +1203,23 @@ $('#setup-go').addEventListener('click', async () => {
 
 
 /* ---------- Regard qui suit le doigt & parallaxe ---------- */
-let lookT = null, gyro = false;
+let lookT = null;
 function parallaxe(x, y) { const s = $('#scene'); if (!s) return; s.style.setProperty('--px', Math.max(-1, Math.min(1, x)).toFixed(3)); s.style.setProperty('--py', Math.max(-1, Math.min(1, y)).toFixed(3)); }
 function regarder(e) {
   $$('[data-mascot]').forEach((m) => { const r = m.getBoundingClientRect(); if (!r.width) return; const dx = (e.clientX - (r.left + r.width / 2)) / r.width, dy = (e.clientY - (r.top + r.height * .55)) / r.height; m.style.setProperty('--ex', (Math.max(-1, Math.min(1, dx * 1.6)) * 4).toFixed(1) + 'px'); m.style.setProperty('--ey', (Math.max(-1, Math.min(1, dy * 1.6)) * 3).toFixed(1) + 'px'); });
-  if (!gyro) parallaxe(e.clientX / innerWidth * 2 - 1, e.clientY / innerHeight * 2 - 1);
-  clearTimeout(lookT); lookT = setTimeout(() => { $$('[data-mascot]').forEach((m) => { m.style.removeProperty('--ex'); m.style.removeProperty('--ey'); }); if (!gyro) parallaxe(0, 0); }, 2500);
+  parallaxe(e.clientX / innerWidth * 2 - 1, e.clientY / innerHeight * 2 - 1);
+  clearTimeout(lookT); lookT = setTimeout(() => { $$('[data-mascot]').forEach((m) => { m.style.removeProperty('--ex'); m.style.removeProperty('--ey'); }); }, 2500);
 }
 document.addEventListener('pointermove', regarder, {passive: true});
 document.addEventListener('pointerdown', regarder, {passive: true});
-window.addEventListener('deviceorientation', (e) => { if (e.gamma === null || e.gamma === undefined) return; gyro = true; parallaxe(e.gamma / 25, (e.beta - 50) / 25); });
-let gyroAsk = false;
-function demanderGyro() { if (gyroAsk) return; gyroAsk = true; try { if (window.DeviceOrientationEvent && typeof DeviceOrientationEvent.requestPermission === 'function') DeviceOrientationEvent.requestPermission().catch(() => {}); } catch (e) {} }
+// Dérive douce et automatique des collines (sans capteur, donc sans autorisation)
+let touche = 0;
+document.addEventListener('pointermove', () => { touche = Date.now(); }, {passive: true});
+function deriver(t) {
+  if (!document.hidden && !surTuiles && Date.now() - touche > 2500) parallaxe(Math.sin(t / 5200) * 0.6, Math.sin(t / 7300) * 0.3);
+  requestAnimationFrame(deriver);
+}
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) requestAnimationFrame(deriver);
 
 /* ---------- Bilan de l'année ---------- */
 const calme = (C) => Object.assign({}, C, {h: Object.assign({}, C.h, {baille: false})});
