@@ -282,6 +282,15 @@ html.fete-nouvelan #accueil::after{background-image:radial-gradient(4px 8px at 8
 .bl-btns button{border:0;border-radius:999px;padding:12px 18px;font-size:15px;font-weight:600;background:#fff;color:#2B2464;cursor:pointer}
 .bl-btns button.ghost{background:rgba(255,255,255,.18);color:#fff}
 .bl-nav{position:absolute;inset:0;display:flex;z-index:1}.bl-nav button{flex:1;background:none;border:0;cursor:pointer}
+
+/* barre d'invitation à glisser + sol sous la scène */
+#accueil>.hint{position:absolute!important;background:none!important;padding:14px 40px!important;bottom:calc(var(--sb) + 4px)!important;top:auto!important}
+.hint .barre{display:block;width:118px;height:5px;border-radius:3px;background:currentColor;opacity:.55}
+.clair .hint .barre{color:#1B1F24}.sombre .hint .barre{color:#fff}
+@media (prefers-reduced-motion:no-preference){.hint .barre{animation:barre 2.4s ease-in-out infinite}}
+@keyframes barre{0%,60%,100%{transform:translateY(0);opacity:.5}75%{transform:translateY(-7px);opacity:.85}}
+html:has(#accueil:not(.out)),html:has(#accueil:not(.out)) body{background:var(--sol,var(--bg))}
+#scene{bottom:-2px}
 </style>
 </head>
 <body>
@@ -292,7 +301,7 @@ html.fete-nouvelan #accueil::after{background-image:radial-gradient(4px 8px at 8
   <div class="mascot" data-mascot data-poke></div>
   <div class="name"><b>Pousse</b><span class="level" data-t="niveau"></span></div>
   <p class="bubble" data-t="message"></p>
-  <div class="hint" aria-hidden="true"><i>⌃</i>Glisse vers le haut · touche Pousse pour lui dire bonjour</div>
+  <div class="hint" aria-hidden="true"><span class="barre"></span></div>
 </section>
 
 <section class="screen" id="tuiles" aria-label="Tableau de bord">
@@ -835,6 +844,7 @@ function scene(C, now, fe) {
   const hill = (cls, top, fill, par) => { const s = svgEl('svg', {class: 'hill ' + cls, viewBox: '0 0 400 120', preserveAspectRatio: par}, sc); svgEl('path', {d: top + ' L420 130 L-20 130 Z', fill}, s); svgEl('path', {d: top, stroke: shade(fill, .25), 'stroke-width': 2, fill: 'none', 'vector-effect': 'non-scaling-stroke', opacity: .6}, s); if (neige) { svgEl('path', {d: top, stroke: '#F4F8FF', 'stroke-width': 9, fill: 'none', 'stroke-linecap': 'round', 'vector-effect': 'non-scaling-stroke'}, s); } return s; };
   hill('h1', 'M-20 72 Q60 26 130 50 T260 34 T420 50', P[0], 'none');
   hill('h2', 'M-20 60 Q90 26 200 46 T420 38', P[1], 'none');
+  document.documentElement.style.setProperty('--sol', P[2]);
   const gr = hill('h3', 'M-20 54 Q120 30 240 46 T420 40', P[2], 'xMidYMax slice');
   const rnd = (i, k) => { const x = Math.sin(i * 12.9898 + k * 78.233) * 43758.5453; return x - Math.floor(x); };
   for (let i = 0; i < 70; i++) { const x = 40 + rnd(i, 1) * 320, y = 58 + rnd(i, 2) * 58, hh = 4 + (y - 58) / 9; svgEl('path', {d: `M${x} ${y} q${(rnd(i, 3) - .5) * 4} ${-hh / 2} ${(rnd(i, 4) - .5) * 6} ${-hh}`, stroke: shade(P[2], rnd(i, 5) > .5 ? .22 : -.2), 'stroke-width': 1.3, fill: 'none', 'stroke-linecap': 'round'}, gr); }
