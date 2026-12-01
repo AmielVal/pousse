@@ -239,7 +239,7 @@ html.fete-nouvelan #accueil::after{background-image:radial-gradient(4px 8px at 8
 
 /* Pousse 3.0 : relief, parallaxe, bilan */
 @media (prefers-reduced-motion:no-preference){.breathe{animation:breathe 3.6s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}.leafsway{animation:leaf 3.4s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}.lucioles i{animation:luc 6s ease-in-out infinite}}
-@media (prefers-reduced-motion:no-preference){.wave{animation:wave 1.4s ease-in-out infinite;transform-box:fill-box;transform-origin:10% 95%}}
+@media (prefers-reduced-motion:no-preference){.wave{animation:wave 1.4s ease-in-out infinite;transform-box:fill-box;transform-origin:90% 95%}}
 @keyframes wave{0%,100%{transform:rotate(0)}50%{transform:rotate(-16deg)}}
 @keyframes breathe{0%,100%{transform:scale(1,1)}50%{transform:scale(1.018,1.032)}}
 @keyframes leaf{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
@@ -687,7 +687,23 @@ function pousse(el, C, o) {
   const dk = shade(col, -.2), lt = shade(col, .14), lt2 = shade(col, .3);
   const rimCol = o.ciel === 'nuit' ? '#A9BCFF' : o.ciel === 'soir' ? '#FFB06B' : shade(col, .6);
   const outer = svgEl('g', {transform: `translate(100 0) scale(${sx} 1) translate(-100 0)`}, svg);
-  [[82, -1], [118, 1]].forEach(([x, s]) => { svgEl('path', {d: `M${x} 172 L${x} 186`, stroke: dk, 'stroke-width': 13, 'stroke-linecap': 'round'}, outer); svgEl('path', {d: `M${x - 2} 174 L${x - 2} 185`, stroke: col, 'stroke-width': 5, 'stroke-linecap': 'round', opacity: .8}, outer); svgEl('ellipse', {cx: x + s * 5, cy: 191, rx: 14, ry: 6.5, fill: dk}, outer); svgEl('ellipse', {cx: x + s * 5 - 3, cy: 189, rx: 8, ry: 2.6, fill: lt2, opacity: .75}, outer); });
+  // (jambes et bras dessinés derrière le corps, pour qu'ils en sortent naturellement)
+  [[80, -1], [120, 1]].forEach(([x, s]) => {
+    svgEl('path', {d: `M${x} 170 L${x} 184`, stroke: dk, 'stroke-width': 22, 'stroke-linecap': 'round'}, outer);
+    svgEl('ellipse', {cx: x + s * 4, cy: 190, rx: 16, ry: 8.5, fill: dk}, outer);
+    svgEl('ellipse', {cx: x + s * 4 - 1, cy: 188.5, rx: 13, ry: 6, fill: col}, outer);
+    svgEl('ellipse', {cx: x + s * 4 - 4, cy: 186.5, rx: 6, ry: 2, fill: '#fff', opacity: .45}, outer);
+  });
+  const POSES = {bas: 'M54 126 Q40 136 39 151', triste: 'M54 130 Q45 144 47 158', haut: 'M54 122 Q38 112 33 96', flex: 'M54 128 L34 126 Q30 118 31 108'};
+  const pose = dort ? ['bas', 'bas'] : o.abdos ? ['flex', 'flex'] : lvl === 'ravi' ? ['haut', 'haut'] : lvl === 'content' ? ['bas', 'haut'] : lvl === 'triste' || lvl === 'bof' ? ['triste', 'triste'] : ['bas', 'bas'];
+  pose.forEach((p, i) => {
+    const a = svgEl('g', {class: i && p === 'haut' && lvl === 'content' && !dort ? 'wave' : ''}, svgEl('g', {transform: i ? 'translate(200 0) scale(-1 1)' : ''}, outer));
+    svgEl('path', {d: POSES[p], stroke: dk, 'stroke-width': 19, fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round'}, a);
+    svgEl('path', {d: POSES[p], stroke: col, 'stroke-width': 13, fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round'}, a);
+    if (p === 'flex') { svgEl('ellipse', {cx: 42, cy: 121, rx: 9, ry: 7, fill: col, stroke: dk, 'stroke-width': 3}, a); svgEl('ellipse', {cx: 40, cy: 119, rx: 3.5, ry: 2, fill: '#fff', opacity: .5}, a); }
+    const end = POSES[p].trim().split(/[ LQM]+/).filter(Boolean).slice(-2).map(Number);
+    svgEl('circle', {cx: end[0] - 1.5, cy: end[1] - 1.5, r: 2.6, fill: '#fff', opacity: .45}, a);
+  });
   const body = svgEl('g', {class: 'breathe'}, outer);
   svgEl('path', {d: BODY, fill: dk}, body);
   svgEl('path', {d: 'M96 68 C136 66 154 96 152 128 C150 158 128 172 98 172 C68 172 46 156 44 128 C42 98 60 70 96 68 Z', fill: col}, body);
@@ -697,20 +713,6 @@ function pousse(el, C, o) {
   svgEl('ellipse', {cx: 100, cy: 148, rx: 38, ry: 25, fill: '#fff', opacity: .3}, body);
   svgEl('ellipse', {cx: 70, cy: 88, rx: 16, ry: 9, fill: '#fff', opacity: .55, transform: 'rotate(-30 70 88)'}, body);
   svgEl('circle', {cx: 84, cy: 80, r: 3.5, fill: '#fff', opacity: .9}, body);
-  // Bras : la pose dépend de l'humeur
-  const POSES = {bas: [[46, 128], [32, 140], [36, 158]], triste: [[46, 130], [40, 148], [44, 163]], haut: [[46, 124], [28, 112], [28, 92]], flex: [[46, 128], [26, 128], [24, 106]]};
-  const pose = dort ? ['bas', 'bas'] : o.abdos ? ['flex', 'flex'] : lvl === 'ravi' ? ['haut', 'haut'] : lvl === 'content' ? ['bas', 'haut'] : lvl === 'triste' || lvl === 'bof' ? ['triste', 'triste'] : ['bas', 'bas'];
-  pose.forEach((p, i) => {
-    const pts = POSES[p].map(([x, y]) => [i ? 200 - x : x, y]);
-    const d = p === 'flex' ? `M${pts[0]} L${pts[1]} L${pts[2]}` : `M${pts[0]} Q${pts[1]} ${pts[2]}`;
-    const a = svgEl('g', {class: i && p === 'haut' && lvl === 'content' && !dort ? 'wave' : ''}, outer);
-    svgEl('path', {d, stroke: dk, 'stroke-width': 11, fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round'}, a);
-    svgEl('path', {d, stroke: col, 'stroke-width': 5, fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', transform: 'translate(-1 -1.5)', opacity: .85}, a);
-    if (p === 'flex') { const bx = (pts[0][0] + pts[1][0]) / 2; svgEl('ellipse', {cx: bx, cy: 121, rx: 8, ry: 6.5, fill: col}, a); svgEl('ellipse', {cx: bx - 2, cy: 119, rx: 3, ry: 2, fill: '#fff', opacity: .45}, a); }
-    const [hx, hy] = pts[2];
-    svgEl('circle', {cx: hx, cy: hy, r: 7, fill: col, stroke: dk, 'stroke-width': 1.5}, a);
-    svgEl('circle', {cx: hx - 2, cy: hy - 2.2, r: 2.4, fill: '#fff', opacity: .5}, a);
-  });
   if (o.abdos) { [[90, 140], [110, 140], [90, 153], [110, 153], [90, 166], [110, 166]].forEach(([x, y]) => svgEl('rect', {x: x - 8, y: y - 5, width: 16, height: 10, rx: 4, fill: 'none', stroke: '#000', 'stroke-opacity': .22, 'stroke-width': 2}, body)); }
   if (acc === 'echarpe' && !fe) { svgEl('path', {d: 'M50 146 Q100 160 150 146 L152 158 Q100 174 48 158 Z', fill: '#E2557A'}, svg); svgEl('path', {d: 'M128 160 L136 188 L148 186 L140 156 Z', fill: '#C93E64'}, svg); }
   if (acc === 'noeud') { svgEl('path', {d: 'M100 156 L84 147 L84 165 Z M100 156 L116 147 L116 165 Z', fill: '#8A5CF6'}, svg); svgEl('circle', {cx: 100, cy: 156, r: 4, fill: '#6B3FD6'}, svg); }
