@@ -450,6 +450,10 @@ html.fete-nouvelan #accueil::after{background-image:radial-gradient(4px 8px at 8
     <h3>Ton anniversaire 🎂</h3>
     <p class="sub">Pour que Pousse le fête avec toi.</p>
     <input class="in" type="date" id="anniv" style="max-width:220px">
+    <h3>Widgets 📱</h3>
+    <p class="sub">Pousse sur ton écran d’accueil : installe l’app gratuite <b>Scriptable</b>, puis copie ce code. Ton lien est déjà dedans.</p>
+    <button class="chip" id="copy-widget" style="align-self:flex-start">📋 Copier le code des widgets</button>
+    <textarea class="in" id="widget-code" readonly hidden style="height:110px;font:12px ui-monospace,monospace"></textarea>
     <h3>Données</h3>
     <p class="sub" id="maj-info"></p>
     <button class="chip" id="refresh" style="align-self:flex-start">🔄 Actualiser maintenant</button>
@@ -1096,6 +1100,7 @@ function versTuiles() {
 }
 function versAccueil() { fermer(); surTuiles = false; $('#accueil').classList.remove('out'); $('#tuiles').classList.remove('in'); $('#fab').classList.add('off'); }
 function ouvrir(nom) {
+  if (nom === 'reglages') prepWidget();
   if (nom === 'bilan') { ouvrirBilan(); return; }
   const sh = $('#fiche-' + nom); if (!sh) return;
   if (ouverte) fermer(true);
@@ -1294,6 +1299,24 @@ function fermerBilan() { if (BL) clearTimeout(BL.t); BL = null; $('#bilan').hidd
 $('#bl-prev').addEventListener('click', () => montrer(BL.i - 1));
 $('#bl-next').addEventListener('click', () => montrer(BL.i + 1));
 $('#bl-x').addEventListener('click', fermerBilan);
+
+
+/* ---------- Code des widgets (Scriptable) ---------- */
+let codeWidget = null;
+const avecLien = (t) => t.replace("'COLLE_ICI_TON_LIEN_POUSSE'", "'" + api() + "'");
+function prepWidget() { if (codeWidget || !api()) return; fetch('widget/Pousse-widgets.js', {cache: 'no-store'}).then((r) => r.text()).then((t) => { codeWidget = avecLien(t); }).catch(() => {}); }
+$('#copy-widget').addEventListener('click', async () => {
+  if (!api()) { toast('Connecte d’abord ton lien Pousse'); return; }
+  const ok = () => { toast('Code copié ✅ Colle-le dans Scriptable'); vibrer(20); };
+  try {
+    if (codeWidget) { await navigator.clipboard.writeText(codeWidget); ok(); return; }
+    const p = fetch('widget/Pousse-widgets.js', {cache: 'no-store'}).then((r) => r.text()).then((t) => { codeWidget = avecLien(t); return new Blob([codeWidget], {type: 'text/plain'}); });
+    await navigator.clipboard.write([new ClipboardItem({'text/plain': p})]); ok();
+  } catch (e) {
+    const ta = $('#widget-code');
+    if (codeWidget) { ta.value = codeWidget; ta.hidden = false; ta.focus(); ta.select(); toast('Sélectionne tout le texte et copie-le'); } else toast('Impossible de copier, réessaie dans un instant');
+  }
+});
 
 /* ---------- Démarrage ---------- */
 theme(store.get('pousse-theme', 'classique'), false);
