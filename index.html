@@ -177,16 +177,76 @@ h3{margin:8px 0 0;font-size:16px;font-weight:600}
 @keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
 @keyframes tw{0%,100%{opacity:.2;transform:scale(.6)}50%{opacity:1;transform:scale(1)}}
 @keyframes zz{0%{opacity:0;transform:translate(0,4px)}40%{opacity:.7}100%{opacity:0;transform:translate(6px,-10px)}}
+
+/* ---- Pousse 2.0 ---- */
+#accueil{background:none}
+#scene{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;transition:background 1s}
+#accueil>*:not(#scene){position:relative;z-index:1}
+#accueil .hint{position:absolute}
+.sky-aube #scene{background:linear-gradient(180deg,#FFB88C 0%,#FFDCC2 45%,#EAF1FF 100%)}
+.sky-jour #scene{background:linear-gradient(180deg,#7DBBFF 0%,#BFE0FF 50%,#EEF6FF 100%)}
+.sky-soir #scene{background:linear-gradient(180deg,#4B3F8F 0%,#C9667A 55%,#FFB57A 100%)}
+.sky-nuit #scene{background:linear-gradient(180deg,#070B1E 0%,#141C44 55%,#26336A 100%)}
+#scene .glow{position:absolute;left:50%;top:44%;width:120vmin;height:120vmin;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--mood) 55%,transparent) 0%,transparent 60%);opacity:.8}
+#scene svg{position:absolute;left:0;right:0;width:100%}
+#scene .sky-svg{top:0;height:60%}
+#scene .ground{bottom:0;height:26%}
+.clair{--fg:#1B1F24;--muted:#4A5160;--panel:rgba(255,255,255,.86);--line:rgba(0,0,0,.08)}
+.sombre{--fg:#F4F4F6;--muted:rgba(255,255,255,.78);--panel:rgba(18,20,32,.72);--line:rgba(255,255,255,.14)}
+#accueil{color:var(--fg)}
+.hint{background:var(--panel);border-radius:999px;padding:6px 14px;left:50%!important;right:auto!important;transform:translateX(-50%);flex-direction:row!important;gap:8px!important}
+.hint i{font-size:18px}
+.mascot{cursor:pointer;-webkit-user-select:none;user-select:none}
+.mascot.poke svg{animation:poke .7s cubic-bezier(.3,1.6,.5,1)!important}
+@keyframes poke{0%{transform:scale(1)}25%{transform:translateY(-22px) scale(.92,1.1)}55%{transform:translateY(0) scale(1.12,.88)}75%{transform:scale(.96,1.04)}100%{transform:scale(1)}}
+.mascot.dance svg{animation:dance .4s ease-in-out 4!important}
+@keyframes dance{0%,100%{transform:rotate(0)}25%{transform:rotate(-10deg) translateY(-6px)}75%{transform:rotate(10deg) translateY(-6px)}}
+.bill{animation:bill 3.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes bill{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-10px) rotate(8deg)}}
+.heart{animation:heart 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes heart{0%{opacity:0;transform:translateY(8px) scale(.6)}40%{opacity:1}100%{opacity:0;transform:translateY(-18px) scale(1)}}
+.bulb{animation:bulb 1.4s steps(1) infinite}
+.bulb:nth-child(2n){animation-delay:.7s}
+@keyframes bulb{0%{opacity:1}50%{opacity:.35}}
+.steam{animation:steam 2.2s ease-in-out infinite;transform-box:fill-box}
+@keyframes steam{0%{opacity:0;transform:translateY(4px)}50%{opacity:.7}100%{opacity:0;transform:translateY(-8px)}}
+html.fete-noel #accueil::after,html.fete-nouvelan #accueil::after{content:'';position:absolute;inset:0;pointer-events:none;z-index:0;background-image:radial-gradient(4px 4px at 8% 12%,#fff 50%,transparent 51%),radial-gradient(3px 3px at 28% 40%,#fff 50%,transparent 51%),radial-gradient(5px 5px at 52% 8%,#fff 50%,transparent 51%),radial-gradient(3px 3px at 70% 30%,#fff 50%,transparent 51%),radial-gradient(4px 4px at 88% 18%,#fff 50%,transparent 51%),radial-gradient(3px 3px at 40% 70%,#fff 50%,transparent 51%),radial-gradient(4px 4px at 92% 62%,#fff 50%,transparent 51%),radial-gradient(3px 3px at 15% 85%,#fff 50%,transparent 51%);background-size:360px 360px;opacity:.75;animation:fall 22s linear infinite}
+html.fete-nouvelan #accueil::after{background-image:radial-gradient(4px 8px at 8% 12%,#F2B84B 50%,transparent 51%),radial-gradient(5px 5px at 28% 40%,#E2557A 50%,transparent 51%),radial-gradient(4px 8px at 52% 8%,#4F7CFF 50%,transparent 51%),radial-gradient(5px 5px at 70% 30%,#5DC48A 50%,transparent 51%),radial-gradient(4px 8px at 88% 18%,#8A5CF6 50%,transparent 51%),radial-gradient(5px 5px at 40% 70%,#F07A2E 50%,transparent 51%)}
+.garland{position:absolute;top:calc(var(--st) + 4px);left:0;right:0;height:46px;z-index:2;pointer-events:none}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:40;overflow:hidden}
+#confetti i{position:absolute;top:-20px;width:9px;height:14px;border-radius:2px;animation:conf 2.4s cubic-bezier(.2,.6,.4,1) forwards}
+@keyframes conf{to{transform:translate(var(--dx),110vh) rotate(var(--r));opacity:.9}}
+.quick{display:flex;flex-wrap:wrap;gap:8px}
+.quick button{border:0;border-radius:16px;padding:12px 14px;background:color-mix(in srgb,var(--qc,#2FA66B) 18%,var(--panel));font-size:15px;font-weight:600;cursor:pointer;flex:1 1 140px;text-align:left}
+.quick button:active{transform:scale(.96)}
+.journal{display:grid;grid-template-columns:auto repeat(7,minmax(0,1fr));gap:5px;align-items:center}
+.journal .jl{font-size:11px;color:var(--muted);text-align:center}
+.journal .jw{font-size:11px;color:var(--muted);white-space:nowrap;padding-right:4px}
+.journal button{aspect-ratio:1;border:0;border-radius:8px;cursor:pointer;padding:0;min-width:0}
+.journal button.vide{background:var(--grid)}
+.journal button.auj{outline:2px solid var(--fg);outline-offset:1px}
+.legende{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--muted)}
+.legende i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.wardrobe{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:10px}
+.wardrobe button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 6px;border-radius:18px;border:2px solid transparent;background:var(--panel);cursor:pointer;font-size:13px}
+.wardrobe button span{font-size:30px}
+.wardrobe button small{color:var(--muted);font-size:11px}
+.wardrobe button[aria-pressed=true]{border-color:var(--fg)}
+.wardrobe button:disabled{opacity:.45;filter:grayscale(1);cursor:default}
+.weeks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.weeks li{display:flex;justify-content:space-between;gap:8px;font-size:13px;padding:8px 10px;border-radius:12px;background:var(--panel)}
+.weeks li b{font-weight:600}
 </style>
 </head>
 <body>
 <section class="screen" id="accueil" role="button" tabindex="0" aria-label="Touche ou glisse vers le haut pour ouvrir ton tableau de bord">
+  <div id="scene"></div>
   <p class="date" data-t="date"></p>
   <p class="hello" data-t="salut"></p>
-  <div class="mascot" data-mascot></div>
+  <div class="mascot" data-mascot data-poke></div>
   <div class="name"><b>Pousse</b><span class="level" data-t="niveau"></span></div>
   <p class="bubble" data-t="message"></p>
-  <div class="hint" aria-hidden="true"><i>⌃</i>Glisse vers le haut</div>
+  <div class="hint" aria-hidden="true"><i>⌃</i>Glisse vers le haut · touche Pousse pour lui dire bonjour</div>
 </section>
 
 <section class="screen" id="tuiles" aria-label="Tableau de bord">
@@ -221,6 +281,8 @@ h3{margin:8px 0 0;font-size:16px;font-weight:600}
     <p class="bubble" data-t="message"></p>
     <div class="meter"><div class="meter-t"><span>Humeur</span><span><b data-t="score"></b> / 100</span></div><div class="trk"><span class="pin" id="pin"></span></div></div>
     <ul class="reasons" id="raisons"></ul>
+    <p class="sub" id="extras"></p>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center"><button class="chip" data-open="journal">📖 Journal de Pousse</button><button class="chip" data-open="garderobe">👕 Garde-robe</button></div>
     <button class="chip" data-accueil>↩ Revenir à l’écran Pousse</button>
   </div></div>
 </section>
@@ -296,9 +358,40 @@ h3{margin:8px 0 0;font-size:16px;font-weight:600}
 <section class="sheet" id="fiche-ajout" style="--c:#2FA66B" aria-label="Noter rapidement">
   <div class="sh-h"><div class="grab"></div><div class="sh-t"><h2><span class="ico">➕</span>Noter rapidement</h2><button class="close" aria-label="Fermer">×</button></div></div>
   <div class="sh-b">
+    <p class="sub">En un geste :</p>
+    <div class="quick" id="quick">
+      <button data-q="sport30" style="--qc:#2FA66B">🏃 30 min de sport</button>
+      <button data-q="sport60" style="--qc:#2FA66B">💪 1 h de sport</button>
+      <button data-q="dodo7" style="--qc:#6C63FF">😴 Dormi 7 h</button>
+      <button data-q="dodo8" style="--qc:#6C63FF">🛌 Dormi 8 h</button>
+      <button data-q="poids" style="--qc:#E2557A">⚖️ Même poids qu’hier</button>
+      <button data-q="humeur4" style="--qc:#F2B84B">🙂 Bonne journée</button>
+    </div>
+    <p class="sub">Ou en détail :</p>
     <form class="form" id="f-sport-q"><p>🏃 Une séance</p><label>Date<input class="in" type="date" name="date" required data-today></label><label>Activité<select class="in" name="activite"><option>Course</option><option>Muscu</option><option>Vélo</option><option>Natation</option><option>Marche</option><option>Foot</option><option>Autre</option></select></label><label>Durée (min)<input class="in" type="number" name="duree" min="1" max="600" inputmode="numeric" required></label><button class="btn">OK</button></form>
     <form class="form" id="f-sante-q"><p>❤️ Ma journée</p><label>Date<input class="in" type="date" name="date" required data-today></label><label>Poids (kg)<input class="in" type="number" name="poids" min="20" max="300" step="0.1" inputmode="decimal"></label><label>Sommeil (h)<input class="in" type="number" name="sommeil" min="0" max="24" step="0.25" inputmode="decimal"></label><label>Humeur<select class="in" name="humeur"><option value="">—</option><option value="1">😞 1</option><option value="2">🙁 2</option><option value="3">😐 3</option><option value="4">🙂 4</option><option value="5">😄 5</option></select></label><button class="btn">OK</button></form>
     <form class="form" id="f-tache-q"><p>✅ Une tâche</p><label class="wide">Tâche<input class="in" name="titre" required maxlength="200" placeholder="Ex. : appeler le dentiste"></label><label>Pour le<input class="in" type="date" name="echeance"></label><button class="btn">OK</button></form>
+  </div>
+</section>
+
+<section class="sheet" id="fiche-journal" style="--c:#6C63FF" aria-label="Journal de Pousse">
+  <div class="sh-h"><div class="grab"></div><div class="sh-t"><h2><span class="ico">📖</span>Journal de Pousse</h2><button class="close" aria-label="Fermer">×</button></div></div>
+  <div class="sh-b">
+    <p class="sub">L’humeur de Pousse chaque jour, sur 8 semaines. Touche un jour pour le détail.</p>
+    <div class="journal" id="journal"></div>
+    <p class="cap" id="journal-cap"></p>
+    <div class="legende" id="legende"></div>
+    <h3>Semaine par semaine</h3>
+    <ul class="weeks" id="weeks"></ul>
+  </div>
+</section>
+
+<section class="sheet" id="fiche-garderobe" style="--c:#C9852C" aria-label="Garde-robe">
+  <div class="sh-h"><div class="grab"></div><div class="sh-t"><h2><span class="ico">👕</span>Garde-robe</h2><button class="close" aria-label="Fermer">×</button></div></div>
+  <div class="sh-b">
+    <div class="center"><div class="mascot" data-mascot data-poke style="width:min(46vw,180px)"></div></div>
+    <p class="sub">Débloque des accessoires en gagnant de l’XP, puis choisis celui que Pousse porte. Pendant les fêtes, sa tenue de fête passe avant le chapeau.</p>
+    <div class="wardrobe" id="wardrobe"></div>
   </div>
 </section>
 
@@ -307,6 +400,9 @@ h3{margin:8px 0 0;font-size:16px;font-weight:600}
   <div class="sh-b">
     <h3>Thème</h3>
     <div class="seg"><button data-theme="classique">Classique</button><button data-theme="verre">Verre fumé</button><button data-theme="saison">Saison</button></div>
+    <h3>Ton anniversaire 🎂</h3>
+    <p class="sub">Pour que Pousse le fête avec toi.</p>
+    <input class="in" type="date" id="anniv" style="max-width:220px">
     <h3>Données</h3>
     <p class="sub" id="maj-info"></p>
     <button class="chip" id="refresh" style="align-self:flex-start">🔄 Actualiser maintenant</button>
@@ -324,6 +420,7 @@ h3{margin:8px 0 0;font-size:16px;font-weight:600}
   <p class="sub" id="setup-msg"></p>
 </div>
 <div id="toast" role="status"></div>
+<div id="confetti" aria-hidden="true"></div>
 
 <script>
 'use strict';
@@ -339,15 +436,17 @@ const mk = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) 
 const svgEl = (tag, attrs, parent) => { const e = document.createElementNS('http://www.w3.org/2000/svg', tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.append(e); return e; };
 const lnk = (txt, url, cls) => { const ok = /^https:\/\//.test(url || ''); const e = mk(ok ? 'a' : 'span', cls, txt); if (ok) { e.href = url; e.target = '_blank'; e.rel = 'noopener'; } return e; };
 const weekKey = (s) => { const d = new Date(String(s) + 'T00:00:00'); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return key(d); };
-const daysAgo = (n) => { const d = new Date(); d.setDate(d.getDate() - n); return key(d); };
+const store = {get: (k, d) => { try { const v = localStorage.getItem(k); return v === null ? d : v; } catch (e) { return d; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} }};
 const OBJ_SPORT = 150;
 const MOOD = {Ravi: '#F2B84B', Content: '#5DC48A', 'Ça va': '#7CC6A4', Bof: '#8FB8DE', Triste: '#9AA5B1'};
+const NIVEAUX = ['Triste', 'Bof', 'Ça va', 'Content', 'Ravi'];
+const vibrer = (ms) => { try { if (navigator.vibrate) navigator.vibrate(ms); } catch (e) {} };
 
 /* ---------- Données ---------- */
 let S = {sport: [], sante: [], taches: [], objectifs: [], fin: {lignes: [], jours: []}, recap: [], agenda: [], mails: [], mails_fin: [], maj: null};
-try { const c = JSON.parse(localStorage.getItem('pousse-data') || 'null'); if (c) S = Object.assign(S, c); } catch (e) {}
-const api = () => { try { return localStorage.getItem('pousse-api') || ''; } catch (e) { return ''; } };
-const save = () => { try { localStorage.setItem('pousse-data', JSON.stringify(S)); } catch (e) {} };
+try { const c = JSON.parse(store.get('pousse-data', 'null')); if (c) S = Object.assign(S, c); } catch (e) {}
+const api = () => store.get('pousse-api', '');
+const save = () => store.set('pousse-data', JSON.stringify(S));
 let loading = false;
 async function charger(silent) {
   if (!api() || loading) return;
@@ -394,23 +493,29 @@ async function supprimer(table, id) {
   try { await envoyer(table, 'delete', id); save(); } catch (e) { S[table] = old; rendre(); toast('Pas supprimé : vérifie ta connexion'); }
 }
 
-/* ---------- Calculs ---------- */
-function calc() {
-  const sport = S.sport.map((r) => Object.assign({}, r, {duree_min: num(r.duree_min) || 0}));
-  const sante = S.sante.map((r) => Object.assign({}, r, {poids: num(r.poids), sommeil_h: num(r.sommeil_h), humeur: num(r.humeur)}));
+/* ---------- Calculs (à une date donnée) ---------- */
+function calc(ref) {
+  const now = ref || new Date();
+  const today = key(now);
+  const isToday = today === key(new Date());
+  const dA = (n) => { const d = new Date(now); d.setDate(d.getDate() - n); return key(d); };
+  const avg = (a) => a.reduce((x, y) => x + y, 0) / a.length;
+  const sport = S.sport.map((r) => Object.assign({}, r, {duree_min: num(r.duree_min) || 0})).filter((r) => r.date && r.date <= today);
+  const sante = S.sante.map((r) => Object.assign({}, r, {poids: num(r.poids), sommeil_h: num(r.sommeil_h), humeur: num(r.humeur)})).filter((r) => r.date && r.date <= today);
   const taches = S.taches.map((r) => Object.assign({}, r, {fait: r.fait === true || r.fait === 'true'}));
   const lignes = S.fin.lignes.map((l) => Object.assign({}, l, {valeur: num(l.valeur) || 0, investi: num(l.investi) || 0}));
-  const jours = S.fin.jours.map((j) => Object.assign({}, j, {de_cote: num(j.de_cote) || 0})).filter((j) => j.date).sort((a, b) => a.date.localeCompare(b.date));
-  const C = {sport, sante, taches, lignes, jours};
-  const f7 = daysAgo(6), today = key(new Date());
-  const s7 = sport.filter((r) => r.date >= f7 && r.date <= today);
+  const jours = S.fin.jours.map((j) => Object.assign({}, j, {de_cote: num(j.de_cote) || 0})).filter((j) => j.date && j.date <= today).sort((a, b) => a.date.localeCompare(b.date));
+  const C = {sport, sante, taches, lignes, jours, today};
+  C.vide = !sport.length && !sante.length && !jours.length;
+  const f7 = dA(6);
+  const s7 = sport.filter((r) => r.date >= f7);
   C.semaine = {seances: s7.length, minutes: s7.reduce((a, r) => a + r.duree_min, 0)};
-  C.jours14 = []; for (let i = 13; i >= 0; i--) { const k = daysAgo(i); C.jours14.push({jour: k, minutes: sport.filter((r) => r.date === k).reduce((a, r) => a + r.duree_min, 0)}); }
+  C.sportAuj = sport.some((r) => r.date === today);
+  C.jours14 = []; for (let i = 13; i >= 0; i--) { const k = dA(i); C.jours14.push({jour: k, minutes: sport.filter((r) => r.date === k).reduce((a, r) => a + r.duree_min, 0)}); }
   const ss = [...sante].sort((a, b) => String(a.date).localeCompare(String(b.date)));
   const pp = ss.filter((r) => r.poids > 0);
   const sl = ss.filter((r) => r.sommeil_h > 0 && r.date >= f7).map((r) => r.sommeil_h);
   const hu = ss.filter((r) => r.humeur > 0 && r.date >= f7).map((r) => r.humeur);
-  const avg = (a) => a.reduce((x, y) => x + y, 0) / a.length;
   C.poids = pp.length ? pp[pp.length - 1].poids : null;
   C.sommeil = sl.length ? Math.round(avg(sl) * 10) / 10 : null;
   const m = today.slice(0, 7);
@@ -419,7 +524,8 @@ function calc() {
   C.total = lignes.reduce((a, l) => a + l.valeur, 0);
   C.verse = lignes.reduce((a, l) => a + l.investi, 0);
   C.pv = lignes.filter((l) => l.type !== 'Épargne').reduce((a, l) => a + l.valeur - l.investi, 0);
-  C.ceMois = base ? Math.round((C.verse - base.de_cote) * 100) / 100 : null;
+  const verseRef = isToday ? C.verse : (jours.length ? jours[jours.length - 1].de_cote : null);
+  C.ceMois = base && verseRef !== null ? Math.round((verseRef - base.de_cote) * 100) / 100 : null;
   C.majFin = jours.length ? jours[jours.length - 1].date : null;
   const months = [...new Set(jours.map((j) => j.date.slice(0, 7)))];
   C.gains = months.map((mm) => { const b = jours.filter((j) => j.date.slice(0, 7) < mm), i = jours.filter((j) => j.date.slice(0, 7) === mm); const bs = b.length ? b[b.length - 1] : i[0]; return i[i.length - 1].de_cote - bs.de_cote; });
@@ -428,8 +534,8 @@ function calc() {
   if (C.ceMois !== null) { const v = C.ceMois; if (v >= 200) { ep = 25; epT = 'Beau mois d’épargne'; } else if (v >= 50) { ep = 15; epT = 'Tu mets de côté'; } else if (v > 0) { ep = 8; epT = 'Un peu de côté'; } else if (v === 0) { epT = 'Rien de côté ce mois-ci'; } else { ep = -15; epT = 'Épargne entamée'; } }
   const mn = C.semaine.minutes; let sp, spT;
   if (mn >= 150) { sp = 25; spT = 'Objectif sport atteint'; } else if (mn >= 60) { sp = 12; spT = 'Bonne semaine de sport'; } else if (mn > 0) { sp = 4; spT = 'Un peu de sport'; } else { sp = -15; spT = 'Pas de sport en 7 jours'; }
-  const p30 = pp.filter((r) => r.date >= daysAgo(30)); let po = 0, poT = 'Pas assez de pesées';
-  if (p30.length >= 2) { const d = p30[p30.length - 1].poids - p30[0].poids; if (d <= -0.3) { po = 12; poT = 'Poids en baisse'; } else if (d >= 0.5) { po = -8; poT = 'Poids en hausse'; } else { po = 3; poT = 'Poids stable'; } }
+  const p30 = pp.filter((r) => r.date >= dA(30)); let po = 0, poT = 'Pas assez de pesées'; C.dPoids = 0;
+  if (p30.length >= 2) { const d = p30[p30.length - 1].poids - p30[0].poids; C.dPoids = d; if (d <= -0.3) { po = 12; poT = 'Poids en baisse'; } else if (d >= 0.5) { po = -8; poT = 'Poids en hausse'; } else { po = 3; poT = 'Poids stable'; } }
   let so = 0, soT = 'Sommeil non noté', baille = false;
   if (sl.length) { const a = avg(sl); if (a >= 7) { so = 5; soT = 'Bien dormi'; } else if (a >= 6) { soT = 'Sommeil correct'; } else { so = -8; soT = 'Nuits trop courtes'; baille = true; } }
   let mo = 0, moT = 'Humeur non notée';
@@ -441,12 +547,12 @@ function calc() {
   C.h = {score, niveau, message: low[0] < 4 && niveau !== 'Ravi' ? baseMsg + ' ' + low[1] : baseMsg, baille, fane: score < 25,
     raisons: [['💶', epT, ep], ['🏃', spT, sp], ['⚖️', poT, po], ['😴', soT, so], ['🙂', moT, mo]]};
   // Progression
-  const weeks = {}; sport.forEach((r) => { if (r.date) weeks[weekKey(r.date)] = (weeks[weekKey(r.date)] || 0) + r.duree_min; });
+  const weeks = {}; sport.forEach((r) => { weeks[weekKey(r.date)] = (weeks[weekKey(r.date)] || 0) + r.duree_min; });
   const xp = Object.values(weeks).reduce((a, v) => a + (v >= 150 ? 3 : v >= 60 ? 2 : v > 0 ? 1 : 0), 0) + C.gains.reduce((a, g) => a + (g >= 200 ? 5 : g >= 50 ? 3 : 0), 0) + Math.floor(C.total / 1000) + Math.min(20, taches.filter((t) => t.fait).length);
   const st = [[0, 'Graine'], [5, 'Pousse'], [15, 'Bouton'], [30, 'Fleur'], [50, 'Arbuste']];
   let i = 0; st.forEach((s, n) => { if (xp >= s[0]) i = n; });
   C.p = {xp, stade: st[i][1], num: i + 1, debut: st[i][0], prochain: st[i + 1] ? st[i + 1][1] : null, suivant: st[i + 1] ? st[i + 1][0] : null};
-  // Séries
+  // Séries & badges
   const cur = new Date(weekKey(today) + 'T00:00:00'); if ((weeks[key(cur)] || 0) < 60) cur.setDate(cur.getDate() - 7);
   let sw = 0; while ((weeks[key(cur)] || 0) >= 60) { sw++; cur.setDate(cur.getDate() - 7); }
   let n = C.gains.length - 1; if (n >= 0 && C.gains[n] <= 0) n--; let em = 0; while (n >= 0 && C.gains[n] > 0) { em++; n--; }
@@ -465,31 +571,93 @@ function calc() {
     ['📏', 'Première pesée', 'Note ton poids une fois', pp.length > 0],
     ['😴', 'Gros dormeur', '7 h de moyenne sur 7 jours', sleepOk],
     ['✅', 'Efficace', Math.min(done, 10) + '/10 tâches terminées', done >= 10]];
-  // Objectifs
   let rythme = null;
   if (jours.length >= 2) { const dd = (new Date(jours[jours.length - 1].date) - new Date(jours[0].date)) / 864e5; if (dd >= 20) rythme = (jours[jours.length - 1].de_cote - jours[0].de_cote) / dd * 30.4; }
   C.objectifs = S.objectifs.filter((o) => num(o.montant) > 0).map((o) => { const mt = num(o.montant), reste = Math.max(0, mt - C.total); let eta = null; if (!reste) eta = 'atteint'; else if (rythme > 0) { const d = new Date(); d.setMonth(d.getMonth() + Math.ceil(reste / rythme)); eta = d.toLocaleDateString('fr-BE', {month: 'long', year: 'numeric'}); } return {id: o.id, nom: o.nom || 'Objectif', montant: mt, part: Math.min(1, C.total / mt), eta}; });
   return C;
 }
 
-/* ---------- Pousse ---------- */
+/* ---------- Fêtes, moments, garde-robe ---------- */
+function paques(y) { const a = y % 19, b = Math.floor(y / 100), c = y % 100, d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3), h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451), mo = Math.floor((h + l - 7 * m + 114) / 31), da = ((h + l - 7 * m + 114) % 31) + 1; return new Date(y, mo - 1, da); }
+function fete(d) {
+  const m = d.getMonth() + 1, j = d.getDate();
+  const an = store.get('pousse-anniv', '');
+  if (an && an.slice(5) === pad(m) + '-' + pad(j)) return 'anniv';
+  if ((m === 12 && j === 31) || (m === 1 && j === 1)) return 'nouvelan';
+  if (m === 12 && j <= 26) return 'noel';
+  if (m === 2 && j >= 12 && j <= 14) return 'valentin';
+  if (Math.abs((d - paques(d.getFullYear())) / 864e5) <= 3) return 'paques';
+  if ((m === 10 && j >= 25) || (m === 11 && j === 1)) return 'halloween';
+  return null;
+}
+const FETE_TXT = {anniv: 'Joyeux anniversaire Amiël ! 🎂🎉', nouvelan: 'Bonne année ! 🥳 On fait de grandes choses cette année ?', noel: 'Ho ho ho ! 🎅 Joyeuses fêtes !', valentin: 'Je t’aime fort, tu sais ? 💕', paques: 'Joyeuses Pâques ! 🐰🥚', halloween: 'Bouh ! 🎃 Même pas peur.'};
+function moment(d) { const h = d.getHours(); return h >= 23 || h < 7 ? 'nuit' : h < 10 ? 'matin' : h < 18 ? 'jour' : 'soir'; }
+function ciel(d) { const h = d.getHours() + d.getMinutes() / 60; return h >= 6 && h < 9 ? 'aube' : h >= 9 && h < 17 ? 'jour' : h >= 17 && h < 20 ? 'soir' : 'nuit'; }
+const GARDE = [
+  {id: 'aucun', nom: 'Rien', e: '🌱', xp: 0},
+  {id: 'casquette', nom: 'Casquette', e: '🧢', xp: 5},
+  {id: 'echarpe', nom: 'Écharpe', e: '🧣', xp: 10},
+  {id: 'noeud', nom: 'Nœud pap', e: '🎀', xp: 15},
+  {id: 'lunettes', nom: 'Lunettes', e: '👓', xp: 20},
+  {id: 'couronne', nom: 'Couronne', e: '👑', xp: 30},
+  {id: 'fleur', nom: 'Fleur à l’oreille', e: '🌺', xp: 40}];
+
+/* ---------- Dessin de Pousse ---------- */
 function pousse(el, C, o) {
   const niveau = C.h.niveau, lvl = {Ravi: 'ravi', Content: 'content', 'Ça va': 'ok', Bof: 'bof', Triste: 'triste'}[niveau];
   const fane = C.h.fane, stade = C.p.stade, ink = '#2B2B33';
   const col = fane ? MOOD.Triste : MOOD[niveau];
   const leafA = fane ? '#B59A5A' : '#57B36A', leafB = fane ? '#C9AE6A' : '#6CC77E', stem = fane ? '#8C7A48' : '#3E8E4E';
-  el.className = el.className.replace(/\bm-\w+/g, '').trim() + ' m-' + lvl;
-  const svg = svgEl('svg', {viewBox: '0 0 200 200', 'aria-hidden': 'true'});
+  const dort = o.moment === 'nuit';
+  const fe = o.fete;
+  const acc = o.acc || 'aucun';
+  const chapeauFete = ['noel', 'nouvelan', 'anniv'].includes(fe);
+  el.classList.remove('m-ravi', 'm-content', 'm-ok', 'm-bof', 'm-triste'); el.classList.add('m-' + lvl);
+  const svg = svgEl('svg', {viewBox: '-10 0 220 200', 'aria-hidden': 'true'});
   svgEl('ellipse', {cx: 100, cy: 186, rx: 52, ry: 7, fill: '#000', opacity: .12}, svg);
-  svgEl('path', {d: 'M100 66 C146 66 166 98 164 132 C162 166 134 182 100 182 C66 182 38 166 36 132 C34 98 54 66 100 66 Z', fill: col}, svg);
-  svgEl('ellipse', {cx: 100, cy: 146, rx: 40, ry: 28, fill: '#fff', opacity: .28}, svg);
-  svgEl('ellipse', {cx: 72, cy: 86, rx: 14, ry: 8, fill: '#fff', opacity: .35, transform: 'rotate(-30 72 86)'}, svg);
-  [76, 124].forEach((x) => svgEl('ellipse', {cx: x, cy: 181, rx: 15, ry: 7, fill: col, stroke: '#000', 'stroke-opacity': .15}, svg));
-  if (o.hiver) {
+  // Accessoires posés à côté
+  if (o.matin && !dort) { const g = svgEl('g', {}, svg); svgEl('rect', {x: 160, y: 158, width: 22, height: 24, rx: 4, fill: '#F4F1EC', stroke: '#8B5E3C', 'stroke-width': 2}, g); svgEl('path', {d: 'M182 164 Q192 170 182 176', stroke: '#8B5E3C', 'stroke-width': 3, fill: 'none'}, g); svgEl('rect', {x: 162, y: 160, width: 18, height: 5, fill: '#6B4226'}, g); [165, 172].forEach((x) => svgEl('path', {class: 'steam', d: `M${x} 152 q-4 -6 0 -12`, stroke: '#aaa', 'stroke-width': 2, fill: 'none'}, g)); }
+  if (fe === 'anniv') { const g = svgEl('g', {}, svg); svgEl('rect', {x: 152, y: 160, width: 40, height: 22, rx: 4, fill: '#FFC2D1'}, g); svgEl('rect', {x: 152, y: 160, width: 40, height: 6, rx: 3, fill: '#fff'}, g); [162, 172, 182].forEach((x) => { svgEl('rect', {x: x - 1.5, y: 148, width: 3, height: 12, fill: '#6CA7FF'}, g); svgEl('ellipse', {class: 'bulb', cx: x, cy: 145, rx: 2.5, ry: 4, fill: '#FFB020'}, g); }); }
+  if (fe === 'halloween') { const g = svgEl('g', {}, svg); svgEl('ellipse', {cx: 172, cy: 170, rx: 18, ry: 14, fill: '#F07A2E'}, g); svgEl('path', {d: 'M172 156 l2 -7', stroke: '#3E8E4E', 'stroke-width': 3}, g); svgEl('path', {d: 'M164 166 l4 -4 l2 4 Z M176 166 l4 -4 l2 4 Z M164 174 q8 5 16 0', fill: '#3A2200', stroke: '#3A2200', 'stroke-width': 1.5}, g); }
+  if (fe === 'noel') { const g = svgEl('g', {}, svg); svgEl('rect', {x: 4, y: 166, width: 8, height: 14, fill: '#8B5E3C'}, g); svgEl('path', {d: 'M8 112 L-8 140 L0 140 L-12 160 L-2 160 L-14 172 L30 172 L18 160 L28 160 L16 140 L24 140 Z', fill: '#2F8F4E'}, g); svgEl('path', {d: 'M8 106 l2.5 5 5.5 .8 -4 3.9 1 5.5 -5 -2.6 -5 2.6 1 -5.5 -4 -3.9 5.5 -.8 Z', fill: '#FFD24A'}, g); [[2, 138, '#E2557A'], [14, 150, '#4F7CFF'], [-2, 160, '#FFD24A'], [20, 165, '#E2557A']].forEach(([x, y, c]) => svgEl('circle', {class: 'bulb', cx: x, cy: y, r: 3, fill: c}, g)); }
+  if (!o.matin && !fe && C.ceMois !== null && C.ceMois > 0 && C.ceMois < 200) { const g = svgEl('g', {}, svg); svgEl('circle', {cx: 170, cy: 172, r: 9, fill: '#F2B84B', stroke: '#C98E1E', 'stroke-width': 2}, g); svgEl('text', {x: 170, y: 176, 'text-anchor': 'middle', 'font-size': 10, 'font-weight': 700, fill: '#8A5A00'}, g).textContent = '€'; }
+  if (fe === 'paques') { [[52, 70, -18], [148, 70, 18]].forEach(([x, y, r]) => { svgEl('ellipse', {cx: x, cy: y - 16, rx: 10, ry: 26, fill: '#fff', stroke: '#ddd', transform: `rotate(${r} ${x} ${y})`}, svg); svgEl('ellipse', {cx: x, cy: y - 16, rx: 5, ry: 18, fill: '#FFC2D1', transform: `rotate(${r} ${x} ${y})`}, svg); }); }
+  // Corps (s'arrondit ou s'affine avec le poids, en douceur)
+  const sx = C.dPoids >= 0.5 ? Math.min(1.12, 1.04 + C.dPoids * 0.02) : C.dPoids <= -0.3 ? Math.max(0.93, 0.98 + C.dPoids * 0.01) : 1;
+  const body = svgEl('g', {transform: `translate(100 0) scale(${sx} 1) translate(-100 0)`}, svg);
+  svgEl('path', {d: 'M100 66 C146 66 166 98 164 132 C162 166 134 182 100 182 C66 182 38 166 36 132 C34 98 54 66 100 66 Z', fill: col}, body);
+  svgEl('ellipse', {cx: 100, cy: 146, rx: 40, ry: 28, fill: '#fff', opacity: .28}, body);
+  svgEl('ellipse', {cx: 72, cy: 86, rx: 14, ry: 8, fill: '#fff', opacity: .35, transform: 'rotate(-30 72 86)'}, body);
+  [76, 124].forEach((x) => svgEl('ellipse', {cx: x, cy: 181, rx: 15, ry: 7, fill: col, stroke: '#000', 'stroke-opacity': .15}, body));
+  if (o.abdos) { [[90, 140], [110, 140], [90, 153], [110, 153], [90, 166], [110, 166]].forEach(([x, y]) => svgEl('rect', {x: x - 8, y: y - 5, width: 16, height: 10, rx: 4, fill: 'none', stroke: '#000', 'stroke-opacity': .22, 'stroke-width': 2}, body)); }
+  if (acc === 'echarpe' && !fe) { svgEl('path', {d: 'M50 146 Q100 160 150 146 L152 158 Q100 174 48 158 Z', fill: '#E2557A'}, svg); svgEl('path', {d: 'M128 160 L136 188 L148 186 L140 156 Z', fill: '#C93E64'}, svg); }
+  if (acc === 'noeud') { svgEl('path', {d: 'M100 156 L84 147 L84 165 Z M100 156 L116 147 L116 165 Z', fill: '#8A5CF6'}, svg); svgEl('circle', {cx: 100, cy: 156, r: 4, fill: '#6B3FD6'}, svg); }
+  // Chapeaux
+  const hiver = o.hiver && !chapeauFete;
+  if (fe === 'noel') {
+    svgEl('path', {d: 'M48 100 C52 66 96 52 132 62 C150 66 168 74 178 92 L170 100 Z', fill: '#D93A3A'}, svg);
+    svgEl('circle', {cx: 180, cy: 96, r: 9, fill: '#fff'}, svg);
+    svgEl('rect', {x: 42, y: 92, width: 116, height: 15, rx: 7.5, fill: '#fff'}, svg);
+  } else if (fe === 'nouvelan' || fe === 'anniv') {
+    svgEl('path', {d: 'M118 70 L140 22 L158 80 Z', fill: fe === 'anniv' ? '#4F7CFF' : '#8A5CF6'}, svg);
+    svgEl('path', {d: 'M126 54 L148 52 M122 64 L152 64', stroke: '#FFD24A', 'stroke-width': 4}, svg);
+    svgEl('circle', {cx: 140, cy: 20, r: 6, fill: '#FFD24A'}, svg);
+  } else if (o.bonnetNuit) {
+    svgEl('path', {d: 'M50 100 C50 62 140 54 150 96 C160 80 176 92 182 110 L150 100 Z', fill: '#6C7BD9'}, svg);
+    svgEl('circle', {cx: 184, cy: 112, r: 8, fill: '#fff'}, svg);
+    svgEl('rect', {x: 46, y: 92, width: 108, height: 13, rx: 6.5, fill: '#E8EBFF'}, svg);
+  } else if (acc === 'casquette') {
+    svgEl('path', {d: 'M50 98 C50 62 150 62 150 98 Z', fill: '#4F7CFF'}, svg);
+    svgEl('path', {d: 'M140 94 Q178 92 186 104 L142 104 Z', fill: '#3A5FD9'}, svg);
+  } else if (acc === 'couronne') {
+    svgEl('path', {d: 'M66 76 L72 50 L86 66 L100 44 L114 66 L128 50 L134 76 Z', fill: '#FFD24A', stroke: '#C98E1E', 'stroke-width': 2}, svg);
+    [[86, 66], [100, 52], [114, 66]].forEach(([x, y]) => svgEl('circle', {cx: x, cy: y + 6, r: 3, fill: '#E2557A'}, svg));
+  } else if (hiver) {
     svgEl('path', {d: 'M46 102 C44 56 156 56 154 102 Z', fill: '#D94B4B'}, svg);
-    svgEl('path', {d: 'M60 66 L68 100 M84 60 L88 100 M116 60 L112 100 M140 66 L132 100', stroke: '#B83A3A', 'stroke-width': 3, opacity: .6}, svg);
     svgEl('rect', {x: 42, y: 92, width: 116, height: 15, rx: 7.5, fill: '#F4F4F4'}, svg);
   }
+  if (acc === 'fleur') { [0, 72, 144, 216, 288].forEach((a) => svgEl('circle', {cx: 150 + 7 * Math.cos(a * Math.PI / 180), cy: 92 + 7 * Math.sin(a * Math.PI / 180), r: 6, fill: '#FF7FA8'}, svg)); svgEl('circle', {cx: 150, cy: 92, r: 4, fill: '#FFE08A'}, svg); }
+  // Pousse sur la tête
   const droop = lvl === 'triste' ? 38 : lvl === 'bof' ? 20 : 0;
   const g = svgEl('g', {transform: 'rotate(' + (stade === 'Arbuste' ? droop / 2 : droop) + ' 100 70)'}, svg);
   if (stade === 'Arbuste') {
@@ -506,29 +674,78 @@ function pousse(el, C, o) {
     if (stade === 'Bouton') { svgEl('ellipse', {cx: 100, cy: 34, rx: 6.5, ry: 10, fill: fane ? '#C9A27A' : '#FF8FA3'}, g); svgEl('path', {d: 'M93 40 Q100 32 107 40', stroke: stem, 'stroke-width': 3, fill: 'none'}, g); }
     if (stade === 'Fleur') { [0, 72, 144, 216, 288].forEach((a) => svgEl('circle', {cx: 100 + 8 * Math.cos(a * Math.PI / 180), cy: 34 + 8 * Math.sin(a * Math.PI / 180), r: 6.5, fill: fane ? '#C9A27A' : '#FF8FA3'}, g)); svgEl('circle', {cx: 100, cy: 34, r: 5, fill: '#FFE08A'}, g); }
   }
-  if (lvl !== 'triste') [70, 130].forEach((x) => svgEl('ellipse', {cx: x, cy: 130, rx: 10, ry: 6, fill: '#FF8FA3', opacity: lvl === 'bof' ? .25 : .55}, svg));
-  if (lvl === 'ravi') {
-    svgEl('path', {d: 'M74 116 Q82 104 90 116', stroke: ink, 'stroke-width': 5, fill: 'none', 'stroke-linecap': 'round'}, svg);
-    svgEl('path', {d: 'M110 116 Q118 104 126 116', stroke: ink, 'stroke-width': 5, fill: 'none', 'stroke-linecap': 'round'}, svg);
-    svgEl('path', {d: 'M82 132 Q100 160 118 132 Z', fill: ink}, svg);
-    svgEl('path', {d: 'M90 143 Q100 154 110 143 Q100 139 90 143 Z', fill: '#FF6F8B'}, svg);
-    [[34, 70], [166, 64], [172, 114], [26, 118]].forEach(([x, y]) => svgEl('path', {class: 'spark', d: `M${x} ${y - 8} L${x + 2.5} ${y - 2.5} L${x + 8} ${y} L${x + 2.5} ${y + 2.5} L${x} ${y + 8} L${x - 2.5} ${y + 2.5} L${x - 8} ${y} L${x - 2.5} ${y - 2.5} Z`, fill: '#F2B84B'}, svg));
+  // Bandeau de sport
+  if (o.abdos && !fe && !o.bonnetNuit && acc !== 'casquette' && !hiver) { svgEl('rect', {x: 44, y: 94, width: 112, height: 11, rx: 5.5, fill: '#E2557A'}, svg); svgEl('path', {d: 'M150 98 l16 -6 l-2 12 Z', fill: '#C93E64'}, svg); }
+  // Visage
+  if (lvl !== 'triste') [70, 130].forEach((x) => svgEl('ellipse', {cx: x, cy: 132, rx: 10, ry: 6, fill: '#FF8FA3', opacity: lvl === 'bof' ? .25 : .55}, svg));
+  if (dort) {
+    [82, 118].forEach((x) => svgEl('path', {d: `M${x - 8} 117 Q${x} 123 ${x + 8} 117`, stroke: ink, 'stroke-width': 4, fill: 'none', 'stroke-linecap': 'round'}, svg));
+    svgEl('ellipse', {cx: 100, cy: 142, rx: 5, ry: 4, fill: ink, opacity: .8}, svg);
+  } else if (lvl === 'ravi') {
+    svgEl('path', {d: 'M74 118 Q82 106 90 118', stroke: ink, 'stroke-width': 5, fill: 'none', 'stroke-linecap': 'round'}, svg);
+    svgEl('path', {d: 'M110 118 Q118 106 126 118', stroke: ink, 'stroke-width': 5, fill: 'none', 'stroke-linecap': 'round'}, svg);
+    svgEl('path', {d: 'M82 134 Q100 162 118 134 Z', fill: ink}, svg);
+    svgEl('path', {d: 'M90 145 Q100 156 110 145 Q100 141 90 145 Z', fill: '#FF6F8B'}, svg);
   } else {
     const eyes = svgEl('g', {class: 'blink'}, svg);
-    const ry = lvl === 'bof' || C.h.baille ? 4 : 8, ey = lvl === 'triste' ? 118 : 115;
+    const ry = lvl === 'bof' || C.h.baille ? 4 : 8, ey = lvl === 'triste' ? 120 : 117;
     [82, 118].forEach((x) => { svgEl('ellipse', {cx: x, cy: ey, rx: 7, ry, fill: ink}, eyes); if (ry > 4) svgEl('circle', {cx: x + 2.5, cy: ey - 3, r: 2.5, fill: '#fff'}, eyes); });
-    if (lvl === 'bof') { svgEl('path', {d: 'M73 107 L91 109', stroke: ink, 'stroke-width': 3, 'stroke-linecap': 'round'}, svg); svgEl('path', {d: 'M109 109 L127 107', stroke: ink, 'stroke-width': 3, 'stroke-linecap': 'round'}, svg); }
-    if (lvl === 'triste') { svgEl('path', {d: 'M72 109 L90 103', stroke: ink, 'stroke-width': 3, 'stroke-linecap': 'round'}, svg); svgEl('path', {d: 'M110 103 L128 109', stroke: ink, 'stroke-width': 3, 'stroke-linecap': 'round'}, svg); svgEl('path', {d: 'M124 128 Q129 138 124 142 Q119 138 124 128 Z', fill: '#6EC1FF'}, svg); }
-    if (o.ete && lvl !== 'triste') { svgEl('rect', {x: 69, y: 106, width: 26, height: 17, rx: 7, fill: '#1F1F24'}, svg); svgEl('rect', {x: 105, y: 106, width: 26, height: 17, rx: 7, fill: '#1F1F24'}, svg); svgEl('path', {d: 'M95 112 L105 112', stroke: '#1F1F24', 'stroke-width': 3}, svg); }
-    const mouth = C.h.baille && lvl !== 'triste' ? null : {content: 'M84 134 Q100 152 116 134', ok: 'M88 138 Q100 146 112 138', bof: 'M90 142 Q100 139 110 142', triste: 'M86 148 Q100 134 114 148'}[lvl];
+    if (C.h.baille) [82, 118].forEach((x) => svgEl('path', {d: `M${x - 7} ${ey + 8} Q${x} ${ey + 12} ${x + 7} ${ey + 8}`, stroke: '#6B5B95', 'stroke-width': 2, fill: 'none', opacity: .6}, svg));
+    if (lvl === 'bof') { svgEl('path', {d: 'M73 109 L91 111', stroke: ink, 'stroke-width': 3, 'stroke-linecap': 'round'}, svg); svgEl('path', {d: 'M109 111 L127 109', stroke: ink, 'stroke-width': 3, 'stroke-linecap': 'round'}, svg); }
+    if (lvl === 'triste') { svgEl('path', {d: 'M72 111 L90 105', stroke: ink, 'stroke-width': 3, 'stroke-linecap': 'round'}, svg); svgEl('path', {d: 'M110 105 L128 111', stroke: ink, 'stroke-width': 3, 'stroke-linecap': 'round'}, svg); svgEl('path', {d: 'M124 130 Q129 140 124 144 Q119 140 124 130 Z', fill: '#6EC1FF'}, svg); }
+    const mouth = C.h.baille && lvl !== 'triste' ? null : {content: 'M84 136 Q100 154 116 136', ok: 'M88 140 Q100 148 112 140', bof: 'M90 144 Q100 141 110 144', triste: 'M86 150 Q100 136 114 150'}[lvl];
     if (mouth) svgEl('path', {d: mouth, stroke: ink, 'stroke-width': 5, fill: 'none', 'stroke-linecap': 'round'}, svg);
-    else svgEl('ellipse', {cx: 100, cy: 142, rx: 8, ry: 10, fill: ink}, svg);
+    else svgEl('ellipse', {cx: 100, cy: 144, rx: 8, ry: 10, fill: ink}, svg);
   }
-  if (C.h.baille) { const z = svgEl('g', {class: 'zz', fill: ink, opacity: .6, 'font-family': 'sans-serif', 'font-weight': 700}, svg); svgEl('text', {x: 150, y: 70, 'font-size': 14}, z).textContent = 'z'; svgEl('text', {x: 160, y: 54, 'font-size': 19}, z).textContent = 'Z'; }
+  // Lunettes : « boss » si beau mois d'épargne, d'été, ou de la garde-robe
+  const boss = C.ceMois !== null && C.ceMois >= 200;
+  if (!dort && lvl !== 'triste' && (boss || o.ete || acc === 'lunettes')) {
+    if (acc === 'lunettes' && !boss && !o.ete) { [82, 118].forEach((x) => svgEl('circle', {cx: x, cy: 117, r: 12, fill: 'none', stroke: '#3A2A1A', 'stroke-width': 3}, svg)); svgEl('path', {d: 'M94 116 L106 116', stroke: '#3A2A1A', 'stroke-width': 3}, svg); }
+    else { svgEl('path', {d: 'M68 108 L96 108 L94 122 Q82 128 70 122 Z M104 108 L132 108 L130 122 Q118 128 106 122 Z', fill: '#16161C'}, svg); svgEl('path', {d: 'M96 111 L104 111', stroke: '#16161C', 'stroke-width': 3}, svg); svgEl('path', {d: 'M73 111 L80 111', stroke: '#fff', 'stroke-width': 2, opacity: .6}, svg); }
+  }
+  if (o.sportAuj && !dort) svgEl('path', {d: 'M148 92 Q153 102 148 106 Q143 102 148 92 Z', fill: '#6EC1FF'}, svg);
+  // Billets qui volent (beau mois d'épargne)
+  if (boss) [[16, 70, -12, 0], [176, 58, 14, .6], [186, 128, -6, 1.2], [6, 128, 10, 1.8]].forEach(([x, y, r, dl]) => { const b = svgEl('g', {class: 'bill', style: `animation-delay:${dl}s`}, svg); svgEl('rect', {x, y, width: 30, height: 16, rx: 2, fill: '#7CC68A', stroke: '#3E8E4E', 'stroke-width': 1.5, transform: `rotate(${r} ${x + 15} ${y + 8})`}, b); svgEl('text', {x: x + 15, y: y + 12, 'text-anchor': 'middle', 'font-size': 10, 'font-weight': 700, fill: '#2E6B3A', transform: `rotate(${r} ${x + 15} ${y + 8})`}, b).textContent = '€'; });
+  if (fe === 'valentin') [[30, 80], [170, 70], [180, 130], [20, 140]].forEach(([x, y], i) => svgEl('path', {class: 'heart', style: `animation-delay:${i * .5}s`, d: `M${x} ${y + 6} C${x - 10} ${y - 4} ${x - 4} ${y - 12} ${x} ${y - 4} C${x + 4} ${y - 12} ${x + 10} ${y - 4} ${x} ${y + 6} Z`, fill: '#FF5C8A'}, svg));
+  if (C.h.baille || dort) { const z = svgEl('g', {class: 'zz', fill: dort ? '#C9D2FF' : ink, opacity: .7, 'font-family': 'sans-serif', 'font-weight': 700}, svg); svgEl('text', {x: 152, y: 70, 'font-size': 14}, z).textContent = 'z'; svgEl('text', {x: 164, y: 52, 'font-size': 20}, z).textContent = 'Z'; }
   el.replaceChildren(svg);
   el.setAttribute('role', 'img');
-  el.setAttribute('aria-label', 'Pousse, stade ' + stade + ', humeur ' + niveau.toLowerCase());
+  el.setAttribute('aria-label', 'Pousse, stade ' + stade + ', humeur ' + niveau.toLowerCase() + (dort ? ', il dort' : ''));
 }
+
+/* ---------- Décor de l'écran d'accueil ---------- */
+function scene(C, now, fe) {
+  const sc = $('#scene'); const ci = ciel(now);
+  const acc = $('#accueil');
+  acc.classList.remove('sky-aube', 'sky-jour', 'sky-soir', 'sky-nuit', 'clair', 'sombre');
+  acc.classList.add('sky-' + ci, ci === 'aube' || ci === 'jour' ? 'clair' : 'sombre');
+  sc.replaceChildren(mk('div', 'glow'));
+  const sky = svgEl('svg', {class: 'sky-svg', viewBox: '0 0 400 300', preserveAspectRatio: 'xMidYMid slice'}, sc);
+  if (ci === 'nuit') {
+    for (let i = 0; i < 40; i++) { const x = (i * 97) % 400, y = (i * 53) % 260; svgEl('circle', {cx: x, cy: y, r: i % 5 === 0 ? 1.8 : 1, fill: '#fff', opacity: .4 + (i % 3) * .2, class: i % 4 === 0 ? 'bulb' : ''}, sky); }
+    svgEl('circle', {cx: 330, cy: 60, r: 22, fill: '#F4F1D8'}, sky); svgEl('circle', {cx: 340, cy: 54, r: 20, fill: '#141C44'}, sky);
+  } else if (ci === 'jour') { svgEl('circle', {cx: 330, cy: 60, r: 26, fill: '#FFE08A', opacity: .9}, sky); [[60, 70], [250, 110]].forEach(([x, y]) => { svgEl('ellipse', {cx: x, cy: y, rx: 40, ry: 12, fill: '#fff', opacity: .8}, sky); svgEl('ellipse', {cx: x + 16, cy: y - 8, rx: 22, ry: 12, fill: '#fff', opacity: .8}, sky); }); }
+  else svgEl('circle', {cx: ci === 'aube' ? 70 : 330, cy: 200, r: 34, fill: ci === 'aube' ? '#FFD29A' : '#FF9E6B', opacity: .85}, sky);
+  // Jardin qui fleurit avec l'XP
+  const gr = svgEl('svg', {class: 'ground', viewBox: '0 0 400 120', preserveAspectRatio: 'none'}, sc);
+  const nuit = ci === 'nuit' || ci === 'soir';
+  svgEl('path', {d: 'M0 50 Q100 20 200 34 T400 30 L400 120 L0 120 Z', fill: nuit ? '#2C5A3A' : '#7CC68A'}, gr);
+  svgEl('path', {d: 'M0 72 Q120 52 240 66 T400 60 L400 120 L0 120 Z', fill: nuit ? '#244B31' : '#5DAE6B'}, gr);
+  const nb = Math.min(16, Math.floor(C.p.xp / 3) + 2);
+  const cols = ['#FF8FA3', '#FFD24A', '#B495FF', '#FFFFFF', '#FF9E6B'];
+  for (let i = 0; i < nb; i++) { const x = 14 + ((i * 151) % 372), y = 58 + ((i * 37) % 44); svgEl('path', {d: `M${x} ${y} l0 -10`, stroke: '#3E8E4E', 'stroke-width': 1.5}, gr); svgEl('circle', {cx: x, cy: y - 12, r: 4, fill: cols[i % cols.length]}, gr); svgEl('circle', {cx: x, cy: y - 12, r: 1.5, fill: '#FFE08A'}, gr); }
+  if (fe === 'noel' || o_hiver()) for (let i = 0; i < 12; i++) svgEl('ellipse', {cx: (i * 37) % 400, cy: 40 + (i % 3) * 6, rx: 20, ry: 4, fill: '#fff', opacity: .85}, gr);
+  // Guirlande de Noël
+  const old = acc.querySelector('.garland'); if (old) old.remove();
+  if (fe === 'noel' || fe === 'nouvelan') {
+    const gl = svgEl('svg', {class: 'garland', viewBox: '0 0 400 46', preserveAspectRatio: 'none'});
+    svgEl('path', {d: 'M0 6 Q50 34 100 10 T200 10 T300 10 T400 6', stroke: '#2F5E3B', 'stroke-width': 2, fill: 'none'}, gl);
+    const bc = ['#FF5C5C', '#FFD24A', '#5DC48A', '#4F7CFF', '#FF8FD1'];
+    for (let i = 0; i < 16; i++) { const x = 12 + i * 25; const y = 14 + Math.abs(Math.sin(i * .9)) * 12; svgEl('ellipse', {class: 'bulb', cx: x, cy: y + 6, rx: 4, ry: 6, fill: bc[i % 5], style: `animation-delay:${(i % 3) * .45}s`}, gl); }
+    acc.prepend(gl);
+  }
+}
+const o_hiver = () => document.documentElement.classList.contains('s-hiver');
 
 /* ---------- Petits dessins ---------- */
 function jar(p, id, label) {
@@ -580,6 +797,28 @@ function lineChart(el, cap, pts) {
   pts.forEach((p) => { const c = svgEl('circle', {cx: X(p.d), cy: Y(p.v), r: 5, fill: '#E2557A'}, svg); c.addEventListener('pointerdown', () => { cap.textContent = fd(p.d) + ' : ' + n1(p.v) + ' kg'; }); });
 }
 
+/* ---------- Effets ---------- */
+function confettis() {
+  const box = $('#confetti'); const cols = ['#F2B84B', '#E2557A', '#4F7CFF', '#5DC48A', '#8A5CF6', '#F07A2E'];
+  for (let i = 0; i < 46; i++) { const c = mk('i'); c.style.left = Math.random() * 100 + 'vw'; c.style.background = cols[i % cols.length]; c.style.setProperty('--dx', (Math.random() * 120 - 60) + 'px'); c.style.setProperty('--r', (Math.random() * 720 - 360) + 'deg'); c.style.animationDelay = Math.random() * .3 + 's'; box.append(c); }
+  setTimeout(() => box.replaceChildren(), 2900);
+}
+function danse() { $$('[data-mascot]').forEach((m) => { m.classList.remove('dance'); void m.offsetWidth; m.classList.add('dance'); setTimeout(() => m.classList.remove('dance'), 1700); }); }
+function bravo(msg) { confettis(); danse(); vibrer([20, 40, 20]); toast(msg); }
+let bulleTimer = null;
+function poke(el) {
+  el.classList.remove('poke'); void el.offsetWidth; el.classList.add('poke'); setTimeout(() => el.classList.remove('poke'), 750);
+  vibrer(15);
+  const now = new Date(), fe = fete(now), mo = moment(now);
+  let pool = ['Hihi, ça chatouille !', 'Coucou Amiël ! 🌱', 'On fait une séance ensemble ?', 'Tu as bu de l’eau aujourd’hui ? 💧', 'Je pousse, je pousse…', 'Encore un câlin ?', 'Tu gères ! ✨', 'Raconte-moi ta journée !'];
+  if (mo === 'nuit') pool = ['Chut… je dors 😴', 'Mmh… encore 5 minutes…', 'Va dormir toi aussi 🌙'];
+  if (mo === 'matin') pool = pool.concat(['Bonjour ! ☕ Bien dormi ?']);
+  if (fe) pool = pool.concat([FETE_TXT[fe], FETE_TXT[fe]]);
+  const msg = pool[Math.floor(Math.random() * pool.length)];
+  $$('[data-t=message]').forEach((b) => { b.textContent = msg; });
+  clearTimeout(bulleTimer); bulleTimer = setTimeout(() => rendre(), 3500);
+}
+
 /* ---------- Rendu ---------- */
 const saisonClass = () => { const m = new Date().getMonth(); return 's-' + (m === 11 || m <= 1 ? 'hiver' : m <= 4 ? 'printemps' : m <= 7 ? 'ete' : 'automne'); };
 function texte(sel, v) { $$(sel).forEach((e) => { e.textContent = v; }); }
@@ -591,23 +830,45 @@ function mailItems(rows, max) {
 }
 
 function rendre() {
-  const C = calc();
-  const theme = document.documentElement.classList;
-  const o = {hiver: theme.contains('th-saison') && theme.contains('s-hiver'), ete: theme.contains('th-saison') && theme.contains('s-ete')};
+  const now = new Date();
+  const C = calc(now);
+  const cl = document.documentElement.classList;
+  const fe = fete(now), mo = moment(now);
+  cl.remove('fete-noel', 'fete-nouvelan', 'fete-anniv', 'fete-valentin', 'fete-paques', 'fete-halloween');
+  if (fe) cl.add('fete-' + fe);
+  let acc = store.get('pousse-acc', 'aucun'); const item = GARDE.find((g) => g.id === acc); if (!item || item.xp > C.p.xp) acc = 'aucun';
+  const o = {hiver: cl.contains('th-saison') && cl.contains('s-hiver'), ete: cl.contains('th-saison') && cl.contains('s-ete'), fete: fe, moment: mo, matin: mo === 'matin', abdos: C.semaine.minutes >= OBJ_SPORT, sportAuj: C.sportAuj, bonnetNuit: mo === 'nuit' || C.h.baille, acc};
   document.documentElement.style.setProperty('--mood', C.h.fane ? MOOD.Triste : MOOD[C.h.niveau]);
-  const h = new Date().getHours();
-  texte('[data-t=date]', new Date().toLocaleDateString('fr-BE', {weekday: 'long', day: 'numeric', month: 'long'}));
-  texte('[data-t=salut]', (h >= 18 || h < 5 ? 'Bonsoir' : 'Bonjour') + ', Amiël');
-  texte('[data-t=niveau]', C.h.niveau);
-  texte('[data-t=message]', C.h.message);
+  const h = now.getHours();
+  texte('[data-t=date]', now.toLocaleDateString('fr-BE', {weekday: 'long', day: 'numeric', month: 'long'}));
+  texte('[data-t=salut]', (mo === 'nuit' ? 'Bonne nuit' : h >= 18 ? 'Bonsoir' : 'Bonjour') + ', Amiël');
+  texte('[data-t=niveau]', mo === 'nuit' ? 'Endormi' : C.h.niveau);
+  let msg = C.h.message;
+  if (mo === 'nuit') msg = 'Zzz… Pousse dort. Repose-toi bien toi aussi 🌙';
+  else if (fe) msg = FETE_TXT[fe] + ' ' + C.h.message;
+  else if (C.ceMois >= 200) msg = 'Quel mois d’épargne, patron ! 💸 ' + (C.h.niveau === 'Ravi' ? '' : C.h.message);
+  else if (o.abdos) msg = 'Regarde ces abdos ! 💪 ' + (C.h.niveau === 'Ravi' ? '' : C.h.message);
+  texte('[data-t=message]', msg.trim());
   texte('[data-t=score]', C.h.score);
   $$('[data-mascot]').forEach((el) => pousse(el, C, o));
+  scene(C, now, fe);
   // Fiche Pousse
   const icon = {Graine: '🌰', Pousse: '🌱', Bouton: '🌷', Fleur: '🌸', Arbuste: '🌳'}[C.p.stade];
   $('#stade').textContent = `${icon} Stade ${C.p.num} · ${C.p.stade} · ${C.p.xp} XP` + (C.p.prochain ? ` · encore ${C.p.suivant - C.p.xp} pour devenir ${C.p.prochain}` : '');
   $('#xp').style.width = (C.p.prochain ? Math.max(3, (C.p.xp - C.p.debut) / (C.p.suivant - C.p.debut) * 100) : 100) + '%';
   $('#pin').style.left = C.h.score + '%';
   liste($('#raisons'), C.h.raisons.map(([e, t, p]) => { const li = mk('li'); const s = mk('b', p > 0 ? 'ok' : p < 0 ? 'bad' : '', (p > 0 ? '+' : '') + p); li.append(e + ' ' + t + ' ', s); return li; }), '');
+  const ex = [];
+  if (C.ceMois >= 200) ex.push('💸 billets : beau mois d’épargne'); if (o.abdos) ex.push('💪 abdos : objectif sport atteint'); if (C.sportAuj) ex.push('💧 il transpire : séance aujourd’hui'); if (C.dPoids >= 0.5) ex.push('🍩 un peu plus rond : poids en hausse'); if (C.dPoids <= -0.3) ex.push('🌿 un peu plus fin : poids en baisse'); if (o.bonnetNuit) ex.push(mo === 'nuit' ? '🌙 il dort' : '😴 bonnet de nuit : manque de sommeil'); if (fe) ex.push('🎉 tenue de fête');
+  $('#extras').textContent = ex.join(' · ');
+  // Garde-robe
+  const wr = $('#wardrobe'); wr.replaceChildren();
+  GARDE.forEach((g) => { const b = mk('button'); b.type = 'button'; b.append(mk('span', '', g.e), mk('b', '', g.nom), mk('small', '', C.p.xp >= g.xp ? (g.xp ? 'Débloqué' : '') : 'à ' + g.xp + ' XP')); b.disabled = C.p.xp < g.xp; b.setAttribute('aria-pressed', String(acc === g.id)); b.onclick = () => { store.set('pousse-acc', g.id); rendre(); danse(); }; wr.append(b); });
+  // Badges nouveaux ?
+  const got = C.badges.filter((b) => b[3]).map((b) => b[1]);
+  let prev = null; try { prev = JSON.parse(store.get('pousse-badges', 'null')); } catch (e) {}
+  if (C.vide) prev = null; else if (prev) { const nouveaux = got.filter((b) => !prev.includes(b)); if (nouveaux.length) setTimeout(() => bravo('Nouveau badge : ' + nouveaux.join(', ') + ' 🏆'), 400); }
+  if (!C.vide) store.set('pousse-badges', JSON.stringify(got));
   // Tuiles
   const ob = C.objectifs[0];
   $('#t-fin-v').textContent = C.lignes.length ? eur0(C.total) : '—';
@@ -620,7 +881,7 @@ function rendre() {
   const pw = C.sante.filter((r) => r.poids > 0).sort((a, b) => String(a.date).localeCompare(String(b.date))).slice(-12).map((r) => r.poids);
   const sv = $('#t-sante-viz'); sv.replaceChildren();
   if (pw.length >= 2) { const lo = Math.min(...pw) - .5, hi = Math.max(...pw) + .5; const s = svgEl('svg', {viewBox: '0 0 100 60', preserveAspectRatio: 'none'}, sv); svgEl('path', {d: pw.map((v, i) => (i ? 'L' : 'M') + (i / (pw.length - 1) * 96 + 2) + ' ' + (56 - (v - lo) / (hi - lo) * 52)).join(' '), fill: 'none', stroke: '#E2557A', 'stroke-width': 4, 'stroke-linecap': 'round'}, s); }
-  const now = new Date(), tk = key(now);
+  const tk = key(now);
   const nx = S.agenda.find((e) => (e.journee === true || e.journee === 'true') ? String(e.fin || e.debut).slice(0, 10) > tk : new Date(e.fin || e.debut) >= now);
   if (nx) {
     const ad = nx.journee === true || nx.journee === 'true'; const d = ad ? new Date(String(nx.debut).slice(0, 10) + 'T00:00:00') : new Date(nx.debut); const tm = new Date(); tm.setDate(tm.getDate() + 1);
@@ -634,7 +895,7 @@ function rendre() {
   $('#t-taches-v').textContent = open.length;
   $('#t-taches-s').textContent = open.length ? open[0].titre : C.taches.length ? 'Tout est fait 🎉' : 'Aucune tâche';
   $('#t-badges-v').textContent = '🔥 ' + C.series.sport;
-  $('#t-badges-s').textContent = C.badges.filter((b) => b[3]).length + ' / ' + C.badges.length + ' badges · semaines de sport d’affilée';
+  $('#t-badges-s').textContent = got.length + ' / ' + C.badges.length + ' badges · semaines de sport d’affilée';
   const rc = [...S.recap].filter((r) => r.date).sort((a, b) => b.date.localeCompare(a.date))[0];
   $('#t-recap-v').textContent = rc ? rc.titre || 'Ta semaine' : 'Dimanche soir 🌙';
   $('#t-recap-s').textContent = rc ? String(rc.texte || '').split('\n')[0] : 'Pousse te racontera ta semaine';
@@ -666,19 +927,55 @@ function rendre() {
   // Tâches
   const showDone = $('#show-done').checked;
   const tl = C.taches.filter((t) => showDone || !t.fait).sort((a, b) => (a.fait !== b.fait ? (a.fait ? 1 : -1) : (a.priorite === 'haute') !== (b.priorite === 'haute') ? (a.priorite === 'haute' ? -1 : 1) : (a.echeance || '9999') < (b.echeance || '9999') ? -1 : 1));
-  liste($('#taches-list'), tl.map((t) => { const li = mk('li', 'item' + (t.fait ? ' done' : '')); const cb = mk('input', 'cb'); cb.type = 'checkbox'; cb.checked = t.fait; cb.setAttribute('aria-label', 'Terminée'); cb.onchange = () => modifier('taches', t.id, {fait: cb.checked}); const m = mk('div', 'main'); m.append(mk('span', 'title', t.titre)); const bits = []; if (t.echeance) bits.push(t.echeance === tk ? 'Aujourd’hui' : 'Pour le ' + new Date(t.echeance + 'T00:00:00').toLocaleDateString('fr-BE', {weekday: 'short', day: 'numeric', month: 'short'})); if (t.priorite === 'haute') bits.push('Priorité haute'); if (bits.length) { const me = mk('span', 'meta', bits.join(' · ')); if (!t.fait && t.echeance && t.echeance < tk) { me.classList.add('bad'); me.textContent = 'En retard · ' + me.textContent; } m.append(me); } const x = mk('button', 'x', '×'); x.setAttribute('aria-label', 'Supprimer'); x.onclick = () => supprimer('taches', t.id); li.append(cb, m, x); return li; }), C.taches.length ? 'Tout est fait ! 🎉' : 'Aucune tâche pour l’instant.');
+  liste($('#taches-list'), tl.map((t) => { const li = mk('li', 'item' + (t.fait ? ' done' : '')); const cb = mk('input', 'cb'); cb.type = 'checkbox'; cb.checked = t.fait; cb.setAttribute('aria-label', 'Terminée'); cb.onchange = () => { modifier('taches', t.id, {fait: cb.checked}); if (cb.checked) bravo('Bien joué ! ✅'); }; const m = mk('div', 'main'); m.append(mk('span', 'title', t.titre)); const bits = []; if (t.echeance) bits.push(t.echeance === tk ? 'Aujourd’hui' : 'Pour le ' + new Date(t.echeance + 'T00:00:00').toLocaleDateString('fr-BE', {weekday: 'short', day: 'numeric', month: 'short'})); if (t.priorite === 'haute') bits.push('Priorité haute'); if (bits.length) { const me = mk('span', 'meta', bits.join(' · ')); if (!t.fait && t.echeance && t.echeance < tk) { me.classList.add('bad'); me.textContent = 'En retard · ' + me.textContent; } m.append(me); } const x = mk('button', 'x', '×'); x.setAttribute('aria-label', 'Supprimer'); x.onclick = () => supprimer('taches', t.id); li.append(cb, m, x); return li; }), C.taches.length ? 'Tout est fait ! 🎉' : 'Aucune tâche pour l’instant.');
   // Badges
   const se = $('#series'); se.replaceChildren();
   [['🔥', C.series.sport, C.series.sport > 1 ? 'semaines de sport d’affilée' : 'semaine de sport d’affilée'], ['💶', C.series.epargne, 'mois d’épargne d’affilée']].forEach(([e, v, t]) => { const b = mk('div', 'streak'); const d = mk('div'); d.append(mk('b', '', v), mk('small', '', t)); b.append(mk('span', '', e), d); se.append(b); });
-  $('#badges-n').textContent = C.badges.filter((b) => b[3]).length + ' / ' + C.badges.length;
+  $('#badges-n').textContent = got.length + ' / ' + C.badges.length;
   liste($('#badges'), C.badges.map(([e, n, d, ok]) => { const li = mk('li', 'badge' + (ok ? '' : ' lock')); li.append(mk('span', '', e), mk('b', '', n), mk('small', '', d)); return li; }), '');
   // Récap
   const rr = $('#recap'); rr.replaceChildren();
   if (!rc) rr.append(mk('p', 'empty', 'Ton premier récap arrivera dimanche soir 🌙. Pousse te racontera ta semaine.'));
   else { const d = new Date(rc.date + 'T00:00:00'); rr.append(mk('p', 'sub', 'Semaine du ' + new Date(d - 6 * 864e5).toLocaleDateString('fr-BE', {day: 'numeric', month: 'long'}) + ' au ' + d.toLocaleDateString('fr-BE', {day: 'numeric', month: 'long'}))); if (rc.titre) rr.append(mk('h3', '', rc.titre)); String(rc.texte || '').split('\n').filter((x) => x.trim()).forEach((p) => rr.append(mk('p', '', p))); }
+  if (!$('#fiche-journal').hidden) journal();
   // Statut
   const mj = S.maj ? 'Données du ' + new Date(S.maj).toLocaleString('fr-BE', {day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'}) : 'Pas encore de données';
   $('#status').textContent = mj; $('#maj-info').textContent = mj;
+  $('#anniv').value = store.get('pousse-anniv', '');
+}
+
+/* ---------- Journal de Pousse ---------- */
+function journal() {
+  const box = $('#journal'); box.replaceChildren();
+  box.append(mk('span'));
+  ['L', 'M', 'M', 'J', 'V', 'S', 'D'].forEach((d) => box.append(mk('span', 'jl', d)));
+  const today = new Date(); today.setHours(12, 0, 0, 0);
+  const lundi = new Date(weekKey(key(today)) + 'T12:00:00');
+  const weeks = [];
+  for (let w = 7; w >= 0; w--) {
+    const start = new Date(lundi); start.setDate(start.getDate() - w * 7);
+    box.append(mk('span', 'jw', start.toLocaleDateString('fr-BE', {day: 'numeric', month: 'short'})));
+    const ws = {mins: 0, sl: [], niv: []};
+    for (let d = 0; d < 7; d++) {
+      const day = new Date(start); day.setDate(day.getDate() + d);
+      const b = mk('button'); b.type = 'button';
+      if (day > today) { b.className = 'vide'; b.style.opacity = '.35'; b.disabled = true; box.append(b); continue; }
+      const C = calc(day);
+      const k = key(day);
+      ws.mins += C.sport.filter((r) => r.date === k).reduce((a, r) => a + r.duree_min, 0);
+      C.sante.filter((r) => r.date === k && r.sommeil_h > 0).forEach((r) => ws.sl.push(r.sommeil_h));
+      if (C.vide) { b.className = 'vide'; b.onclick = () => { $('#journal-cap').textContent = day.toLocaleDateString('fr-BE', {weekday: 'long', day: 'numeric', month: 'long'}) + ' : pas encore de données'; }; }
+      else { ws.niv.push(NIVEAUX.indexOf(C.h.niveau)); b.style.background = MOOD[C.h.niveau]; b.onclick = () => { $('#journal-cap').textContent = day.toLocaleDateString('fr-BE', {weekday: 'long', day: 'numeric', month: 'long'}) + ' : ' + C.h.niveau + ' (' + C.h.score + '/100)'; }; }
+      if (k === key(today)) b.classList.add('auj');
+      b.setAttribute('aria-label', k);
+      box.append(b);
+    }
+    weeks.push({start, ...ws});
+  }
+  const lg = $('#legende'); lg.replaceChildren();
+  NIVEAUX.forEach((n) => { const s = mk('span'); const i = mk('i'); i.style.background = MOOD[n]; s.append(i, n); lg.append(s); });
+  const ul = $('#weeks'); ul.replaceChildren();
+  weeks.reverse().forEach((w) => { const li = mk('li'); const niv = w.niv.length ? NIVEAUX[Math.round(w.niv.reduce((a, b) => a + b, 0) / w.niv.length)] : '—'; li.append(mk('b', '', 'Sem. du ' + w.start.toLocaleDateString('fr-BE', {day: 'numeric', month: 'short'})), mk('span', '', `🏃 ${w.mins} min · 😴 ${w.sl.length ? n1(w.sl.reduce((a, b) => a + b, 0) / w.sl.length) + ' h' : '—'} · ${niv}`)); ul.append(li); });
 }
 
 /* ---------- Navigation ---------- */
@@ -696,7 +993,7 @@ function ouvrir(nom) {
   sh.hidden = false; ouverte = sh;
   $('#scrim').classList.add('on'); $('#tuiles').classList.add('behind'); $('#fab').classList.add('off');
   sh.querySelector('.sh-b').scrollTop = 0;
-  requestAnimationFrame(() => requestAnimationFrame(() => { sh.classList.add('on'); rendre(); }));
+  requestAnimationFrame(() => requestAnimationFrame(() => { sh.classList.add('on'); rendre(); if (nom === 'journal') journal(); }));
 }
 function fermer(vite) {
   if (!ouverte) return; const sh = ouverte; ouverte = null;
@@ -708,13 +1005,24 @@ $$('.sheet').forEach((s) => { s.hidden = true; });
 const acc = $('#accueil'); let y0 = null;
 acc.addEventListener('touchstart', (e) => { y0 = e.touches[0].clientY; }, {passive: true});
 acc.addEventListener('touchend', (e) => { if (y0 !== null && y0 - e.changedTouches[0].clientY > 25) versTuiles(); y0 = null; });
-acc.addEventListener('click', versTuiles);
+acc.addEventListener('click', (e) => { if (e.target.closest('[data-poke]')) return; versTuiles(); });
 acc.addEventListener('wheel', (e) => { if (e.deltaY > 8) versTuiles(); }, {passive: true});
 acc.addEventListener('keydown', (e) => { if (['Enter', ' ', 'ArrowDown'].includes(e.key)) { e.preventDefault(); versTuiles(); } });
+$$('[data-poke]').forEach((m) => m.addEventListener('click', (e) => { e.stopPropagation(); poke(m); }));
+$$('#fiche-pousse [data-mascot]').forEach((m) => m.addEventListener('click', () => poke(m)));
 const tu = $('#tuiles'); let ty = null;
 tu.addEventListener('touchstart', (e) => { ty = tu.scrollTop <= 0 ? e.touches[0].clientY : null; }, {passive: true});
 tu.addEventListener('touchend', (e) => { if (ty !== null && e.changedTouches[0].clientY - ty > 110 && !ouverte) versAccueil(); ty = null; });
-$$('[data-open]').forEach((b) => b.addEventListener('click', () => ouvrir(b.dataset.open)));
+let longPress = false;
+$$('[data-open]').forEach((b) => {
+  b.addEventListener('click', () => { if (longPress) { longPress = false; return; } ouvrir(b.dataset.open); });
+  if (['sport', 'sante', 'taches'].includes(b.dataset.open)) {
+    let t = null;
+    b.addEventListener('pointerdown', () => { t = setTimeout(() => { longPress = true; vibrer(25); ouvrir('ajout'); }, 550); });
+    ['pointerup', 'pointerleave', 'pointercancel'].forEach((ev) => b.addEventListener(ev, () => clearTimeout(t)));
+    b.addEventListener('contextmenu', (e) => e.preventDefault());
+  }
+});
 $$('.close').forEach((b) => b.addEventListener('click', () => fermer()));
 $$('[data-accueil]').forEach((b) => b.addEventListener('click', versAccueil));
 $('#scrim').addEventListener('click', () => fermer());
@@ -722,56 +1030,71 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') fermer(); 
 $$('.sheet').forEach((sh) => { const h = sh.querySelector('.sh-h'); let sy = null, dy = 0; h.addEventListener('touchstart', (e) => { sy = e.touches[0].clientY; dy = 0; sh.style.transition = 'none'; }, {passive: true}); h.addEventListener('touchmove', (e) => { if (sy === null) return; dy = Math.max(0, e.touches[0].clientY - sy); sh.style.transform = `translateY(${dy}px)`; }, {passive: true}); h.addEventListener('touchend', () => { sy = null; sh.style.transition = ''; if (dy > 100) fermer(); else sh.style.transform = ''; }); });
 $('#show-done').addEventListener('change', rendre);
 
-/* ---------- Formulaires ---------- */
-let tt; function toast(m) { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 2400); }
+/* ---------- Formulaires & saisie rapide ---------- */
+let tt; function toast(m) { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 2600); }
 const today = () => $$('input[data-today]').forEach((i) => { if (!i.value) i.value = key(new Date()); });
 today();
 const fSport = (fd) => { const m = num(fd.get('duree')); return m > 0 && fd.get('date') ? {date: fd.get('date'), activite: fd.get('activite') || 'Autre', duree_min: Math.round(m)} : null; };
 const fSante = (fd) => { const p = num(fd.get('poids')), s = num(fd.get('sommeil')), h = num(fd.get('humeur')); return fd.get('date') && (p || s || h) ? {date: fd.get('date'), poids: p, sommeil_h: s, humeur: h} : null; };
 const fTache = (fd) => { const t = String(fd.get('titre') || '').trim(); return t ? {titre: t, echeance: fd.get('echeance') || '', priorite: fd.get('priorite') || 'normale', fait: false} : null; };
 const fObj = (fd) => { const n = String(fd.get('nom') || '').trim(), m = num(fd.get('montant')); return n && m > 0 ? {nom: n, montant: Math.round(m)} : null; };
+const MERCI = {sport: 'Bravo pour ta séance ! 💪', sante: 'C’est noté, merci ! ❤️', taches: 'Tâche ajoutée ✅', objectifs: 'Nouvel objectif ! 🫙'};
 [['#f-sport', 'sport', fSport], ['#f-sport-q', 'sport', fSport], ['#f-sante', 'sante', fSante], ['#f-sante-q', 'sante', fSante], ['#f-tache', 'taches', fTache], ['#f-tache-q', 'taches', fTache], ['#f-objectif', 'objectifs', fObj]].forEach(([sel, table, build]) => {
   $(sel).addEventListener('submit', async (e) => {
     e.preventDefault(); const f = e.target; const d = build(new FormData(f));
     if (!d) { toast('Remplis au moins un champ'); return; }
     if (!api()) { toast('Connecte d’abord ton lien Pousse'); return; }
     f.reset(); today();
-    if (await ajouter(table, d)) toast('C’est noté ✓ Pousse a vu !');
+    if (await ajouter(table, d)) bravo(MERCI[table]);
   });
 });
+$$('#quick [data-q]').forEach((b) => b.addEventListener('click', async () => {
+  if (!api()) { toast('Connecte d’abord ton lien Pousse'); return; }
+  const k = key(new Date()), q = b.dataset.q;
+  const lastAct = [...S.sport].filter((r) => r.activite).sort((a, b2) => String(a.date).localeCompare(String(b2.date))).pop();
+  const lastPoids = [...S.sante].filter((r) => num(r.poids) > 0).sort((a, b2) => String(a.date).localeCompare(String(b2.date))).pop();
+  let ok = false;
+  if (q === 'sport30' || q === 'sport60') ok = await ajouter('sport', {date: k, activite: lastAct ? lastAct.activite : 'Course', duree_min: q === 'sport30' ? 30 : 60});
+  else if (q === 'dodo7' || q === 'dodo8') ok = await ajouter('sante', {date: k, poids: null, sommeil_h: q === 'dodo7' ? 7 : 8, humeur: null});
+  else if (q === 'humeur4') ok = await ajouter('sante', {date: k, poids: null, sommeil_h: null, humeur: 4});
+  else if (q === 'poids') { if (!lastPoids) { toast('Note d’abord un premier poids en détail'); return; } ok = await ajouter('sante', {date: k, poids: num(lastPoids.poids), sommeil_h: null, humeur: null}); }
+  if (ok) bravo(q.startsWith('sport') ? MERCI.sport : MERCI.sante);
+}));
 
 /* ---------- Thème & réglages ---------- */
 function theme(t, garder) {
   const c = document.documentElement.classList; c.remove('th-verre', 'th-saison', 's-hiver', 's-printemps', 's-ete', 's-automne');
   if (t === 'verre') c.add('th-verre'); if (t === 'saison') c.add('th-saison', saisonClass());
   $$('[data-theme]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.theme === t)));
-  if (garder) try { localStorage.setItem('pousse-theme', t); } catch (e) {}
+  if (garder) store.set('pousse-theme', t);
   rendre();
 }
 $$('[data-theme]').forEach((b) => b.addEventListener('click', () => theme(b.dataset.theme, true)));
+$('#anniv').addEventListener('change', (e) => { store.set('pousse-anniv', e.target.value || ''); rendre(); if (fete(new Date()) === 'anniv') bravo('Joyeux anniversaire ! 🎂'); else toast('C’est noté, Pousse s’en souviendra 🎂'); });
 $('#refresh').addEventListener('click', () => { charger(); toast('Actualisation…'); });
 $('#reset-link').addEventListener('click', () => { fermer(); $('#setup').hidden = false; $('#setup-in').value = api(); });
 
 /* ---------- Connexion ---------- */
 $('#setup-go').addEventListener('click', async () => {
   const v = $('#setup-in').value.trim();
-  if (!/^https:\/\/script\.google(usercontent)?\.com\/.+[?&]k=/.test(v)) { $('#setup-msg').textContent = 'Ce lien ne ressemble pas à un lien Pousse (il doit commencer par https://script.google.com et contenir ?k=).'; return; }
+  if (!/^https:\/\/script\.google\.com\/.+[?&]k=/.test(v)) { $('#setup-msg').textContent = 'Ce lien ne ressemble pas à un lien Pousse (il doit commencer par https://script.google.com et contenir ?k=).'; return; }
   $('#setup-msg').textContent = 'Connexion…';
   try {
     const r = await fetch(v + '&action=all', {cache: 'no-store'}); const d = await r.json();
     if (d.error) throw new Error(d.error);
-    localStorage.setItem('pousse-api', v); S = Object.assign(S, d); save();
-    $('#setup').hidden = true; rendre(); toast('Connecté ! 🌱');
+    store.set('pousse-api', v); S = Object.assign(S, d); save();
+    $('#setup').hidden = true; rendre(); bravo('Connecté ! 🌱');
   } catch (e) { $('#setup-msg').textContent = 'Impossible de se connecter : ' + e.message; }
 });
 
 /* ---------- Démarrage ---------- */
-let th = 'classique'; try { th = localStorage.getItem('pousse-theme') || 'classique'; } catch (e) {}
-theme(th, false);
+theme(store.get('pousse-theme', 'classique'), false);
 if (!api()) $('#setup').hidden = false; else charger(true);
-document.addEventListener('visibilitychange', () => { if (!document.hidden) { if (!surTuiles) rendre(); charger(true); } });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { rendre(); charger(true); } });
+setInterval(() => { if (!document.hidden && !ouverte) rendre(); }, 5 * 60 * 1000);
 window.addEventListener('resize', () => { if (ouverte) rendre(); });
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+
 </script>
 </body>
 </html>
