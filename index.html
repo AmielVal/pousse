@@ -302,6 +302,7 @@ html:has(#accueil:not(.out)),html:has(#accueil:not(.out)) body{background:var(--
 .choix button .e{font-size:24px;line-height:1.1}
 .choix button small{color:var(--muted);font-size:10.5px;max-width:92px;text-align:center}
 .choix .mini-p{width:84px;height:78px}
+.choix .mini-p.visage{overflow:hidden}.choix .mini-p.visage svg{width:170%;height:170%;margin:-38% 0 0 -35%}
 .choix.couleurs button{min-width:0;width:46px;height:46px;padding:0;border-radius:50%;justify-content:center}
 .choix.couleurs i{display:block;width:34px;height:34px;border-radius:50%}
 .choix.couleurs .arc{background:conic-gradient(#F2B84B,#5DC48A,#7CC6A4,#8FB8DE,#9AA5B1,#F2B84B)}
@@ -649,6 +650,7 @@ function majPerso(ch) {
   perso = fusionPerso(Object.assign({}, perso, ch, {t: Date.now()}));
   store.set('pousse-perso', JSON.stringify(perso));
   appliquerPerso(); rendre();
+  if (!$('#fiche-reglages').hidden) reglagesPerso();
   clearTimeout(persoTimer); persoTimer = setTimeout(envoyerPerso, 1200);
 }
 const ligneReglages = () => S.objectifs.find((o) => o.nom === '__perso__');
@@ -685,7 +687,7 @@ function choixBoutons(box, items, actuel, onPick, opts) {
     if (it.note) b.append(mk('small', '', it.note));
     if (it.label) b.setAttribute('aria-label', it.label);
     b.disabled = !!it.off;
-    b.onclick = () => { onPick(it.id); vibrer(10); };
+    b.onclick = () => { box.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); vibrer(10); setTimeout(() => onPick(it.id), 30); };
     box.append(b);
   });
 }
@@ -718,6 +720,8 @@ function renduPerso(C) {
   const section = (titre) => { wr.append(mk('h3', '', titre)); const d = mk('div', 'choix'); wr.append(d); return d; };
   const now = new Date();
   const Cm = Object.assign({}, C, {ceMois: null, dPoids: 0, h: Object.assign({}, C.h, {baille: false})});
+  const Cf = Object.assign({}, Cm, {h: {niveau: 'Content', fane: false, baille: false, score: 70}});
+  const visage = (ch) => { const m = mk('div', 'mini-p visage'); pousse(m, Cf, {perso: Object.assign({}, persoVisible(C), {fetes: false, acc: {}}, ch), moment: 'jour', ciel: 'jour'}); return m; };
   const mini = (ch) => { const m = mk('div', 'mini-p'); const p = Object.assign({}, persoVisible(C), {fetes: false}, ch); pousse(m, Cm, {perso: p, moment: 'jour', ciel: 'jour'}); return m; };
   // Nom
   wr.append(mk('h3', '', 'Son nom'));
@@ -730,8 +734,8 @@ function renduPerso(C) {
   // Espèce
   choixBoutons(section('Espèce'), ESPECES.map(([id, nom]) => ({id, nom, node: mini({espece: id})})), perso.espece, (id) => majPerso({espece: id}));
   // Yeux et bouche
-  choixBoutons(section('Yeux'), YEUX.map(([id, nom]) => ({id, nom})), perso.yeux, (id) => majPerso({yeux: id}));
-  choixBoutons(section('Bouche'), BOUCHES.map(([id, nom]) => ({id, nom})), perso.bouche, (id) => majPerso({bouche: id}));
+  choixBoutons(section('Yeux'), YEUX.map(([id, nom]) => ({id, nom, node: visage({yeux: id})})), perso.yeux, (id) => majPerso({yeux: id}));
+  choixBoutons(section('Bouche'), BOUCHES.map(([id, nom]) => ({id, nom, node: visage({bouche: id})})), perso.bouche, (id) => majPerso({bouche: id}));
   // Accessoires par emplacement
   SLOTS.forEach(([slot, titre]) => {
     const items = GARDE.filter((g) => g.slot === slot); if (!items.length) return;
@@ -739,7 +743,7 @@ function renduPerso(C) {
     choixBoutons(section('Accessoire · ' + titre), [{id: 'rien', nom: 'Rien', e: '∅'}].concat(items.map((g) => ({id: g.id, nom: g.nom, e: g.e, note: C.p.xp >= g.xp ? '' : 'à ' + g.xp + ' XP', off: C.p.xp < g.xp}))), actuel, (id) => { const a = Object.assign({}, perso.acc); if (id === 'rien') delete a[slot]; else a[slot] = id; majPerso({acc: a}); danse(); });
   });
   // Fêtes
-  choixBoutons(section('Tenues de fête (Noël, anniversaire…)'), [{id: 'oui', nom: 'Oui', e: '🎅'}, {id: 'non', nom: 'Non', e: '🙅'}], perso.fetes === false ? 'non' : 'oui', (id) => majPerso({fetes: id === 'oui'}));
+  choixBoutons(section('Tenues de fête et de saison (bonnet de Noël, bonnet d’hiver…)'), [{id: 'oui', nom: 'Oui', e: '🎅'}, {id: 'non', nom: 'Non', e: '🙅'}], perso.fetes === false ? 'non' : 'oui', (id) => majPerso({fetes: id === 'oui'}));
   // Compagnon
   const deb = compagnonsDebloques(C);
   choixBoutons(section('Compagnon'), COMPAGNONS.map(([id, nom, e, cond]) => ({id, nom, e, note: id === 'aucun' || deb.includes(id) ? '' : cond, off: id !== 'aucun' && !deb.includes(id)})), persoVisible(C).compagnon, (id) => majPerso({compagnon: id}));

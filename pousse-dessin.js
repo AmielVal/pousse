@@ -158,7 +158,7 @@ function pousse(el, C, o) {
   const basse = P.espece === 'champignon';
   if (basse) tete();
   // Chapeaux (une fête passe avant le chapeau choisi)
-  const hiver = o.hiver && !chapeauFete && !A.tete && P.espece !== 'champignon';
+  const hiver = o.hiver && P.fetes !== false && !chapeauFete && !A.tete && P.espece !== 'champignon';
   if (chapeauFete && fe === 'noel') {
     svgEl('path', {d: 'M48 100 C52 66 96 52 132 62 C150 66 168 74 178 92 L170 100 Z', fill: '#B3262C'}, svg);
     svgEl('path', {d: 'M54 98 C60 72 96 60 128 66 C146 70 160 78 168 90 C140 80 100 78 54 98 Z', fill: '#DE4343'}, svg);
@@ -213,37 +213,38 @@ function pousse(el, C, o) {
     svgEl('path', {d: 'M74 118 Q82 106 90 118', stroke: ink, 'stroke-width': 5, fill: 'none', 'stroke-linecap': 'round'}, svg);
     svgEl('path', {d: 'M110 118 Q118 106 126 118', stroke: ink, 'stroke-width': 5, fill: 'none', 'stroke-linecap': 'round'}, svg);
     if (P.yeux === 'cils') [[74, 112, 68, 108], [126, 112, 132, 108]].forEach(([a, b, c, d]) => svgEl('path', {d: `M${a} ${b} L${c} ${d}`, stroke: ink, 'stroke-width': 2.5, 'stroke-linecap': 'round'}, svg));
-    svgEl('path', {d: 'M82 134 Q100 162 118 134 Z', fill: ink}, svg);
-    svgEl('path', {d: 'M90 145 Q100 156 110 145 Q100 141 90 145 Z', fill: '#FF6F8B'}, svg);
+    if (P.bouche === 'chat') svgEl('path', {d: 'M84 138 Q92 150 100 138 Q108 150 116 138', stroke: ink, 'stroke-width': 4.5, fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round'}, svg);
+    else { svgEl('path', {d: 'M82 134 Q100 162 118 134 Z', fill: ink}, svg); svgEl('path', {d: 'M90 145 Q100 156 110 145 Q100 141 90 145 Z', fill: '#FF6F8B'}, svg); }
     if (P.bouche === 'dent') svgEl('rect', {x: 95, y: 134, width: 10, height: 6, rx: 1.5, fill: '#fff'}, svg);
+    if (P.bouche === 'langue') svgEl('path', {d: 'M98 150 Q98 162 105 162 Q112 162 111 149 Z', fill: '#FF6F8B', stroke: ink, 'stroke-width': 2}, svg);
   } else {
     const eyes = svgEl('g', {class: 'blink'}, svgEl('g', {class: 'look'}, svg));
     const ouvert = !(lvl === 'bof' || C.h.baille), ey = lvl === 'triste' ? 120 : 117;
     [82, 118].forEach((x, i) => {
-      if (!ouvert) { svgEl('ellipse', {cx: x, cy: ey, rx: 7.5, ry: 4, fill: '#1F1F28'}, eyes); return; }
-      if (P.yeux === 'pois') { svgEl('circle', {cx: x, cy: ey, r: 5, fill: '#1F1F28'}, eyes); svgEl('circle', {cx: x + 1.6, cy: ey - 1.8, r: 1.5, fill: '#fff'}, eyes); return; }
+      if (P.yeux === 'pois') { svgEl('circle', {cx: x, cy: ey + (ouvert ? 0 : 2), r: ouvert ? 5 : 3.5, fill: '#1F1F28'}, eyes); if (ouvert) svgEl('circle', {cx: x + 1.6, cy: ey - 1.8, r: 1.5, fill: '#fff'}, eyes); return; }
       const rx = P.yeux === 'amande' ? 9 : 7.5, ry = P.yeux === 'amande' ? 6.5 : 9;
       svgEl('ellipse', {cx: x, cy: ey, rx, ry, fill: '#1F1F28', transform: P.yeux === 'amande' ? `rotate(${i ? 8 : -8} ${x} ${ey})` : ''}, eyes);
       svgEl('ellipse', {cx: x, cy: ey + ry * .4, rx: rx * .6, ry: ry * .4, fill: '#3E3E5E'}, eyes);
       if (P.yeux === 'etoiles') { const s = 4.2, cx = x + 2.5, cy = ey - 3; svgEl('path', {d: `M${cx} ${cy - s} Q${cx} ${cy} ${cx + s} ${cy} Q${cx} ${cy} ${cx} ${cy + s} Q${cx} ${cy} ${cx - s} ${cy} Q${cx} ${cy} ${cx} ${cy - s} Z`, fill: '#fff'}, eyes); }
       else svgEl('circle', {cx: x + 3, cy: ey - ry * .45, r: 3, fill: '#fff'}, eyes);
       svgEl('circle', {cx: x - 3, cy: ey + ry * .45, r: 1.3, fill: '#fff'}, eyes);
-      if (P.yeux === 'cils') { const s = i ? 1 : -1; [[0, 0], [3, 3], [6, 7]].forEach(([dx, dy]) => svgEl('path', {d: `M${x + s * (4 + dx * .6)} ${ey - ry + dy * .8} l${s * 4} ${-4}`, stroke: '#1F1F28', 'stroke-width': 2.2, 'stroke-linecap': 'round'}, eyes)); }
+      if (!ouvert) { svgEl('path', {d: `M${x - rx - 1.5} ${ey + 1} A${rx + 1.5} ${ry + 1.5} 0 0 1 ${x + rx + 1.5} ${ey + 1} Z`, fill: lt}, eyes); svgEl('path', {d: `M${x - rx - .5} ${ey + 1} L${x + rx + .5} ${ey + 1}`, stroke: '#1F1F28', 'stroke-width': 2.6, 'stroke-linecap': 'round'}, eyes); }
+      if (P.yeux === 'cils' && ouvert) { const s = i ? 1 : -1; [[0, 0], [3, 3], [6, 7]].forEach(([dx, dy]) => svgEl('path', {d: `M${x + s * (4 + dx * .6)} ${ey - ry + dy * .8} l${s * 4} ${-4}`, stroke: '#1F1F28', 'stroke-width': 2.2, 'stroke-linecap': 'round'}, eyes)); }
     });
     if (C.h.baille) [82, 118].forEach((x) => svgEl('path', {d: `M${x - 7} ${ey + 8} Q${x} ${ey + 12} ${x + 7} ${ey + 8}`, stroke: '#6B5B95', 'stroke-width': 2, fill: 'none', opacity: .6}, svg));
     if (lvl === 'bof') { svgEl('path', {d: 'M73 109 L91 111', stroke: ink, 'stroke-width': 3, 'stroke-linecap': 'round'}, svg); svgEl('path', {d: 'M109 111 L127 109', stroke: ink, 'stroke-width': 3, 'stroke-linecap': 'round'}, svg); }
     if (lvl === 'triste') { svgEl('path', {d: 'M72 111 L90 105', stroke: ink, 'stroke-width': 3, 'stroke-linecap': 'round'}, svg); svgEl('path', {d: 'M110 105 L128 111', stroke: ink, 'stroke-width': 3, 'stroke-linecap': 'round'}, svg); svgEl('path', {d: 'M124 130 Q129 140 124 144 Q119 140 124 130 Z', fill: '#6EC1FF'}, svg); }
-    const joyeux = lvl === 'content' || lvl === 'ok';
-    if (C.h.baille && lvl !== 'triste') svgEl('ellipse', {cx: 100, cy: 144, rx: 8, ry: 10, fill: ink}, svg);
+    const joyeux = lvl !== 'triste';
+    if (C.h.baille && lvl !== 'triste' && P.bouche === 'auto') svgEl('ellipse', {cx: 100, cy: 144, rx: 8, ry: 10, fill: ink}, svg);
     else if (joyeux && P.bouche === 'chat') svgEl('path', {d: 'M86 139 Q93 148 100 139 Q107 148 114 139', stroke: ink, 'stroke-width': 4, fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round'}, svg);
     else if (joyeux && P.bouche === 'langue') { svgEl('path', {d: 'M86 138 Q100 150 114 138', stroke: ink, 'stroke-width': 4.5, fill: 'none', 'stroke-linecap': 'round'}, svg); svgEl('path', {d: 'M98 145 Q98 156 105 156 Q112 156 111 144 Z', fill: '#FF6F8B', stroke: ink, 'stroke-width': 2}, svg); }
-    else if (lvl === 'content') { svgEl('path', {d: 'M84 136 Q100 157 116 136 Q100 146 84 136 Z', fill: ink}, svg); svgEl('path', {d: 'M92 143 Q100 151 108 143 Q100 141 92 143 Z', fill: '#FF6F8B'}, svg); if (P.bouche === 'dent') svgEl('rect', {x: 96, y: 138, width: 8, height: 5, rx: 1.2, fill: '#fff'}, svg); }
+    else if (lvl === 'content' || (P.bouche === 'dent' && lvl !== 'triste')) { svgEl('path', {d: 'M84 136 Q100 157 116 136 Q100 146 84 136 Z', fill: ink}, svg); svgEl('path', {d: 'M92 143 Q100 151 108 143 Q100 141 92 143 Z', fill: '#FF6F8B'}, svg); if (P.bouche === 'dent') svgEl('rect', {x: 96, y: 138, width: 8, height: 5, rx: 1.2, fill: '#fff'}, svg); }
     else { svgEl('path', {d: {ok: 'M88 140 Q100 148 112 140', bof: 'M90 144 Q100 141 110 144', triste: 'M86 150 Q100 136 114 150'}[lvl], stroke: ink, 'stroke-width': 5, fill: 'none', 'stroke-linecap': 'round'}, svg); if (lvl === 'ok' && P.bouche === 'dent') svgEl('rect', {x: 96, y: 143, width: 8, height: 5, rx: 1.2, fill: '#fff'}, svg); }
   }
   // Lunettes : « boss » si beau mois d'épargne, d'été, ou de la garde-robe
-  const boss = C.ceMois !== null && C.ceMois >= objE;
-  if (!dort && lvl !== 'triste' && (boss || o.ete || A.visage === 'lunettes')) {
-    if (A.visage === 'lunettes' && !boss && !o.ete) { [82, 118].forEach((x) => { svgEl('circle', {cx: x, cy: 117, r: 12, fill: '#fff', opacity: .15}, svg); svgEl('circle', {cx: x, cy: 117, r: 12, fill: 'none', stroke: '#3A2A1A', 'stroke-width': 3}, svg); }); svgEl('path', {d: 'M94 116 L106 116', stroke: '#3A2A1A', 'stroke-width': 3}, svg); }
+  const boss = C.ceMois !== null && C.ceMois >= objE, soleil = (boss || (o.ete && P.fetes !== false)) && P.yeux === 'ronds' && !A.visage;
+  if (!dort && lvl !== 'triste' && (soleil || A.visage === 'lunettes')) {
+    if (A.visage === 'lunettes') { [82, 118].forEach((x) => { svgEl('circle', {cx: x, cy: 117, r: 12, fill: '#fff', opacity: .15}, svg); svgEl('circle', {cx: x, cy: 117, r: 12, fill: 'none', stroke: '#3A2A1A', 'stroke-width': 3}, svg); }); svgEl('path', {d: 'M94 116 L106 116', stroke: '#3A2A1A', 'stroke-width': 3}, svg); }
     else { svgEl('path', {d: 'M68 108 L96 108 L94 122 Q82 128 70 122 Z M104 108 L132 108 L130 122 Q118 128 106 122 Z', fill: '#16161C'}, svg); svgEl('path', {d: 'M96 111 L104 111', stroke: '#16161C', 'stroke-width': 3}, svg); svgEl('path', {d: 'M73 111 L80 111', stroke: '#fff', 'stroke-width': 2, opacity: .6}, svg); }
   }
   if (o.sportAuj && !dort) svgEl('path', {d: 'M148 92 Q153 102 148 106 Q143 102 148 92 Z', fill: '#6EC1FF'}, svg);
