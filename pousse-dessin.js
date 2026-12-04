@@ -174,16 +174,17 @@ function pousse(el, C, o) {
     svgEl('path', {d: 'M126 54 L148 52 M122 64 L152 64', stroke: '#FFD24A', 'stroke-width': 4}, svg);
     svgEl('circle', {cx: 140, cy: 20, r: 6, fill: '#FFD24A'}, svg);
   } else if (A.tete === 'casquette') {
-    svgEl('path', {d: 'M50 102 C48 56 152 56 150 102 Q100 92 50 102 Z', fill: '#4F7CFF'}, svg);
-    svgEl('path', {d: 'M102 60 C132 61 150 76 150 102 Q128 95 106 94 Z', fill: '#3F68E6'}, svg);
-    svgEl('path', {d: 'M60 92 C58 76 70 64 86 61', stroke: '#9CB6FF', 'stroke-width': 4, fill: 'none', 'stroke-linecap': 'round', opacity: .8}, svg);
-    ['M100 60 L100 94', 'M77 64 Q71 78 72 96', 'M123 64 Q129 78 128 96'].forEach((d) => svgEl('path', {d, stroke: '#2F55C9', 'stroke-width': 1.6, fill: 'none', opacity: .8}, svg));
-    svgEl('circle', {cx: 100, cy: 60, r: 4.5, fill: '#3A5FD9', stroke: '#2F55C9', 'stroke-width': 1}, svg);
-    svgEl('path', {d: 'M50 102 Q100 92 150 102', stroke: '#2F55C9', 'stroke-width': 3.5, fill: 'none', 'stroke-linecap': 'round'}, svg);
-    svgEl('path', {d: 'M128 110 C150 116 176 116 188 106 C184 116 164 124 142 122 Z', fill: '#000', opacity: .12}, svg);
-    svgEl('path', {d: 'M124 99 C148 88 180 90 194 102 C188 112 160 114 128 109 Z', fill: '#3A5FD9'}, svg);
-    svgEl('path', {d: 'M128 109 C160 114 188 112 194 102 C193 110 180 119 156 119 C142 119 132 115 128 109 Z', fill: '#22409A'}, svg);
-    svgEl('path', {d: 'M136 98 C156 92 176 94 186 100', stroke: '#7E9DFF', 'stroke-width': 2.5, fill: 'none', 'stroke-linecap': 'round', opacity: .8}, svg);
+    const k = svgEl('g', {transform: 'translate(2 -8) rotate(-7 100 96)'}, svg);
+    svgEl('path', {d: 'M50 103 C46 52 154 50 152 100 Q100 90 50 103 Z', fill: '#34489C'}, k);
+    svgEl('path', {d: 'M104 56 C136 58 154 74 152 100 Q130 93 110 92 C118 80 116 66 104 56 Z', fill: '#28397F'}, k);
+    svgEl('path', {d: 'M58 88 C58 70 74 58 96 56 C80 64 70 74 68 90 Z', fill: '#5C72C8', opacity: .7}, k);
+    svgEl('ellipse', {cx: 80, cy: 66, rx: 10, ry: 5, fill: '#fff', opacity: .18, transform: 'rotate(-25 80 66)'}, k);
+    svgEl('path', {d: 'M100 54 Q104 74 104 92', stroke: '#24346F', 'stroke-width': 1.4, fill: 'none', opacity: .5}, k);
+    svgEl('ellipse', {cx: 100, cy: 54, rx: 5, ry: 3, fill: '#28397F'}, k);
+    svgEl('path', {d: 'M40 116 Q78 104 120 106 Q112 118 80 121 Q56 123 40 116 Z', fill: '#000', opacity: .14}, k);
+    svgEl('path', {d: 'M24 106 Q64 86 124 96 Q128 102 120 106 Q76 102 34 116 Q20 114 24 106 Z', fill: '#3E55AE'}, k);
+    svgEl('path', {d: 'M34 116 Q76 102 120 106 Q112 114 84 116 Q52 120 34 116 Z', fill: '#1E2A64'}, k);
+    svgEl('path', {d: 'M32 104 Q66 90 116 97', stroke: '#7D91E0', 'stroke-width': 2.5, fill: 'none', 'stroke-linecap': 'round', opacity: .7}, k);
   } else if (A.tete === 'couronne') {
     svgEl('path', {d: 'M66 76 L72 50 L86 66 L100 44 L114 66 L128 50 L134 76 Z', fill: '#FFD24A', stroke: '#C98E1E', 'stroke-width': 2}, svg);
     svgEl('path', {d: 'M100 46 L114 66 L128 50 L134 76 L100 76 Z', fill: '#E0A526', opacity: .55}, svg);
