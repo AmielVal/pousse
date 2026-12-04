@@ -174,9 +174,16 @@ function pousse(el, C, o) {
     svgEl('path', {d: 'M126 54 L148 52 M122 64 L152 64', stroke: '#FFD24A', 'stroke-width': 4}, svg);
     svgEl('circle', {cx: 140, cy: 20, r: 6, fill: '#FFD24A'}, svg);
   } else if (A.tete === 'casquette') {
-    svgEl('path', {d: 'M50 98 C50 62 150 62 150 98 Z', fill: '#4F7CFF'}, svg);
-    svgEl('path', {d: 'M70 74 C86 64 112 63 128 70', stroke: '#8FB0FF', 'stroke-width': 3, fill: 'none', 'stroke-linecap': 'round'}, svg);
-    svgEl('path', {d: 'M140 94 Q178 92 186 104 L142 104 Z', fill: '#3A5FD9'}, svg);
+    svgEl('path', {d: 'M50 102 C48 56 152 56 150 102 Q100 92 50 102 Z', fill: '#4F7CFF'}, svg);
+    svgEl('path', {d: 'M102 60 C132 61 150 76 150 102 Q128 95 106 94 Z', fill: '#3F68E6'}, svg);
+    svgEl('path', {d: 'M60 92 C58 76 70 64 86 61', stroke: '#9CB6FF', 'stroke-width': 4, fill: 'none', 'stroke-linecap': 'round', opacity: .8}, svg);
+    ['M100 60 L100 94', 'M77 64 Q71 78 72 96', 'M123 64 Q129 78 128 96'].forEach((d) => svgEl('path', {d, stroke: '#2F55C9', 'stroke-width': 1.6, fill: 'none', opacity: .8}, svg));
+    svgEl('circle', {cx: 100, cy: 60, r: 4.5, fill: '#3A5FD9', stroke: '#2F55C9', 'stroke-width': 1}, svg);
+    svgEl('path', {d: 'M50 102 Q100 92 150 102', stroke: '#2F55C9', 'stroke-width': 3.5, fill: 'none', 'stroke-linecap': 'round'}, svg);
+    svgEl('path', {d: 'M128 110 C150 116 176 116 188 106 C184 116 164 124 142 122 Z', fill: '#000', opacity: .12}, svg);
+    svgEl('path', {d: 'M124 99 C148 88 180 90 194 102 C188 112 160 114 128 109 Z', fill: '#3A5FD9'}, svg);
+    svgEl('path', {d: 'M128 109 C160 114 188 112 194 102 C193 110 180 119 156 119 C142 119 132 115 128 109 Z', fill: '#22409A'}, svg);
+    svgEl('path', {d: 'M136 98 C156 92 176 94 186 100', stroke: '#7E9DFF', 'stroke-width': 2.5, fill: 'none', 'stroke-linecap': 'round', opacity: .8}, svg);
   } else if (A.tete === 'couronne') {
     svgEl('path', {d: 'M66 76 L72 50 L86 66 L100 44 L114 66 L128 50 L134 76 Z', fill: '#FFD24A', stroke: '#C98E1E', 'stroke-width': 2}, svg);
     svgEl('path', {d: 'M100 46 L114 66 L128 50 L134 76 L100 76 Z', fill: '#E0A526', opacity: .55}, svg);
