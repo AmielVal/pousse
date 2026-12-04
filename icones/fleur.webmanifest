@@ -1,0 +1,25 @@
+{
+ "name": "Pousse",
+ "short_name": "Pousse",
+ "description": "Ton tableau de bord de vie, avec Pousse.",
+ "lang": "fr",
+ "start_url": "../",
+ "scope": "../",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#0E0F11",
+ "theme_color": "#0E0F11",
+ "icons": [
+  {
+   "src": "fleur-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "fleur-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ]
+}

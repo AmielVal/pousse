@@ -10,9 +10,16 @@ const num = (v) => { const n = Number(String(v ?? '').replace(',', '.')); return
 const eur0 = (v) => new Intl.NumberFormat('fr-BE', {style: 'currency', currency: 'EUR', maximumFractionDigits: 0}).format(v);
 const n1 = (v) => new Intl.NumberFormat('fr-BE', {maximumFractionDigits: 1}).format(v);
 const weekKey = (s) => { const d = new Date(String(s) + 'T00:00:00'); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return key(d); };
-const OBJ_SPORT = 150;
 const MOOD = {Ravi: '#F2B84B', Content: '#5DC48A', 'Ça va': '#7CC6A4', Bof: '#8FB8DE', Triste: '#9AA5B1'};
 let S;
+// Réglages de l'app (lus dans ta feuille Google)
+let PERSO = {nom: 'Pousse', couleur: 'humeur', espece: 'pousse', yeux: 'ronds', bouche: 'auto', acc: {}, compagnon: 'aucun', fetes: true, obj: {sport: 150, epargne: 200, sommeil: 7}};
+const OBJ = () => PERSO.obj;
+function lirePerso(D) {
+  const r = (D.objectifs || []).find((o) => o.nom === '__perso__');
+  if (!r) return;
+  try { const p = JSON.parse(r.montant); PERSO = Object.assign({}, PERSO, p, {obj: Object.assign({}, PERSO.obj, p.obj || {}), acc: Object.assign({}, p.acc || {})}); } catch (e) {}
+}
 function calc(ref) {
   const now = ref || new Date();
   const today = key(now);
@@ -24,6 +31,7 @@ function calc(ref) {
   const taches = S.taches.map((r) => Object.assign({}, r, {fait: r.fait === true || r.fait === 'true'}));
   const lignes = S.fin.lignes.map((l) => Object.assign({}, l, {valeur: num(l.valeur) || 0, investi: num(l.investi) || 0}));
   const jours = S.fin.jours.map((j) => Object.assign({}, j, {de_cote: num(j.de_cote) || 0})).filter((j) => j.date && j.date <= today).sort((a, b) => a.date.localeCompare(b.date));
+  const G = OBJ();
   const C = {sport, sante, taches, lignes, jours, today};
   C.vide = !sport.length && !sante.length && !jours.length;
   const f7 = dA(6);
@@ -50,13 +58,13 @@ function calc(ref) {
   C.gains = months.map((mm) => { const b = jours.filter((j) => j.date.slice(0, 7) < mm), i = jours.filter((j) => j.date.slice(0, 7) === mm); const bs = b.length ? b[b.length - 1] : i[0]; return i[i.length - 1].de_cote - bs.de_cote; });
   // Humeur
   let ep = 0, epT = 'Pas encore de relevé';
-  if (C.ceMois !== null) { const v = C.ceMois; if (v >= 200) { ep = 25; epT = 'Beau mois d’épargne'; } else if (v >= 50) { ep = 15; epT = 'Tu mets de côté'; } else if (v > 0) { ep = 8; epT = 'Un peu de côté'; } else if (v === 0) { epT = 'Rien de côté ce mois-ci'; } else { ep = -15; epT = 'Épargne entamée'; } }
+  if (C.ceMois !== null) { const v = C.ceMois; if (v >= G.epargne) { ep = 25; epT = 'Objectif d’épargne atteint'; } else if (v >= G.epargne / 4) { ep = 15; epT = 'Tu mets de côté'; } else if (v > 0) { ep = 8; epT = 'Un peu de côté'; } else if (v === 0) { epT = 'Rien de côté ce mois-ci'; } else { ep = -15; epT = 'Épargne entamée'; } }
   const mn = C.semaine.minutes; let sp, spT;
-  if (mn >= 150) { sp = 25; spT = 'Objectif sport atteint'; } else if (mn >= 60) { sp = 12; spT = 'Bonne semaine de sport'; } else if (mn > 0) { sp = 4; spT = 'Un peu de sport'; } else { sp = -15; spT = 'Pas de sport en 7 jours'; }
+  if (mn >= G.sport) { sp = 25; spT = 'Objectif sport atteint'; } else if (mn >= G.sport * 0.4) { sp = 12; spT = 'Bonne semaine de sport'; } else if (mn > 0) { sp = 4; spT = 'Un peu de sport'; } else { sp = -15; spT = 'Pas de sport en 7 jours'; }
   const p30 = pp.filter((r) => r.date >= dA(30)); let po = 0, poT = 'Pas assez de pesées'; C.dPoids = 0;
   if (p30.length >= 2) { const d = p30[p30.length - 1].poids - p30[0].poids; C.dPoids = d; if (d <= -0.3) { po = 12; poT = 'Poids en baisse'; } else if (d >= 0.5) { po = -8; poT = 'Poids en hausse'; } else { po = 3; poT = 'Poids stable'; } }
   let so = 0, soT = 'Sommeil non noté', baille = false;
-  if (sl.length) { const a = avg(sl); if (a >= 7) { so = 5; soT = 'Bien dormi'; } else if (a >= 6) { soT = 'Sommeil correct'; } else { so = -8; soT = 'Nuits trop courtes'; baille = true; } }
+  if (sl.length) { const a = avg(sl); if (a >= G.sommeil) { so = 5; soT = 'Bien dormi'; } else if (a >= G.sommeil - 1) { soT = 'Sommeil correct'; } else { so = -8; soT = 'Nuits trop courtes'; baille = true; } }
   let mo = 0, moT = 'Humeur non notée';
   if (hu.length) { const a = avg(hu); if (a >= 4) { mo = 5; moT = 'Bon moral'; } else if (a <= 2) { mo = -5; moT = 'Moral en baisse'; } else { moT = 'Moral moyen'; } }
   const score = Math.max(0, Math.min(100, 50 + ep + sp + po + so + mo));
@@ -67,7 +75,7 @@ function calc(ref) {
     raisons: [['💶', epT, ep], ['🏃', spT, sp], ['⚖️', poT, po], ['😴', soT, so], ['🙂', moT, mo]]};
   // Progression
   const weeks = {}; sport.forEach((r) => { weeks[weekKey(r.date)] = (weeks[weekKey(r.date)] || 0) + r.duree_min; });
-  const xp = Object.values(weeks).reduce((a, v) => a + (v >= 150 ? 3 : v >= 60 ? 2 : v > 0 ? 1 : 0), 0) + C.gains.reduce((a, g) => a + (g >= 200 ? 5 : g >= 50 ? 3 : 0), 0) + Math.floor(C.total / 1000) + Math.min(20, taches.filter((t) => t.fait).length);
+  const xp = Object.values(weeks).reduce((a, v) => a + (v >= G.sport ? 3 : v >= G.sport * 0.4 ? 2 : v > 0 ? 1 : 0), 0) + C.gains.reduce((a, g) => a + (g >= G.epargne ? 5 : g >= G.epargne / 4 ? 3 : 0), 0) + Math.floor(C.total / 1000) + Math.min(20, taches.filter((t) => t.fait).length);
   const st = [[0, 'Graine'], [5, 'Pousse'], [15, 'Bouton'], [30, 'Fleur'], [50, 'Arbuste']];
   let i = 0; st.forEach((s, n) => { if (xp >= s[0]) i = n; });
   C.p = {xp, stade: st[i][1], num: i + 1, debut: st[i][0], prochain: st[i + 1] ? st[i + 1][1] : null, suivant: st[i + 1] ? st[i + 1][0] : null};
@@ -77,18 +85,18 @@ function calc(ref) {
   let n = C.gains.length - 1; if (n >= 0 && C.gains[n] <= 0) n--; let em = 0; while (n >= 0 && C.gains[n] > 0) { em++; n--; }
   C.series = {sport: sw, epargne: em};
   const maxW = Math.max(0, ...Object.values(weeks)), bestM = Math.max(0, ...C.gains), done = taches.filter((t) => t.fait).length, ns = sport.length;
-  const sleepOk = sl.length >= 5 && avg(sl) >= 7;
+  const sleepOk = sl.length >= 5 && avg(sl) >= G.sommeil;
   C.badges = [
     ['👟', 'Premier pas', ns >= 1 ? 'Première séance faite' : 'Note ta première séance', ns >= 1],
-    ['💪', 'Semaine pleine', '150 min en une semaine', maxW >= 150],
+    ['💪', 'Semaine pleine', G.sport + ' min en une semaine', maxW >= G.sport],
     ['🔥', 'En feu', Math.min(sw, 3) + '/3 semaines d’affilée', sw >= 3],
     ['🏅', '10 séances', Math.min(ns, 10) + '/10 séances', ns >= 10],
     ['🐷', '1 000 €', '1 000 € de côté', C.total >= 1000],
     ['💰', '5 000 €', '5 000 € de côté', C.total >= 5000],
     ['🏦', '10 000 €', C.total >= 10000 ? '10 000 € de côté' : 'Encore ' + eur0(10000 - C.total), C.total >= 10000],
-    ['🌟', 'Mois en or', '200 € mis de côté en un mois', bestM >= 200],
+    ['🌟', 'Mois en or', eur0(G.epargne) + ' mis de côté en un mois', bestM >= G.epargne],
     ['📏', 'Première pesée', 'Note ton poids une fois', pp.length > 0],
-    ['😴', 'Gros dormeur', '7 h de moyenne sur 7 jours', sleepOk],
+    ['😴', 'Gros dormeur', n1(G.sommeil) + ' h de moyenne sur 7 jours', sleepOk],
     ['✅', 'Efficace', Math.min(done, 10) + '/10 tâches terminées', done >= 10]];
   let rythme = null;
   if (jours.length >= 2) { const dd = (new Date(jours[jours.length - 1].date) - new Date(jours[0].date)) / 864e5; if (dd >= 20) rythme = (jours[jours.length - 1].de_cote - jours[0].de_cote) / dd * 30.4; }
@@ -164,6 +172,23 @@ function barre(p, couleur, w, h) {
   if (p > 0) { const fg = new Path(); fg.addRoundedRect(new Rect(0, 0, Math.max(h, w * Math.min(1, p)), h), h / 2, h / 2); c.addPath(fg); c.setFillColor(new Color(couleur)); c.fillPath(); }
   return c.getImage();
 }
+function hash(s) { let x = 5381; for (let i = 0; i < s.length; i++) x = ((x << 5) + x + s.charCodeAt(i)) | 0; return (x >>> 0).toString(36); }
+async function imagePerso(C) {
+  const base = nomPousse(C), P = PERSO;
+  const defaut = P.couleur === 'humeur' && P.espece === 'pousse' && !Object.keys(P.acc || {}).length && (P.compagnon || 'aucun') === 'aucun' && P.yeux === 'ronds' && P.bouche === 'auto' && P.fetes !== false;
+  if (defaut) return image(base);
+  const now = new Date(), h = now.getHours(), dortW = h >= 23 || h < 7, noel = now.getMonth() === 11 && now.getDate() <= 26;
+  const params = {C: {h: {niveau: C.h.niveau, fane: C.h.fane, baille: false}, p: {stade: C.p.stade}, dPoids: 0, ceMois: null}, o: {perso: P, moment: dortW ? 'nuit' : 'jour', ciel: dortW ? 'nuit' : 'jour', fete: noel ? 'noel' : null, bonnetNuit: dortW}};
+  const f = fm.joinPath(dir, 'r1-' + hash(JSON.stringify(params)) + '.png');
+  if (fm.fileExists(f)) return fm.readImage(f);
+  try {
+    const wv = new WebView();
+    await wv.loadURL(IMG + 'rendu.html');
+    const url = await wv.evaluateJavaScript(`rendu(${JSON.stringify(params)}).then(completion).catch(() => completion(null))`, true);
+    if (url && String(url).startsWith('data:image')) { const img = Image.fromData(Data.fromBase64String(String(url).split(',')[1])); fm.writeImage(f, img); return img; }
+  } catch (e) {}
+  return image(base);
+}
 function nomPousse(C) {
   const now = new Date(), h = now.getHours(), m = now.getMonth() + 1, j = now.getDate();
   const dort = h >= 23 || h < 7;
@@ -196,10 +221,10 @@ function carte(st, w, h) { const c = st.addStack(); c.layoutVertically(); c.back
 /* ---------- Les widgets ---------- */
 async function wPousse(w, C) {
   w.setPadding(8, 10, 12, 10);
-  const img = await image(nomPousse(C));
+  const img = await imagePerso(C);
   centre(w, (s) => { if (img) { const i = s.addImage(img); i.imageSize = new Size(98, 98); } });
   w.addSpacer(2);
-  centre(w, (s) => { s.centerAlignContent(); txt(s, 'Pousse', 15, TXT, 'serif'); s.addSpacer(5); txt(s, '● ' + niveauTxt(C), 11, new Color(mix(MOOD[C.h.niveau], '#000000', 0.35))); });
+  centre(w, (s) => { s.centerAlignContent(); txt(s, PERSO.nom, 15, TXT, 'serif'); s.addSpacer(5); txt(s, '● ' + niveauTxt(C), 11, new Color(mix(MOOD[C.h.niveau], '#000000', 0.35))); });
   centre(w, (s) => txt(s, phrase(C), 10.5, MUT, 'regular'));
 }
 async function wArgent(w, C) {
@@ -210,26 +235,26 @@ async function wArgent(w, C) {
   txt(w, signe(C.ceMois) + ' ce mois-ci', 12, C.ceMois > 0 ? OK : C.ceMois < 0 ? BAD : MUT);
   w.addSpacer(8);
   const ob = C.objectifs[0];
-  const i = w.addImage(barre(ob ? ob.part : Math.max(0, (C.ceMois || 0) / 200), '#E0A526', 260, 14)); i.imageSize = new Size(130, 7);
+  const i = w.addImage(barre(ob ? ob.part : Math.max(0, (C.ceMois || 0) / OBJ().epargne), '#E0A526', 260, 14)); i.imageSize = new Size(130, 7);
   w.addSpacer(4);
-  txt(w, ob ? `${Math.round(ob.part * 100)} % de « ${ob.nom} »` : 'Objectif du mois : 200 €', 10, MUT, 'regular');
+  txt(w, ob ? `${Math.round(ob.part * 100)} % de « ${ob.nom} »` : 'Objectif du mois : ' + eur0(OBJ().epargne), 10, MUT, 'regular');
 }
 async function wSport(w, C) {
   w.setPadding(12, 12, 12, 12);
   txt(w, '🏃 Sport', 12, MUT);
   w.addSpacer();
-  centre(w, (s) => { const i = s.addImage(anneau(C.semaine.minutes / OBJ_SPORT, '#2FA66B', 180, String(C.semaine.minutes), 'sur 150 min')); i.imageSize = new Size(86, 86); });
+  centre(w, (s) => { const i = s.addImage(anneau(C.semaine.minutes / OBJ().sport, '#2FA66B', 180, String(C.semaine.minutes), 'sur ' + OBJ().sport + ' min')); i.imageSize = new Size(86, 86); });
   w.addSpacer();
   centre(w, (s) => txt(s, `${C.semaine.seances} séance${C.semaine.seances > 1 ? 's' : ''} · 🔥 ${C.series.sport}`, 11, MUT));
 }
 async function wJour(w, C, D) {
   w.setPadding(10, 12, 10, 14);
   const h = w.addStack(); h.centerAlignContent();
-  const img = await image(nomPousse(C));
+  const img = await imagePerso(C);
   if (img) { const i = h.addImage(img); i.imageSize = new Size(118, 118); }
   h.addSpacer(8);
   const v = h.addStack(); v.layoutVertically();
-  const t = v.addStack(); t.centerAlignContent(); txt(t, 'Pousse', 17, TXT, 'serif'); t.addSpacer(6); txt(t, '● ' + niveauTxt(C), 11, new Color(mix(MOOD[C.h.niveau], '#000000', 0.35)));
+  const t = v.addStack(); t.centerAlignContent(); txt(t, PERSO.nom, 17, TXT, 'serif'); t.addSpacer(6); txt(t, '● ' + niveauTxt(C), 11, new Color(mix(MOOD[C.h.niveau], '#000000', 0.35)));
   txt(v, phrase(C), 11, MUT, 'regular');
   v.addSpacer(6);
   const nx = prochain(D), td = aFaire(C);
@@ -242,12 +267,12 @@ async function wJour(w, C, D) {
 async function wTableau(w, C, D) {
   w.setPadding(14, 14, 14, 14);
   const h = w.addStack(); h.centerAlignContent();
-  const img = await image(nomPousse(C));
+  const img = await imagePerso(C);
   if (img) { const i = h.addImage(img); i.imageSize = new Size(96, 96); }
   h.addSpacer(10);
   const v = h.addStack(); v.layoutVertically();
   txt(v, new Date().toLocaleDateString('fr-BE', {weekday: 'long', day: 'numeric', month: 'long'}), 11, MUT, 'regular');
-  const t = v.addStack(); t.centerAlignContent(); txt(t, 'Pousse', 21, TXT, 'serif'); t.addSpacer(6); txt(t, '● ' + niveauTxt(C), 12, new Color(mix(MOOD[C.h.niveau], '#000000', 0.35)));
+  const t = v.addStack(); t.centerAlignContent(); txt(t, PERSO.nom, 21, TXT, 'serif'); t.addSpacer(6); txt(t, '● ' + niveauTxt(C), 12, new Color(mix(MOOD[C.h.niveau], '#000000', 0.35)));
   txt(v, phrase(C), 12, MUT, 'regular');
   v.addSpacer(5);
   const b = v.addImage(barre(C.h.score / 100, mix(MOOD[C.h.niveau], '#000000', 0.15), 300, 12)); b.imageSize = new Size(150, 6);
@@ -256,7 +281,7 @@ async function wTableau(w, C, D) {
   const r1 = w.addStack(); 
   let c = carte(r1, W, H); txt(c, '💶 Épargne', 10.5, MUT); c.addSpacer(); txt(c, C.lignes.length ? eur0(C.total) : '—', 19, TXT, 'serif'); txt(c, signe(C.ceMois) + ' ce mois', 10.5, C.ceMois > 0 ? OK : C.ceMois < 0 ? BAD : MUT);
   r1.addSpacer(8);
-  c = carte(r1, W, H); const sp = c.addStack(); sp.centerAlignContent(); const vv = sp.addStack(); vv.layoutVertically(); txt(vv, '🏃 Sport', 10.5, MUT); vv.addSpacer(); txt(vv, `${C.semaine.minutes} min`, 19, TXT, 'serif'); txt(vv, `${C.semaine.seances} séance${C.semaine.seances > 1 ? 's' : ''}`, 10.5, MUT, 'regular'); sp.addSpacer(); const ri = sp.addImage(anneau(C.semaine.minutes / OBJ_SPORT, '#2FA66B', 100)); ri.imageSize = new Size(38, 38);
+  c = carte(r1, W, H); const sp = c.addStack(); sp.centerAlignContent(); const vv = sp.addStack(); vv.layoutVertically(); txt(vv, '🏃 Sport', 10.5, MUT); vv.addSpacer(); txt(vv, `${C.semaine.minutes} min`, 19, TXT, 'serif'); txt(vv, `${C.semaine.seances} séance${C.semaine.seances > 1 ? 's' : ''}`, 10.5, MUT, 'regular'); sp.addSpacer(); const ri = sp.addImage(anneau(C.semaine.minutes / OBJ().sport, '#2FA66B', 100)); ri.imageSize = new Size(38, 38);
   w.addSpacer(8);
   const r2 = w.addStack();
   c = carte(r2, W, H); txt(c, '❤️ Santé', 10.5, MUT); c.addSpacer(); txt(c, C.poids !== null ? `${n1(C.poids)} kg` : '—', 19, TXT, 'serif'); txt(c, C.sommeil !== null ? `😴 ${n1(C.sommeil)} h / nuit` : 'Sommeil non noté', 10.5, MUT, 'regular');
@@ -286,6 +311,7 @@ async function construire(type, D) {
     return w;
   }
   S = Object.assign({sport: [], sante: [], taches: [], objectifs: [], fin: {lignes: [], jours: []}, recap: [], agenda: []}, D);
+  lirePerso(D);
   const C = calc(new Date());
   fond(w, C.h.fane ? MOOD.Triste : MOOD[C.h.niveau]);
   await TYPES[type][0](w, C, D);

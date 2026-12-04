@@ -9,8 +9,9 @@
 <meta name="apple-mobile-web-app-title" content="Pousse">
 <meta name="theme-color" content="#101113">
 <title>Pousse</title>
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest" id="lien-manifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png" id="lien-icone">
+<script>(function(){var m=location.search.match(/[?&]icone=(\w+)/),i=m?m[1]:null;try{if(i)localStorage.setItem('pousse-icone',i);else i=localStorage.getItem('pousse-icone')}catch(e){}if(i&&i!=='classique'){document.getElementById('lien-icone').href='icones/'+i+'.png';document.getElementById('lien-manifest').href='icones/'+i+'.webmanifest'}})();</script>
 <link rel="icon" type="image/png" href="icon-192.png">
 <style>
 :root{--fg:#1B1F24;--muted:#6B7280;--bg:#F4F2EE;--panel:#FFFFFF;--line:rgba(0,0,0,.08);--ok:#1E9E5A;--bad:#D23B4E;--grid:rgba(0,0,0,.07);--mood:#7CC6A4;--serif:'New York','Iowan Old Style',Georgia,serif;--sans:-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',system-ui,sans-serif;--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px)}
@@ -291,6 +292,42 @@ html.fete-nouvelan #accueil::after{background-image:radial-gradient(4px 8px at 8
 @keyframes barre{0%,60%,100%{transform:translateY(0);opacity:.5}75%{transform:translateY(-7px);opacity:.85}}
 html:has(#accueil:not(.out)),html:has(#accueil:not(.out)) body{background:var(--sol,var(--bg))}
 #scene{bottom:-2px}
+
+/* Personnalisation */
+.perso h3{margin:18px 0 8px;font-size:15px}
+.choix{display:flex;flex-wrap:wrap;gap:8px}
+.choix button{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:74px;padding:9px 10px;border-radius:16px;border:2px solid transparent;background:var(--panel);color:var(--fg);font:inherit;font-size:12.5px;cursor:pointer}
+.choix button[aria-pressed=true]{border-color:var(--fg)}
+.choix button:disabled{opacity:.45;filter:grayscale(1);cursor:default}
+.choix button .e{font-size:24px;line-height:1.1}
+.choix button small{color:var(--muted);font-size:10.5px;max-width:92px;text-align:center}
+.choix .mini-p{width:84px;height:78px}
+.choix.couleurs button{min-width:0;width:46px;height:46px;padding:0;border-radius:50%;justify-content:center}
+.choix.couleurs i{display:block;width:34px;height:34px;border-radius:50%}
+.choix.couleurs .arc{background:conic-gradient(#F2B84B,#5DC48A,#7CC6A4,#8FB8DE,#9AA5B1,#F2B84B)}
+.choix.icones img{width:58px;height:58px;border-radius:14px}
+.nom-in{display:flex;gap:8px;align-items:center}.nom-in .in{max-width:220px}
+.objs{display:flex;flex-direction:column;gap:8px}
+.objs label{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px}
+.objs span{display:flex;align-items:center;gap:6px;color:var(--muted)}
+.objs .in{width:92px;text-align:right}
+.ordre{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.ordre li{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:14px;background:var(--panel);font-size:14px}
+.ordre li span{flex:1}
+.ordre li.off span{opacity:.45;text-decoration:line-through}
+.ordre button{border:0;background:color-mix(in srgb,var(--fg) 8%,transparent);color:var(--fg);width:32px;height:32px;border-radius:10px;font-size:15px;cursor:pointer}
+.ordre button:disabled{opacity:.3}
+.ordre input{width:20px;height:20px;accent-color:#2FA66B}
+.etapes{display:flex;flex-direction:column;gap:6px;font-size:14px;padding:10px 12px;border-radius:14px;background:var(--panel)}.etapes p{margin:0}
+@media (prefers-reduced-motion:no-preference){.vole{animation:vole 3.2s ease-in-out infinite}.aile{animation:aile .35s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}.rampe{animation:rampe 9s ease-in-out infinite}}
+@keyframes vole{0%,100%{transform:translate(0,0)}50%{transform:translate(8px,-8px)}}
+@keyframes aile{to{transform:scaleX(.45)}}
+@keyframes rampe{0%,100%{transform:translateX(0)}50%{transform:translateX(-10px)}}
+html.f-ronde{--serif:ui-rounded,'SF Pro Rounded','Arial Rounded MT Bold','Nunito',system-ui,sans-serif;--sans:ui-rounded,'SF Pro Rounded',-apple-system,system-ui,sans-serif}
+html.f-manuscrite{--serif:'Bradley Hand','Noteworthy','Segoe Print','Comic Sans MS',cursive}
+html.f-machine{--serif:'American Typewriter','Courier New',Courier,monospace}
+html.f-moderne{--serif:'Avenir Next','Futura','Helvetica Neue',system-ui,sans-serif}
+.sky-espace #scene{background:linear-gradient(180deg,#05030F 0%,#1A1040 55%,#3B2366 100%)!important}
 </style>
 </head>
 <body>
@@ -299,7 +336,7 @@ html:has(#accueil:not(.out)),html:has(#accueil:not(.out)) body{background:var(--
   <p class="date" data-t="date"></p>
   <p class="hello" data-t="salut"></p>
   <div class="mascot" data-mascot data-poke></div>
-  <div class="name"><b>Pousse</b><span class="level" data-t="niveau"></span></div>
+  <div class="name"><b data-nom>Pousse</b><span class="level" data-t="niveau"></span></div>
   <p class="bubble" data-t="message"></p>
   <div class="hint" aria-hidden="true"><span class="barre"></span></div>
 </section>
@@ -312,7 +349,7 @@ html:has(#accueil:not(.out)),html:has(#accueil:not(.out)) body{background:var(--
   </div>
   <div class="tiles" id="tiles">
     <button class="tile w2" data-open="finances" style="--c:#E0A526"><span class="tile-h">💶 Finances</span><span class="tile-viz" id="t-fin-viz"></span><span class="tile-v" id="t-fin-v">—</span><span class="tile-s" id="t-fin-s"></span></button>
-    <button class="tile" data-open="sport" style="--c:#2FA66B"><span class="tile-h">🏃 Sport</span><span class="tile-viz" id="t-sport-viz"></span><span class="tile-v" id="t-sport-v">—</span><span class="tile-s">min sur 150 cette semaine</span></button>
+    <button class="tile" data-open="sport" style="--c:#2FA66B"><span class="tile-h">🏃 Sport</span><span class="tile-viz" id="t-sport-viz"></span><span class="tile-v" id="t-sport-v">—</span><span class="tile-s" id="t-sport-s">min sur 150 cette semaine</span></button>
     <button class="tile" data-open="sante" style="--c:#E2557A"><span class="tile-h">❤️ Santé</span><span class="tile-viz" id="t-sante-viz"></span><span class="tile-v" id="t-sante-v">—</span><span class="tile-s" id="t-sante-s"></span></button>
     <button class="tile" data-open="agenda" style="--c:#4F7CFF"><span class="tile-h">📅 Agenda</span><span class="tile-v" id="t-agenda-v">—</span><span class="tile-s" id="t-agenda-s"></span></button>
     <button class="tile" data-open="mails" style="--c:#8A5CF6"><span class="tile-h">✉️ Mails <span class="pastille" id="t-mails-p"></span></span><span class="tile-v" id="t-mails-v">—</span><span class="tile-s" id="t-mails-s"></span></button>
@@ -328,17 +365,17 @@ html:has(#accueil:not(.out)),html:has(#accueil:not(.out)) body{background:var(--
 <div id="scrim"></div>
 
 <section class="sheet" id="fiche-pousse" aria-label="Pousse">
-  <div class="sh-h"><div class="grab"></div><div class="sh-t"><h2><span class="ico">🌱</span>Pousse</h2><button class="close" aria-label="Fermer">×</button></div></div>
+  <div class="sh-h"><div class="grab"></div><div class="sh-t"><h2><span class="ico">🌱</span><span data-nom>Pousse</span></h2><button class="close" aria-label="Fermer">×</button></div></div>
   <div class="sh-b"><div class="center">
     <div class="mascot" data-mascot></div>
-    <div class="name"><b>Pousse</b><span class="level" data-t="niveau"></span></div>
+    <div class="name"><b data-nom>Pousse</b><span class="level" data-t="niveau"></span></div>
     <div class="sub" id="stade"></div>
     <div class="xp"><i id="xp"></i></div>
     <p class="bubble" data-t="message"></p>
     <div class="meter"><div class="meter-t"><span>Humeur</span><span><b data-t="score"></b> / 100</span></div><div class="trk"><span class="pin" id="pin"></span></div></div>
     <ul class="reasons" id="raisons"></ul>
     <p class="sub" id="extras"></p>
-    <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center"><button class="chip" data-open="journal">📖 Journal de Pousse</button><button class="chip" data-open="garderobe">👕 Garde-robe</button><button class="chip" data-open="bilan">🎁 Bilan de l’année</button></div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center"><button class="chip" data-open="journal">📖 Journal de Pousse</button><button class="chip" data-open="garderobe">🎨 Personnaliser</button><button class="chip" data-open="bilan">🎁 Bilan de l’année</button></div>
     <button class="chip" data-accueil>↩ Revenir à l’écran Pousse</button>
   </div></div>
 </section>
@@ -442,12 +479,12 @@ html:has(#accueil:not(.out)),html:has(#accueil:not(.out)) body{background:var(--
   </div>
 </section>
 
-<section class="sheet" id="fiche-garderobe" style="--c:#C9852C" aria-label="Garde-robe">
-  <div class="sh-h"><div class="grab"></div><div class="sh-t"><h2><span class="ico">👕</span>Garde-robe</h2><button class="close" aria-label="Fermer">×</button></div></div>
+<section class="sheet perso" id="fiche-garderobe" style="--c:#C9852C" aria-label="Garde-robe">
+  <div class="sh-h"><div class="grab"></div><div class="sh-t"><h2><span class="ico">🎨</span>Personnaliser</h2><button class="close" aria-label="Fermer">×</button></div></div>
   <div class="sh-b">
     <div class="center"><div class="mascot" data-mascot data-poke style="width:min(46vw,180px)"></div></div>
-    <p class="sub">Débloque des accessoires en gagnant de l’XP, puis choisis celui que Pousse porte. Pendant les fêtes, sa tenue de fête passe avant le chapeau.</p>
-    <div class="wardrobe" id="wardrobe"></div>
+    <p class="sub">Touche une option pour l’essayer. Les accessoires se débloquent avec l’XP. Un chapeau que tu choisis passe avant la tenue de fête.</p>
+    <div id="wardrobe"></div>
   </div>
 </section>
 
@@ -459,6 +496,28 @@ html:has(#accueil:not(.out)),html:has(#accueil:not(.out)) body{background:var(--
     <h3>Ton anniversaire 🎂</h3>
     <p class="sub">Pour que Pousse le fête avec toi.</p>
     <input class="in" type="date" id="anniv" style="max-width:220px">
+    <h3>Tes objectifs 🎯</h3>
+    <div class="objs">
+      <label>🏃 Sport par semaine<span><input class="in" type="number" inputmode="numeric" min="30" max="1500" step="10" id="obj-sport"> min</span></label>
+      <label>💶 Épargne par mois<span><input class="in" type="number" inputmode="numeric" min="10" max="100000" step="10" id="obj-epargne"> €</span></label>
+      <label>😴 Sommeil par nuit<span><input class="in" type="number" inputmode="decimal" min="4" max="12" step="0.5" id="obj-sommeil"> h</span></label>
+    </div>
+    <h3>Décor 🏞️</h3>
+    <div class="choix" id="choix-decor"></div>
+    <h3>Écriture ✍️</h3>
+    <div class="choix" id="choix-police"></div>
+    <h3>Tuiles du tableau de bord 🧩</h3>
+    <p class="sub">Change l’ordre avec les flèches, décoche celles que tu ne veux pas voir.</p>
+    <ul class="ordre" id="ordre-tuiles"></ul>
+    <h3>Icône de l’app 🖼️</h3>
+    <div class="choix icones" id="choix-icone"></div>
+    <p class="sub" id="icone-aide">L’iPhone ne change l’icône qu’en réinstallant l’app : choisis-en une, puis suis les étapes.</p>
+    <div id="icone-etapes" hidden class="etapes">
+      <p>1. Copie ton lien Pousse (tu devras le recoller) : <button class="chip" id="copy-lien">🔑 Copier mon lien</button></p>
+      <p>2. Copie le lien d’installation : <button class="chip" id="copy-install">📋 Copier le lien d’installation</button></p>
+      <p>3. Supprime l’app Pousse de ton écran d’accueil, colle le lien d’installation dans <b>Safari</b>, puis Partager → <b>Sur l’écran d’accueil</b>.</p>
+      <p>4. Ouvre la nouvelle app et recolle ton lien Pousse.</p>
+    </div>
     <h3>Widgets 📱</h3>
     <p class="sub">Pousse sur ton écran d’accueil : installe l’app gratuite <b>Scriptable</b>, puis copie ce code. Ton lien est déjà dedans.</p>
     <button class="chip" id="copy-widget" style="align-self:flex-start">📋 Copier le code des widgets</button>
@@ -488,6 +547,7 @@ html:has(#accueil:not(.out)),html:has(#accueil:not(.out)) body{background:var(--
   <div class="bl-nav"><button id="bl-prev" aria-label="Écran précédent"></button><button id="bl-next" aria-label="Écran suivant"></button></div>
 </section>
 
+<script src="pousse-dessin.js"></script>
 <script>
 'use strict';
 const $ = (s) => document.querySelector(s);
@@ -499,15 +559,11 @@ const eur = (v) => new Intl.NumberFormat('fr-BE', {style: 'currency', currency: 
 const eur0 = (v) => new Intl.NumberFormat('fr-BE', {style: 'currency', currency: 'EUR', maximumFractionDigits: 0}).format(v);
 const n1 = (v) => new Intl.NumberFormat('fr-BE', {maximumFractionDigits: 1}).format(v);
 const mk = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt !== undefined) e.textContent = txt; return e; };
-const svgEl = (tag, attrs, parent) => { const e = document.createElementNS('http://www.w3.org/2000/svg', tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.append(e); return e; };
+
 const lnk = (txt, url, cls) => { const ok = /^https:\/\//.test(url || ''); const e = mk(ok ? 'a' : 'span', cls, txt); if (ok) { e.href = url; e.target = '_blank'; e.rel = 'noopener'; } return e; };
 const weekKey = (s) => { const d = new Date(String(s) + 'T00:00:00'); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return key(d); };
 const store = {get: (k, d) => { try { const v = localStorage.getItem(k); return v === null ? d : v; } catch (e) { return d; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} }};
-const OBJ_SPORT = 150;
-const MOOD = {Ravi: '#F2B84B', Content: '#5DC48A', 'Ça va': '#7CC6A4', Bof: '#8FB8DE', Triste: '#9AA5B1'};
-const NIVEAUX = ['Triste', 'Bof', 'Ça va', 'Content', 'Ravi'];
-const shade = (hex, a) => { const n = parseInt(hex.slice(1), 16); const t = a < 0 ? 0 : 255, p = Math.abs(a); const c = [n >> 16, (n >> 8) & 255, n & 255].map((v) => Math.round(v + (t - v) * p)); return '#' + ((1 << 24) | (c[0] << 16) | (c[1] << 8) | c[2]).toString(16).slice(1); };
-const BODY = 'M100 66 C146 66 166 98 164 132 C162 166 134 182 100 182 C66 182 38 166 36 132 C34 98 54 66 100 66 Z';
+
 const vibrer = (ms) => { try { if (navigator.vibrate) navigator.vibrate(ms); } catch (e) {} };
 
 /* ---------- Données ---------- */
@@ -526,6 +582,7 @@ async function charger(silent) {
     if (d.error) throw new Error(d.error);
     S = Object.assign(S, d);
     save();
+    persoDepuisFeuille();
     rendre();
   } catch (e) {
     $('#status').textContent = 'Hors ligne · données du ' + (S.maj ? new Date(S.maj).toLocaleString('fr-BE', {day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'}) : '—');
@@ -561,6 +618,133 @@ async function supprimer(table, id) {
   try { await envoyer(table, 'delete', id); save(); } catch (e) { S[table] = old; rendre(); toast('Pas supprimé : vérifie ta connexion'); }
 }
 
+
+/* ---------- Personnalisation ---------- */
+function chargerPerso() {
+  let p = {};
+  try { p = JSON.parse(store.get('pousse-perso', '{}')) || {}; } catch (e) {}
+  const old = store.get('pousse-acc', null);
+  if (old && !p.acc) { const g = GARDE.find((x) => x.id === old); p.acc = g ? {[g.slot]: g.id} : {}; }
+  return fusionPerso(p);
+}
+let perso = chargerPerso();
+const OBJ = () => perso.obj;
+const NOM = () => perso.nom || 'Pousse';
+function compagnonsDebloques(C) {
+  let l = []; try { l = JSON.parse(store.get('pousse-compagnons', '[]')); } catch (e) {}
+  const add = (x) => { if (!l.includes(x)) { l.push(x); store.set('pousse-compagnons', JSON.stringify(l)); if (C.vide === false) setTimeout(() => bravo('Nouveau compagnon débloqué : ' + COMPAGNONS.find((c) => c[0] === x)[2]), 600); } };
+  if (C.series.sport >= 2) add('papillon');
+  if (C.series.epargne >= 2) add('coccinelle');
+  if (C.p.xp >= 20) add('escargot');
+  return l;
+}
+function persoVisible(C) {
+  const p = fusionPerso(perso);
+  Object.keys(p.acc).forEach((s) => { const g = GARDE.find((x) => x.id === p.acc[s]); if (!g || g.xp > C.p.xp) delete p.acc[s]; });
+  if (p.compagnon !== 'aucun' && !compagnonsDebloques(C).includes(p.compagnon)) p.compagnon = 'aucun';
+  return p;
+}
+let persoTimer = null;
+function majPerso(ch) {
+  perso = fusionPerso(Object.assign({}, perso, ch, {t: Date.now()}));
+  store.set('pousse-perso', JSON.stringify(perso));
+  appliquerPerso(); rendre();
+  clearTimeout(persoTimer); persoTimer = setTimeout(envoyerPerso, 1200);
+}
+const ligneReglages = () => S.objectifs.find((o) => o.nom === '__perso__');
+async function envoyerPerso() {
+  if (!api() || !perso.t) return;
+  const j = JSON.stringify(perso), r = ligneReglages();
+  try {
+    if (r) { if (String(r.id).startsWith('tmp')) return; r.montant = j; await envoyer('objectifs', 'update', r.id, {montant: j}); }
+    else { const tmp = {id: 'tmp' + Date.now(), nom: '__perso__', montant: j}; S.objectifs.push(tmp); const d = await envoyer('objectifs', 'add', null, {nom: '__perso__', montant: j, cree: new Date().toISOString()}); tmp.id = d.id; }
+    save();
+  } catch (e) {}
+}
+function persoDepuisFeuille() {
+  const r = ligneReglages(); if (!r) { if (perso.t) envoyerPerso(); return; }
+  try { const p = JSON.parse(r.montant); if ((p.t || 0) > (perso.t || 0)) { perso = fusionPerso(p); store.set('pousse-perso', JSON.stringify(perso)); appliquerPerso(); } else if ((perso.t || 0) > (p.t || 0)) envoyerPerso(); } catch (e) {}
+}
+const TUILES = [['finances', '💶 Finances'], ['sport', '🏃 Sport'], ['sante', '❤️ Santé'], ['agenda', '📅 Agenda'], ['mails', '✉️ Mails'], ['taches', '✅ Tâches'], ['badges', '🏆 Badges'], ['recap', '🌙 Récap']];
+const ordreTuiles = () => { const o = (perso.tuiles || []).filter((id) => TUILES.some((t) => t[0] === id)); TUILES.forEach((t) => { if (!o.includes(t[0])) o.push(t[0]); }); return o; };
+const DECORS = [['jardin', 'Jardin', '🌳'], ['plage', 'Plage', '🏖️'], ['montagne', 'Montagne', '🏔️'], ['ville', 'Ville', '🌃'], ['espace', 'Espace', '🚀']];
+const POLICES = [['elegante', 'Élégante', "'New York','Iowan Old Style',Georgia,serif"], ['ronde', 'Ronde', "ui-rounded,'SF Pro Rounded','Arial Rounded MT Bold',system-ui,sans-serif"], ['moderne', 'Moderne', "'Avenir Next',Futura,'Helvetica Neue',sans-serif"], ['manuscrite', 'Manuscrite', "'Bradley Hand',Noteworthy,'Segoe Print',cursive"], ['machine', 'Machine à écrire', "'American Typewriter','Courier New',monospace"]];
+const ICONES = [['classique', 'Classique'], ['fleur', 'En fleur'], ['nuit', 'La nuit'], ['cactus', 'Cactus'], ['noel', 'Noël']];
+function appliquerPerso() {
+  const cl = document.documentElement.classList;
+  POLICES.forEach((p) => cl.remove('f-' + p[0])); if (perso.police !== 'elegante') cl.add('f-' + perso.police);
+  const box = $('#tiles'); if (box) { ordreTuiles().forEach((id) => { const t = box.querySelector(`.tile[data-open="${id}"]`); if (t) { box.append(t); t.hidden = perso.cachees.includes(id); } }); const b = $('#t-bilan'); if (b) box.append(b); }
+  $$('[data-nom]').forEach((e) => { e.textContent = NOM(); });
+}
+function choixBoutons(box, items, actuel, onPick, opts) {
+  box.replaceChildren();
+  items.forEach((it) => {
+    const b = mk('button'); b.type = 'button'; b.setAttribute('aria-pressed', String(it.id === actuel));
+    if (it.node) b.append(it.node); else if (it.e) b.append(mk('span', 'e', it.e));
+    if (it.nom) b.append(mk('span', '', it.nom));
+    if (it.note) b.append(mk('small', '', it.note));
+    if (it.label) b.setAttribute('aria-label', it.label);
+    b.disabled = !!it.off;
+    b.onclick = () => { onPick(it.id); vibrer(10); };
+    box.append(b);
+  });
+}
+function reglagesPerso() {
+  $('#obj-sport').value = perso.obj.sport; $('#obj-epargne').value = perso.obj.epargne; $('#obj-sommeil').value = perso.obj.sommeil;
+  choixBoutons($('#choix-decor'), DECORS.map(([id, nom, e]) => ({id, nom, e})), perso.decor, (id) => majPerso({decor: id}));
+  choixBoutons($('#choix-police'), POLICES.map(([id, nom, f]) => { const n = mk('span', 'e', 'Aa'); n.style.fontFamily = f; return {id, nom, node: n}; }), perso.police, (id) => majPerso({police: id}));
+  const ul = $('#ordre-tuiles'); ul.replaceChildren(); const ordre = ordreTuiles();
+  ordre.forEach((id, i) => {
+    const t = TUILES.find((x) => x[0] === id), li = mk('li', perso.cachees.includes(id) ? 'off' : '');
+    const cb = mk('input'); cb.type = 'checkbox'; cb.checked = !perso.cachees.includes(id); cb.setAttribute('aria-label', 'Afficher ' + t[1]);
+    cb.onchange = () => majPerso({cachees: cb.checked ? perso.cachees.filter((x) => x !== id) : perso.cachees.concat(id)});
+    const up = mk('button', '', '↑'), dn = mk('button', '', '↓'); up.disabled = i === 0; dn.disabled = i === ordre.length - 1;
+    up.setAttribute('aria-label', 'Monter ' + t[1]); dn.setAttribute('aria-label', 'Descendre ' + t[1]);
+    const bouge = (d) => { const o = ordre.slice(); [o[i], o[i + d]] = [o[i + d], o[i]]; majPerso({tuiles: o}); reglagesPerso(); };
+    up.onclick = () => bouge(-1); dn.onclick = () => bouge(1);
+    li.append(cb, mk('span', '', t[1]), up, dn); ul.append(li);
+  });
+  const ic = store.get('pousse-icone-choix', store.get('pousse-icone', 'classique'));
+  choixBoutons($('#choix-icone'), ICONES.map(([id, nom]) => { const im = mk('img'); im.src = id === 'classique' ? 'apple-touch-icon.png' : 'icones/' + id + '.png'; im.alt = ''; return {id, nom, node: im}; }), ic, (id) => { store.set('pousse-icone-choix', id); reglagesPerso(); $('#icone-etapes').hidden = false; });
+}
+[['#obj-sport', 'sport', 30, 1500], ['#obj-epargne', 'epargne', 10, 100000], ['#obj-sommeil', 'sommeil', 4, 12]].forEach(([sel, k, lo, hi]) => {
+  $(sel).addEventListener('change', (e) => { const v = num(e.target.value); if (v === null) { e.target.value = perso.obj[k]; return; } const c = Math.min(hi, Math.max(lo, v)); e.target.value = c; majPerso({obj: Object.assign({}, perso.obj, {[k]: c})}); toast('Objectif mis à jour 🎯'); });
+});
+async function copier(t, msg) { try { await navigator.clipboard.writeText(t); toast(msg); vibrer(20); } catch (e) { prompt('Copie ce texte :', t); } }
+$('#copy-lien').addEventListener('click', () => copier(api(), 'Lien Pousse copié 🔑'));
+$('#copy-install').addEventListener('click', () => copier(location.origin + location.pathname + '?icone=' + store.get('pousse-icone-choix', 'classique'), 'Lien d’installation copié 📋'));
+function renduPerso(C) {
+  const wr = $('#wardrobe'); wr.replaceChildren();
+  const section = (titre) => { wr.append(mk('h3', '', titre)); const d = mk('div', 'choix'); wr.append(d); return d; };
+  const now = new Date();
+  const Cm = Object.assign({}, C, {ceMois: null, dPoids: 0, h: Object.assign({}, C.h, {baille: false})});
+  const mini = (ch) => { const m = mk('div', 'mini-p'); const p = Object.assign({}, persoVisible(C), {fetes: false}, ch); pousse(m, Cm, {perso: p, moment: 'jour', ciel: 'jour'}); return m; };
+  // Nom
+  wr.append(mk('h3', '', 'Son nom'));
+  const ni = mk('div', 'nom-in'); const inp = mk('input', 'in'); inp.maxLength = 18; inp.value = NOM(); inp.setAttribute('aria-label', 'Nom de ton personnage');
+  inp.onchange = () => { const v = inp.value.trim().slice(0, 18) || 'Pousse'; inp.value = v; majPerso({nom: v}); toast('Enchanté, ' + v + ' ! 🌱'); };
+  ni.append(inp); wr.append(ni);
+  // Couleur
+  const cc = section('Couleur'); cc.classList.add('couleurs');
+  choixBoutons(cc, COULEURS.map(([id, nom, hex]) => { const i = mk('i', hex ? '' : 'arc'); if (hex) i.style.background = hex; return {id, node: i, label: nom}; }), perso.couleur, (id) => majPerso({couleur: id}));
+  // Espèce
+  choixBoutons(section('Espèce'), ESPECES.map(([id, nom]) => ({id, nom, node: mini({espece: id})})), perso.espece, (id) => majPerso({espece: id}));
+  // Yeux et bouche
+  choixBoutons(section('Yeux'), YEUX.map(([id, nom]) => ({id, nom})), perso.yeux, (id) => majPerso({yeux: id}));
+  choixBoutons(section('Bouche'), BOUCHES.map(([id, nom]) => ({id, nom})), perso.bouche, (id) => majPerso({bouche: id}));
+  // Accessoires par emplacement
+  SLOTS.forEach(([slot, titre]) => {
+    const items = GARDE.filter((g) => g.slot === slot); if (!items.length) return;
+    const actuel = perso.acc[slot] || 'rien';
+    choixBoutons(section('Accessoire · ' + titre), [{id: 'rien', nom: 'Rien', e: '∅'}].concat(items.map((g) => ({id: g.id, nom: g.nom, e: g.e, note: C.p.xp >= g.xp ? '' : 'à ' + g.xp + ' XP', off: C.p.xp < g.xp}))), actuel, (id) => { const a = Object.assign({}, perso.acc); if (id === 'rien') delete a[slot]; else a[slot] = id; majPerso({acc: a}); danse(); });
+  });
+  // Fêtes
+  choixBoutons(section('Tenues de fête (Noël, anniversaire…)'), [{id: 'oui', nom: 'Oui', e: '🎅'}, {id: 'non', nom: 'Non', e: '🙅'}], perso.fetes === false ? 'non' : 'oui', (id) => majPerso({fetes: id === 'oui'}));
+  // Compagnon
+  const deb = compagnonsDebloques(C);
+  choixBoutons(section('Compagnon'), COMPAGNONS.map(([id, nom, e, cond]) => ({id, nom, e, note: id === 'aucun' || deb.includes(id) ? '' : cond, off: id !== 'aucun' && !deb.includes(id)})), persoVisible(C).compagnon, (id) => majPerso({compagnon: id}));
+}
+
 /* ---------- Calculs (à une date donnée) ---------- */
 function calc(ref) {
   const now = ref || new Date();
@@ -573,6 +757,7 @@ function calc(ref) {
   const taches = S.taches.map((r) => Object.assign({}, r, {fait: r.fait === true || r.fait === 'true'}));
   const lignes = S.fin.lignes.map((l) => Object.assign({}, l, {valeur: num(l.valeur) || 0, investi: num(l.investi) || 0}));
   const jours = S.fin.jours.map((j) => Object.assign({}, j, {de_cote: num(j.de_cote) || 0})).filter((j) => j.date && j.date <= today).sort((a, b) => a.date.localeCompare(b.date));
+  const G = OBJ();
   const C = {sport, sante, taches, lignes, jours, today};
   C.vide = !sport.length && !sante.length && !jours.length;
   const f7 = dA(6);
@@ -599,13 +784,13 @@ function calc(ref) {
   C.gains = months.map((mm) => { const b = jours.filter((j) => j.date.slice(0, 7) < mm), i = jours.filter((j) => j.date.slice(0, 7) === mm); const bs = b.length ? b[b.length - 1] : i[0]; return i[i.length - 1].de_cote - bs.de_cote; });
   // Humeur
   let ep = 0, epT = 'Pas encore de relevé';
-  if (C.ceMois !== null) { const v = C.ceMois; if (v >= 200) { ep = 25; epT = 'Beau mois d’épargne'; } else if (v >= 50) { ep = 15; epT = 'Tu mets de côté'; } else if (v > 0) { ep = 8; epT = 'Un peu de côté'; } else if (v === 0) { epT = 'Rien de côté ce mois-ci'; } else { ep = -15; epT = 'Épargne entamée'; } }
+  if (C.ceMois !== null) { const v = C.ceMois; if (v >= G.epargne) { ep = 25; epT = 'Objectif d’épargne atteint'; } else if (v >= G.epargne / 4) { ep = 15; epT = 'Tu mets de côté'; } else if (v > 0) { ep = 8; epT = 'Un peu de côté'; } else if (v === 0) { epT = 'Rien de côté ce mois-ci'; } else { ep = -15; epT = 'Épargne entamée'; } }
   const mn = C.semaine.minutes; let sp, spT;
-  if (mn >= 150) { sp = 25; spT = 'Objectif sport atteint'; } else if (mn >= 60) { sp = 12; spT = 'Bonne semaine de sport'; } else if (mn > 0) { sp = 4; spT = 'Un peu de sport'; } else { sp = -15; spT = 'Pas de sport en 7 jours'; }
+  if (mn >= G.sport) { sp = 25; spT = 'Objectif sport atteint'; } else if (mn >= G.sport * 0.4) { sp = 12; spT = 'Bonne semaine de sport'; } else if (mn > 0) { sp = 4; spT = 'Un peu de sport'; } else { sp = -15; spT = 'Pas de sport en 7 jours'; }
   const p30 = pp.filter((r) => r.date >= dA(30)); let po = 0, poT = 'Pas assez de pesées'; C.dPoids = 0;
   if (p30.length >= 2) { const d = p30[p30.length - 1].poids - p30[0].poids; C.dPoids = d; if (d <= -0.3) { po = 12; poT = 'Poids en baisse'; } else if (d >= 0.5) { po = -8; poT = 'Poids en hausse'; } else { po = 3; poT = 'Poids stable'; } }
   let so = 0, soT = 'Sommeil non noté', baille = false;
-  if (sl.length) { const a = avg(sl); if (a >= 7) { so = 5; soT = 'Bien dormi'; } else if (a >= 6) { soT = 'Sommeil correct'; } else { so = -8; soT = 'Nuits trop courtes'; baille = true; } }
+  if (sl.length) { const a = avg(sl); if (a >= G.sommeil) { so = 5; soT = 'Bien dormi'; } else if (a >= G.sommeil - 1) { soT = 'Sommeil correct'; } else { so = -8; soT = 'Nuits trop courtes'; baille = true; } }
   let mo = 0, moT = 'Humeur non notée';
   if (hu.length) { const a = avg(hu); if (a >= 4) { mo = 5; moT = 'Bon moral'; } else if (a <= 2) { mo = -5; moT = 'Moral en baisse'; } else { moT = 'Moral moyen'; } }
   const score = Math.max(0, Math.min(100, 50 + ep + sp + po + so + mo));
@@ -616,7 +801,7 @@ function calc(ref) {
     raisons: [['💶', epT, ep], ['🏃', spT, sp], ['⚖️', poT, po], ['😴', soT, so], ['🙂', moT, mo]]};
   // Progression
   const weeks = {}; sport.forEach((r) => { weeks[weekKey(r.date)] = (weeks[weekKey(r.date)] || 0) + r.duree_min; });
-  const xp = Object.values(weeks).reduce((a, v) => a + (v >= 150 ? 3 : v >= 60 ? 2 : v > 0 ? 1 : 0), 0) + C.gains.reduce((a, g) => a + (g >= 200 ? 5 : g >= 50 ? 3 : 0), 0) + Math.floor(C.total / 1000) + Math.min(20, taches.filter((t) => t.fait).length);
+  const xp = Object.values(weeks).reduce((a, v) => a + (v >= G.sport ? 3 : v >= G.sport * 0.4 ? 2 : v > 0 ? 1 : 0), 0) + C.gains.reduce((a, g) => a + (g >= G.epargne ? 5 : g >= G.epargne / 4 ? 3 : 0), 0) + Math.floor(C.total / 1000) + Math.min(20, taches.filter((t) => t.fait).length);
   const st = [[0, 'Graine'], [5, 'Pousse'], [15, 'Bouton'], [30, 'Fleur'], [50, 'Arbuste']];
   let i = 0; st.forEach((s, n) => { if (xp >= s[0]) i = n; });
   C.p = {xp, stade: st[i][1], num: i + 1, debut: st[i][0], prochain: st[i + 1] ? st[i + 1][1] : null, suivant: st[i + 1] ? st[i + 1][0] : null};
@@ -626,18 +811,18 @@ function calc(ref) {
   let n = C.gains.length - 1; if (n >= 0 && C.gains[n] <= 0) n--; let em = 0; while (n >= 0 && C.gains[n] > 0) { em++; n--; }
   C.series = {sport: sw, epargne: em};
   const maxW = Math.max(0, ...Object.values(weeks)), bestM = Math.max(0, ...C.gains), done = taches.filter((t) => t.fait).length, ns = sport.length;
-  const sleepOk = sl.length >= 5 && avg(sl) >= 7;
+  const sleepOk = sl.length >= 5 && avg(sl) >= G.sommeil;
   C.badges = [
     ['👟', 'Premier pas', ns >= 1 ? 'Première séance faite' : 'Note ta première séance', ns >= 1],
-    ['💪', 'Semaine pleine', '150 min en une semaine', maxW >= 150],
+    ['💪', 'Semaine pleine', G.sport + ' min en une semaine', maxW >= G.sport],
     ['🔥', 'En feu', Math.min(sw, 3) + '/3 semaines d’affilée', sw >= 3],
     ['🏅', '10 séances', Math.min(ns, 10) + '/10 séances', ns >= 10],
     ['🐷', '1 000 €', '1 000 € de côté', C.total >= 1000],
     ['💰', '5 000 €', '5 000 € de côté', C.total >= 5000],
     ['🏦', '10 000 €', C.total >= 10000 ? '10 000 € de côté' : 'Encore ' + eur0(10000 - C.total), C.total >= 10000],
-    ['🌟', 'Mois en or', '200 € mis de côté en un mois', bestM >= 200],
+    ['🌟', 'Mois en or', eur0(G.epargne) + ' mis de côté en un mois', bestM >= G.epargne],
     ['📏', 'Première pesée', 'Note ton poids une fois', pp.length > 0],
-    ['😴', 'Gros dormeur', '7 h de moyenne sur 7 jours', sleepOk],
+    ['😴', 'Gros dormeur', n1(G.sommeil) + ' h de moyenne sur 7 jours', sleepOk],
     ['✅', 'Efficace', Math.min(done, 10) + '/10 tâches terminées', done >= 10]];
   let rythme = null;
   if (jours.length >= 2) { const dd = (new Date(jours[jours.length - 1].date) - new Date(jours[0].date)) / 864e5; if (dd >= 20) rythme = (jours[jours.length - 1].de_cote - jours[0].de_cote) / dd * 30.4; }
@@ -661,174 +846,12 @@ function fete(d) {
 const FETE_TXT = {anniv: 'Joyeux anniversaire Amiël ! 🎂🎉', nouvelan: 'Bonne année ! 🥳 On fait de grandes choses cette année ?', noel: 'Ho ho ho ! 🎅 Joyeuses fêtes !', valentin: 'Je t’aime fort, tu sais ? 💕', paques: 'Joyeuses Pâques ! 🐰🥚', halloween: 'Bouh ! 🎃 Même pas peur.'};
 function moment(d) { const h = d.getHours(); return h >= 23 || h < 7 ? 'nuit' : h < 10 ? 'matin' : h < 18 ? 'jour' : 'soir'; }
 function ciel(d) { const h = d.getHours() + d.getMinutes() / 60; return h >= 6 && h < 9 ? 'aube' : h >= 9 && h < 17 ? 'jour' : h >= 17 && h < 20 ? 'soir' : 'nuit'; }
-const GARDE = [
-  {id: 'aucun', nom: 'Rien', e: '🌱', xp: 0},
-  {id: 'casquette', nom: 'Casquette', e: '🧢', xp: 5},
-  {id: 'echarpe', nom: 'Écharpe', e: '🧣', xp: 10},
-  {id: 'noeud', nom: 'Nœud pap', e: '🎀', xp: 15},
-  {id: 'lunettes', nom: 'Lunettes', e: '👓', xp: 20},
-  {id: 'couronne', nom: 'Couronne', e: '👑', xp: 30},
-  {id: 'fleur', nom: 'Fleur à l’oreille', e: '🌺', xp: 40}];
-
-/* ---------- Dessin de Pousse ---------- */
-function pousse(el, C, o) {
-  const niveau = C.h.niveau, lvl = {Ravi: 'ravi', Content: 'content', 'Ça va': 'ok', Bof: 'bof', Triste: 'triste'}[niveau];
-  const fane = C.h.fane, stade = C.p.stade, ink = '#2B2B33';
-  const col = fane ? MOOD.Triste : MOOD[niveau];
-  const leafA = fane ? '#B59A5A' : '#57B36A', leafB = fane ? '#C9AE6A' : '#6CC77E', stem = fane ? '#8C7A48' : '#3E8E4E';
-  const dort = o.moment === 'nuit';
-  const fe = o.fete;
-  const acc = o.acc || 'aucun';
-  const chapeauFete = ['noel', 'nouvelan', 'anniv'].includes(fe);
-  el.classList.remove('m-ravi', 'm-content', 'm-ok', 'm-bof', 'm-triste'); el.classList.add('m-' + lvl);
-  const svg = svgEl('svg', {viewBox: '-10 0 220 204', 'aria-hidden': 'true'});
-  svgEl('ellipse', {cx: 100, cy: 196, rx: 60, ry: 8, fill: '#0B2416', opacity: .15}, svg);
-  svgEl('ellipse', {cx: 100, cy: 195, rx: 42, ry: 4.5, fill: '#0B2416', opacity: .2}, svg);
-  // Accessoires posés à côté
-  if (o.matin && !dort) { const g = svgEl('g', {}, svg); svgEl('rect', {x: 160, y: 158, width: 22, height: 24, rx: 4, fill: '#F4F1EC', stroke: '#8B5E3C', 'stroke-width': 2}, g); svgEl('path', {d: 'M182 164 Q192 170 182 176', stroke: '#8B5E3C', 'stroke-width': 3, fill: 'none'}, g); svgEl('rect', {x: 162, y: 160, width: 18, height: 5, fill: '#6B4226'}, g); [165, 172].forEach((x) => svgEl('path', {class: 'steam', d: `M${x} 152 q-4 -6 0 -12`, stroke: '#aaa', 'stroke-width': 2, fill: 'none'}, g)); }
-  if (fe === 'anniv') { const g = svgEl('g', {}, svg); svgEl('rect', {x: 152, y: 160, width: 40, height: 22, rx: 4, fill: '#FFC2D1'}, g); svgEl('rect', {x: 152, y: 160, width: 40, height: 6, rx: 3, fill: '#fff'}, g); [162, 172, 182].forEach((x) => { svgEl('rect', {x: x - 1.5, y: 148, width: 3, height: 12, fill: '#6CA7FF'}, g); svgEl('ellipse', {class: 'bulb', cx: x, cy: 145, rx: 2.5, ry: 4, fill: '#FFB020'}, g); }); }
-  if (fe === 'halloween') { const g = svgEl('g', {}, svg); svgEl('ellipse', {cx: 172, cy: 170, rx: 18, ry: 14, fill: '#F07A2E'}, g); svgEl('path', {d: 'M172 156 l2 -7', stroke: '#3E8E4E', 'stroke-width': 3}, g); svgEl('path', {d: 'M164 166 l4 -4 l2 4 Z M176 166 l4 -4 l2 4 Z M164 174 q8 5 16 0', fill: '#3A2200', stroke: '#3A2200', 'stroke-width': 1.5}, g); }
-  if (fe === 'noel') { const g = svgEl('g', {}, svg); const cx = 12; svgEl('rect', {x: cx - 4, y: 168, width: 8, height: 13, rx: 2, fill: '#6E4426'}, g); svgEl('rect', {x: cx - 4, y: 168, width: 3, height: 13, fill: '#8B5E3C'}, g);
-    [[171, 22, 26], [151, 18, 23], [132, 13, 20]].forEach(([y, w, hh]) => { svgEl('path', {d: `M${cx} ${y - hh} L${cx - w} ${y} L${cx + w} ${y} Z`, fill: '#1F6E44'}, g); svgEl('path', {d: `M${cx} ${y - hh} L${cx - w} ${y} L${cx} ${y} Z`, fill: '#2E9158'}, g); svgEl('path', {d: `M${cx - w} ${y} Q${cx} ${y - 5} ${cx + w} ${y}`, stroke: '#F4F8FF', 'stroke-width': 2.5, fill: 'none', 'stroke-linecap': 'round'}, g); });
-    svgEl('path', {d: `M${cx} 103 l2.5 5 5.5 .8 -4 3.9 1 5.5 -5 -2.6 -5 2.6 1 -5.5 -4 -3.9 5.5 -.8 Z`, fill: '#FFD24A', stroke: '#E0A526', 'stroke-width': 1}, g);
-    svgEl('circle', {cx, cy: 112, r: 9, fill: '#FFE08A', opacity: .3, class: 'bulb'}, g);
-    [[cx - 8, 165, '#E2557A'], [cx + 9, 160, '#FFD24A'], [cx - 2, 146, '#4F7CFF'], [cx + 6, 140, '#E2557A'], [cx - 5, 125, '#FFD24A'], [cx + 14, 168, '#4F7CFF']].forEach(([x, y, c], i) => { const o2 = svgEl('g', {class: 'bulb', style: `animation-delay:${i * .3}s`}, g); svgEl('circle', {cx: x, cy: y, r: 3.4, fill: c}, o2); svgEl('circle', {cx: x - 1.1, cy: y - 1.2, r: 1.1, fill: '#fff', opacity: .9}, o2); }); }
-  if (!o.matin && !fe && C.ceMois !== null && C.ceMois > 0 && C.ceMois < 200) { const g = svgEl('g', {}, svg); svgEl('circle', {cx: 170, cy: 172, r: 9, fill: '#F2B84B', stroke: '#C98E1E', 'stroke-width': 2}, g); svgEl('text', {x: 170, y: 176, 'text-anchor': 'middle', 'font-size': 10, 'font-weight': 700, fill: '#8A5A00'}, g).textContent = '€'; }
-  if (fe === 'paques') { [[52, 70, -18], [148, 70, 18]].forEach(([x, y, r]) => { svgEl('ellipse', {cx: x, cy: y - 16, rx: 10, ry: 26, fill: '#fff', stroke: '#ddd', transform: `rotate(${r} ${x} ${y})`}, svg); svgEl('ellipse', {cx: x, cy: y - 16, rx: 5, ry: 18, fill: '#FFC2D1', transform: `rotate(${r} ${x} ${y})`}, svg); }); }
-  // Corps (s'arrondit ou s'affine avec le poids, en douceur)
-  const sx = C.dPoids >= 0.5 ? Math.min(1.12, 1.04 + C.dPoids * 0.02) : C.dPoids <= -0.3 ? Math.max(0.93, 0.98 + C.dPoids * 0.01) : 1;
-  const dk = shade(col, -.2), lt = shade(col, .14), lt2 = shade(col, .3);
-  const rimCol = o.ciel === 'nuit' ? '#A9BCFF' : o.ciel === 'soir' ? '#FFB06B' : shade(col, .6);
-  const outer = svgEl('g', {transform: `translate(100 0) scale(${sx} 1) translate(-100 0)`}, svg);
-  // (jambes et bras dessinés derrière le corps, pour qu'ils en sortent naturellement)
-  [[80, -1], [120, 1]].forEach(([x, s]) => {
-    svgEl('path', {d: `M${x} 170 L${x} 184`, stroke: dk, 'stroke-width': 22, 'stroke-linecap': 'round'}, outer);
-    svgEl('ellipse', {cx: x + s * 4, cy: 190, rx: 16, ry: 8.5, fill: dk}, outer);
-    svgEl('ellipse', {cx: x + s * 4 - 1, cy: 188.5, rx: 13, ry: 6, fill: col}, outer);
-    svgEl('ellipse', {cx: x + s * 4 - 4, cy: 186.5, rx: 6, ry: 2, fill: '#fff', opacity: .45}, outer);
-  });
-  const POSES = {bas: 'M54 126 Q40 136 39 151', triste: 'M54 130 Q45 144 47 158', haut: 'M54 122 Q38 112 33 96', flex: 'M54 128 L34 126 Q30 118 31 108'};
-  const pose = dort ? ['bas', 'bas'] : o.abdos ? ['flex', 'flex'] : lvl === 'ravi' ? ['haut', 'haut'] : lvl === 'content' ? ['bas', 'haut'] : lvl === 'triste' || lvl === 'bof' ? ['triste', 'triste'] : ['bas', 'bas'];
-  pose.forEach((p, i) => {
-    const a = svgEl('g', {class: i && p === 'haut' && lvl === 'content' && !dort ? 'wave' : ''}, svgEl('g', {transform: i ? 'translate(200 0) scale(-1 1)' : ''}, outer));
-    svgEl('path', {d: POSES[p], stroke: dk, 'stroke-width': 19, fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round'}, a);
-    svgEl('path', {d: POSES[p], stroke: col, 'stroke-width': 13, fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round'}, a);
-    if (p === 'flex') { svgEl('ellipse', {cx: 42, cy: 121, rx: 9, ry: 7, fill: col, stroke: dk, 'stroke-width': 3}, a); svgEl('ellipse', {cx: 40, cy: 119, rx: 3.5, ry: 2, fill: '#fff', opacity: .5}, a); }
-    const end = POSES[p].trim().split(/[ LQM]+/).filter(Boolean).slice(-2).map(Number);
-    svgEl('circle', {cx: end[0] - 1.5, cy: end[1] - 1.5, r: 2.6, fill: '#fff', opacity: .45}, a);
-  });
-  const body = svgEl('g', {class: 'breathe'}, outer);
-  svgEl('path', {d: BODY, fill: dk}, body);
-  svgEl('path', {d: 'M96 68 C136 66 154 96 152 128 C150 158 128 172 98 172 C68 172 46 156 44 128 C42 98 60 70 96 68 Z', fill: col}, body);
-  svgEl('path', {d: 'M92 72 C124 70 140 94 138 120 C136 146 116 158 92 158 C66 158 52 142 52 120 C52 94 66 74 92 72 Z', fill: lt}, body);
-  svgEl('path', {d: 'M150 104 C162 124 160 150 144 166', stroke: rimCol, 'stroke-width': o.ciel === 'nuit' || o.ciel === 'soir' ? 4 : 3, fill: 'none', 'stroke-linecap': 'round', opacity: .75}, body);
-  if (o.ciel === 'aube') svgEl('path', {d: 'M50 100 C38 120 40 150 58 168', stroke: '#FFB06B', 'stroke-width': 4, fill: 'none', 'stroke-linecap': 'round', opacity: .7}, body);
-  svgEl('ellipse', {cx: 100, cy: 148, rx: 38, ry: 25, fill: '#fff', opacity: .3}, body);
-  svgEl('ellipse', {cx: 70, cy: 88, rx: 16, ry: 9, fill: '#fff', opacity: .55, transform: 'rotate(-30 70 88)'}, body);
-  svgEl('circle', {cx: 84, cy: 80, r: 3.5, fill: '#fff', opacity: .9}, body);
-  if (o.abdos) { [[90, 140], [110, 140], [90, 153], [110, 153], [90, 166], [110, 166]].forEach(([x, y]) => svgEl('rect', {x: x - 8, y: y - 5, width: 16, height: 10, rx: 4, fill: 'none', stroke: '#000', 'stroke-opacity': .22, 'stroke-width': 2}, body)); }
-  if (acc === 'echarpe' && !fe) { svgEl('path', {d: 'M50 146 Q100 160 150 146 L152 158 Q100 174 48 158 Z', fill: '#E2557A'}, svg); svgEl('path', {d: 'M128 160 L136 188 L148 186 L140 156 Z', fill: '#C93E64'}, svg); }
-  if (acc === 'noeud') { svgEl('path', {d: 'M100 156 L84 147 L84 165 Z M100 156 L116 147 L116 165 Z', fill: '#8A5CF6'}, svg); svgEl('circle', {cx: 100, cy: 156, r: 4, fill: '#6B3FD6'}, svg); }
-  // Chapeaux
-  const hiver = o.hiver && !chapeauFete;
-  if (fe === 'noel') {
-    svgEl('path', {d: 'M48 100 C52 66 96 52 132 62 C150 66 168 74 178 92 L170 100 Z', fill: '#B3262C'}, svg);
-    svgEl('path', {d: 'M54 98 C60 72 96 60 128 66 C146 70 160 78 168 90 C140 80 100 78 54 98 Z', fill: '#DE4343'}, svg);
-    svgEl('path', {d: 'M72 80 C92 68 116 64 136 68', stroke: '#F47A7A', 'stroke-width': 3, fill: 'none', 'stroke-linecap': 'round', opacity: .8}, svg);
-    svgEl('rect', {x: 42, y: 92, width: 116, height: 15, rx: 7.5, fill: '#DDDAE6'}, svg);
-    svgEl('rect', {x: 44, y: 92, width: 112, height: 8, rx: 4, fill: '#fff'}, svg);
-    [[52, 99], [66, 97], [80, 100], [94, 98], [108, 100], [122, 97], [136, 99], [150, 98]].forEach(([x, y]) => svgEl('circle', {cx: x, cy: y, r: 3.4, fill: '#fff'}, svg));
-    svgEl('circle', {cx: 180, cy: 97, r: 10, fill: '#DDDAE6'}, svg);
-    [[176, 93, 5], [183, 93, 4.5], [178, 99, 4.5], [185, 100, 3.5]].forEach(([x, y, r]) => svgEl('circle', {cx: x, cy: y, r, fill: '#fff'}, svg));
-  } else if (fe === 'nouvelan' || fe === 'anniv') {
-    svgEl('path', {d: 'M118 70 L140 22 L158 80 Z', fill: fe === 'anniv' ? '#4F7CFF' : '#8A5CF6'}, svg);
-    svgEl('path', {d: 'M140 22 L158 80 L142 76 Z', fill: '#000', opacity: .18}, svg);
-    svgEl('path', {d: 'M126 54 L148 52 M122 64 L152 64', stroke: '#FFD24A', 'stroke-width': 4}, svg);
-    svgEl('circle', {cx: 140, cy: 20, r: 6, fill: '#FFD24A'}, svg);
-  } else if (o.bonnetNuit) {
-    svgEl('path', {d: 'M50 100 C50 62 140 54 150 96 C160 80 176 92 182 110 L150 100 Z', fill: '#6C7BD9'}, svg);
-    svgEl('circle', {cx: 184, cy: 112, r: 8, fill: '#fff'}, svg);
-    svgEl('rect', {x: 46, y: 92, width: 108, height: 13, rx: 6.5, fill: '#E8EBFF'}, svg);
-  } else if (acc === 'casquette') {
-    svgEl('path', {d: 'M50 98 C50 62 150 62 150 98 Z', fill: '#4F7CFF'}, svg);
-    svgEl('path', {d: 'M140 94 Q178 92 186 104 L142 104 Z', fill: '#3A5FD9'}, svg);
-  } else if (acc === 'couronne') {
-    svgEl('path', {d: 'M66 76 L72 50 L86 66 L100 44 L114 66 L128 50 L134 76 Z', fill: '#FFD24A', stroke: '#C98E1E', 'stroke-width': 2}, svg);
-    svgEl('path', {d: 'M100 46 L114 66 L128 50 L134 76 L100 76 Z', fill: '#E0A526', opacity: .55}, svg);
-    svgEl('path', {d: 'M70 72 L74 56 L84 68', stroke: '#FFF3B0', 'stroke-width': 2.5, fill: 'none', 'stroke-linecap': 'round'}, svg);
-    [[86, 66], [100, 52], [114, 66]].forEach(([x, y]) => svgEl('circle', {cx: x, cy: y + 6, r: 3, fill: '#E2557A'}, svg));
-  } else if (hiver) {
-    svgEl('path', {d: 'M46 102 C44 56 156 56 154 102 Z', fill: '#D94B4B'}, svg);
-    svgEl('rect', {x: 42, y: 92, width: 116, height: 15, rx: 7.5, fill: '#F4F4F4'}, svg);
-  }
-  if (acc === 'fleur') { [0, 72, 144, 216, 288].forEach((a) => svgEl('circle', {cx: 150 + 7 * Math.cos(a * Math.PI / 180), cy: 92 + 7 * Math.sin(a * Math.PI / 180), r: 6, fill: '#FF7FA8'}, svg)); svgEl('circle', {cx: 150, cy: 92, r: 4, fill: '#FFE08A'}, svg); }
-  // Pousse sur la tête
-  const droop = lvl === 'triste' ? 38 : lvl === 'bof' ? 20 : 0;
-  const g = svgEl('g', {class: 'leafsway'}, svgEl('g', {transform: 'rotate(' + (stade === 'Arbuste' ? droop / 2 : droop) + ' 100 70)'}, svg));
-  if (stade === 'Arbuste') {
-    svgEl('path', {d: 'M100 72 L100 40', stroke: '#8B5E3C', 'stroke-width': 7, 'stroke-linecap': 'round'}, g);
-    [[84, 40, 15, leafA], [116, 40, 15, leafA], [100, 28, 20, leafB]].forEach(([x, y, r, c]) => { svgEl('circle', {cx: x, cy: y, r, fill: shade(c, -.12)}, g); svgEl('circle', {cx: x - r * .22, cy: y - r * .22, r: r * .7, fill: shade(c, .12)}, g); });
-    if (!fane) [[92, 26], [110, 34], [98, 42], [80, 38]].forEach(([x, y]) => svgEl('circle', {cx: x, cy: y, r: 3.2, fill: '#E2557A'}, g));
-  } else if (stade === 'Graine') {
-    svgEl('path', {d: 'M100 72 C100 66 100 62 100 56', stroke: stem, 'stroke-width': 4, fill: 'none', 'stroke-linecap': 'round'}, g);
-    svgEl('path', {d: 'M100 58 C94 48 84 50 83 55 C89 61 96 61 100 58 Z', fill: leafA}, g);
-  } else {
-    svgEl('path', {d: 'M100 72 C100 60 101 52 100 42', stroke: stem, 'stroke-width': 5.5, fill: 'none', 'stroke-linecap': 'round'}, g);
-    svgEl('path', {d: 'M101 70 C101 61 102 53 101 45', stroke: shade(stem, .35), 'stroke-width': 1.6, fill: 'none', 'stroke-linecap': 'round'}, g);
-    svgEl('path', {d: 'M100 52 C88 38 72 42 70 50 C80 58 92 58 100 52 Z', fill: shade(leafA, -.15)}, g);
-    svgEl('path', {d: 'M100 52 C88 40 74 43 71 49 C84 50 94 51 100 52 Z', fill: shade(leafA, .12)}, g);
-    svgEl('path', {d: 'M99 52 C90 48 80 47 72 49', stroke: stem, 'stroke-width': 1.4, fill: 'none'}, g);
-    svgEl('path', {d: 'M100 50 C110 34 128 36 131 44 C122 54 109 56 100 50 Z', fill: shade(leafB, -.12)}, g);
-    svgEl('path', {d: 'M100 50 C110 36 126 37 130 43 C118 45 108 47 100 50 Z', fill: shade(leafB, .18)}, g);
-    svgEl('path', {d: 'M101 50 C110 45 120 43 130 44', stroke: stem, 'stroke-width': 1.4, fill: 'none'}, g);
-    if (stade === 'Bouton') { svgEl('ellipse', {cx: 100, cy: 34, rx: 6.5, ry: 10, fill: fane ? '#C9A27A' : '#FF8FA3'}, g); svgEl('path', {d: 'M93 40 Q100 32 107 40', stroke: stem, 'stroke-width': 3, fill: 'none'}, g); }
-    if (stade === 'Fleur') { [0, 72, 144, 216, 288].forEach((a) => svgEl('circle', {cx: 100 + 8 * Math.cos(a * Math.PI / 180), cy: 34 + 8 * Math.sin(a * Math.PI / 180), r: 6.5, fill: fane ? '#C9A27A' : '#FF8FA3'}, g)); svgEl('circle', {cx: 100, cy: 34, r: 5, fill: '#FFE08A'}, g); }
-  }
-  // Bandeau de sport
-  if (o.abdos && !fe && !o.bonnetNuit && acc !== 'casquette' && !hiver) { svgEl('rect', {x: 44, y: 94, width: 112, height: 11, rx: 5.5, fill: '#E2557A'}, svg); svgEl('path', {d: 'M150 98 l16 -6 l-2 12 Z', fill: '#C93E64'}, svg); }
-  // Visage
-  if (lvl !== 'triste') [70, 130].forEach((x) => { svgEl('ellipse', {cx: x, cy: 132, rx: 11, ry: 7, fill: '#FF8FA3', opacity: lvl === 'bof' ? .25 : .5}, svg); svgEl('ellipse', {cx: x - 3, cy: 130, rx: 3, ry: 1.6, fill: '#fff', opacity: .55}, svg); });
-  if (dort) {
-    [82, 118].forEach((x) => svgEl('path', {d: `M${x - 8} 117 Q${x} 123 ${x + 8} 117`, stroke: ink, 'stroke-width': 4, fill: 'none', 'stroke-linecap': 'round'}, svg));
-    svgEl('ellipse', {cx: 100, cy: 142, rx: 5, ry: 4, fill: ink, opacity: .8}, svg);
-  } else if (lvl === 'ravi') {
-    svgEl('path', {d: 'M74 118 Q82 106 90 118', stroke: ink, 'stroke-width': 5, fill: 'none', 'stroke-linecap': 'round'}, svg);
-    svgEl('path', {d: 'M110 118 Q118 106 126 118', stroke: ink, 'stroke-width': 5, fill: 'none', 'stroke-linecap': 'round'}, svg);
-    svgEl('path', {d: 'M82 134 Q100 162 118 134 Z', fill: ink}, svg);
-    svgEl('path', {d: 'M90 145 Q100 156 110 145 Q100 141 90 145 Z', fill: '#FF6F8B'}, svg);
-  } else {
-    const eyes = svgEl('g', {class: 'blink'}, svgEl('g', {class: 'look'}, svg));
-    const ry = lvl === 'bof' || C.h.baille ? 4 : 8, ey = lvl === 'triste' ? 120 : 117;
-    [82, 118].forEach((x) => { svgEl('ellipse', {cx: x, cy: ey, rx: 7.5, ry: ry > 4 ? 9 : ry, fill: '#1F1F28'}, eyes); if (ry > 4) { svgEl('ellipse', {cx: x, cy: ey + 4, rx: 4.6, ry: 3.6, fill: '#3E3E5E'}, eyes); svgEl('circle', {cx: x + 3, cy: ey - 4, r: 3, fill: '#fff'}, eyes); svgEl('circle', {cx: x - 3, cy: ey + 4, r: 1.3, fill: '#fff'}, eyes); } });
-    if (C.h.baille) [82, 118].forEach((x) => svgEl('path', {d: `M${x - 7} ${ey + 8} Q${x} ${ey + 12} ${x + 7} ${ey + 8}`, stroke: '#6B5B95', 'stroke-width': 2, fill: 'none', opacity: .6}, svg));
-    if (lvl === 'bof') { svgEl('path', {d: 'M73 109 L91 111', stroke: ink, 'stroke-width': 3, 'stroke-linecap': 'round'}, svg); svgEl('path', {d: 'M109 111 L127 109', stroke: ink, 'stroke-width': 3, 'stroke-linecap': 'round'}, svg); }
-    if (lvl === 'triste') { svgEl('path', {d: 'M72 111 L90 105', stroke: ink, 'stroke-width': 3, 'stroke-linecap': 'round'}, svg); svgEl('path', {d: 'M110 105 L128 111', stroke: ink, 'stroke-width': 3, 'stroke-linecap': 'round'}, svg); svgEl('path', {d: 'M124 130 Q129 140 124 144 Q119 140 124 130 Z', fill: '#6EC1FF'}, svg); }
-    const mouth = C.h.baille && lvl !== 'triste' ? null : {content: 'M84 136 Q100 154 116 136', ok: 'M88 140 Q100 148 112 140', bof: 'M90 144 Q100 141 110 144', triste: 'M86 150 Q100 136 114 150'}[lvl];
-    if (mouth && lvl === 'content') { svgEl('path', {d: 'M84 136 Q100 157 116 136 Q100 146 84 136 Z', fill: ink}, svg); svgEl('path', {d: 'M92 143 Q100 151 108 143 Q100 141 92 143 Z', fill: '#FF6F8B'}, svg); }
-    else if (mouth) svgEl('path', {d: mouth, stroke: ink, 'stroke-width': 5, fill: 'none', 'stroke-linecap': 'round'}, svg);
-    else svgEl('ellipse', {cx: 100, cy: 144, rx: 8, ry: 10, fill: ink}, svg);
-  }
-  // Lunettes : « boss » si beau mois d'épargne, d'été, ou de la garde-robe
-  const boss = C.ceMois !== null && C.ceMois >= 200;
-  if (!dort && lvl !== 'triste' && (boss || o.ete || acc === 'lunettes')) {
-    if (acc === 'lunettes' && !boss && !o.ete) { [82, 118].forEach((x) => svgEl('circle', {cx: x, cy: 117, r: 12, fill: 'none', stroke: '#3A2A1A', 'stroke-width': 3}, svg)); svgEl('path', {d: 'M94 116 L106 116', stroke: '#3A2A1A', 'stroke-width': 3}, svg); }
-    else { svgEl('path', {d: 'M68 108 L96 108 L94 122 Q82 128 70 122 Z M104 108 L132 108 L130 122 Q118 128 106 122 Z', fill: '#16161C'}, svg); svgEl('path', {d: 'M96 111 L104 111', stroke: '#16161C', 'stroke-width': 3}, svg); svgEl('path', {d: 'M73 111 L80 111', stroke: '#fff', 'stroke-width': 2, opacity: .6}, svg); }
-  }
-  if (o.sportAuj && !dort) svgEl('path', {d: 'M148 92 Q153 102 148 106 Q143 102 148 92 Z', fill: '#6EC1FF'}, svg);
-  // Billets qui volent (beau mois d'épargne)
-  if (boss) [[16, 70, -12, 0], [176, 58, 14, .6], [186, 128, -6, 1.2], [6, 128, 10, 1.8]].forEach(([x, y, r, dl]) => { const b = svgEl('g', {class: 'bill', style: `animation-delay:${dl}s`}, svg); svgEl('rect', {x, y, width: 30, height: 16, rx: 2, fill: '#8AD39A', stroke: '#3E8E4E', 'stroke-width': 1.5, transform: `rotate(${r} ${x + 15} ${y + 8})`}, b); svgEl('rect', {x: x + 1, y: y + 9, width: 28, height: 6, rx: 1, fill: '#5FAE6E', transform: `rotate(${r} ${x + 15} ${y + 8})`}, b); svgEl('path', {d: `M${x + 15} ${y + 1} L${x + 15} ${y + 15}`, stroke: '#2E6B3A', 'stroke-width': 1, opacity: .45, transform: `rotate(${r} ${x + 15} ${y + 8})`}, b); svgEl('circle', {cx: x + 15, cy: y + 8, r: 5.5, fill: '#B9EBC4', transform: `rotate(${r} ${x + 15} ${y + 8})`}, b); svgEl('text', {x: x + 15, y: y + 12, 'text-anchor': 'middle', 'font-size': 10, 'font-weight': 700, fill: '#2E6B3A', transform: `rotate(${r} ${x + 15} ${y + 8})`}, b).textContent = '€'; });
-  if (fe === 'valentin') [[30, 80], [170, 70], [180, 130], [20, 140]].forEach(([x, y], i) => svgEl('path', {class: 'heart', style: `animation-delay:${i * .5}s`, d: `M${x} ${y + 6} C${x - 10} ${y - 4} ${x - 4} ${y - 12} ${x} ${y - 4} C${x + 4} ${y - 12} ${x + 10} ${y - 4} ${x} ${y + 6} Z`, fill: '#FF5C8A'}, svg));
-  if (C.h.baille || dort) { const z = svgEl('g', {class: 'zz', fill: dort ? '#C9D2FF' : ink, opacity: .7, 'font-family': 'sans-serif', 'font-weight': 700}, svg); svgEl('text', {x: 152, y: 70, 'font-size': 14}, z).textContent = 'z'; svgEl('text', {x: 164, y: 52, 'font-size': 20}, z).textContent = 'Z'; }
-  el.replaceChildren(svg);
-  el.setAttribute('role', 'img');
-  el.setAttribute('aria-label', 'Pousse, stade ' + stade + ', humeur ' + niveau.toLowerCase() + (dort ? ', il dort' : ''));
-}
-
 /* ---------- Décor de l'écran d'accueil ---------- */
 function scene(C, now, fe) {
-  const sc = $('#scene'); const ci = ciel(now);
+  const sc = $('#scene'); const ci = perso.decor === 'espace' ? 'nuit' : ciel(now);
   const acc = $('#accueil');
-  acc.classList.remove('sky-aube', 'sky-jour', 'sky-soir', 'sky-nuit', 'clair', 'sombre');
+  acc.classList.remove('sky-aube', 'sky-jour', 'sky-soir', 'sky-nuit', 'sky-espace', 'clair', 'sombre');
+  if (perso.decor === 'espace') acc.classList.add('sky-espace');
   acc.classList.add('sky-' + ci, ci === 'aube' || ci === 'jour' ? 'clair' : 'sombre');
   sc.replaceChildren(mk('div', 'glow'));
   const sky = svgEl('svg', {class: 'sky-svg', viewBox: '0 0 400 300', preserveAspectRatio: 'xMidYMid slice'}, sc);
@@ -838,22 +861,68 @@ function scene(C, now, fe) {
   } else if (ci === 'jour') { svgEl('circle', {cx: 330, cy: 60, r: 26, fill: '#FFE08A', opacity: .9}, sky); [[60, 70], [250, 110]].forEach(([x, y]) => { svgEl('ellipse', {cx: x, cy: y, rx: 40, ry: 12, fill: '#fff', opacity: .8}, sky); svgEl('ellipse', {cx: x + 16, cy: y - 8, rx: 22, ry: 12, fill: '#fff', opacity: .8}, sky); }); }
   else svgEl('circle', {cx: ci === 'aube' ? 70 : 330, cy: 200, r: 34, fill: ci === 'aube' ? '#FFD29A' : '#FF9E6B', opacity: .85}, sky);
   const nuit = ci === 'nuit' || ci === 'soir';
-  // Collines en trois plans (parallaxe) et jardin qui fleurit avec l'XP
-  const P = ci === 'nuit' ? ['#2E4766', '#24503A', '#1A4029'] : ci === 'soir' ? ['#8A6A8F', '#4E7A4E', '#35633C'] : ci === 'aube' ? ['#C9D4B8', '#8CCB8F', '#5DAE6B'] : ['#B5DCC4', '#7CC68A', '#4FA05E'];
-  const neige = fe === 'noel' || fe === 'nouvelan' || o_hiver();
-  const hill = (cls, top, fill, par) => { const s = svgEl('svg', {class: 'hill ' + cls, viewBox: '0 0 400 120', preserveAspectRatio: par}, sc); svgEl('path', {d: top + ' L420 130 L-20 130 Z', fill}, s); svgEl('path', {d: top, stroke: shade(fill, .25), 'stroke-width': 2, fill: 'none', 'vector-effect': 'non-scaling-stroke', opacity: .6}, s); if (neige) { svgEl('path', {d: top, stroke: '#F4F8FF', 'stroke-width': 9, fill: 'none', 'stroke-linecap': 'round', 'vector-effect': 'non-scaling-stroke'}, s); } return s; };
-  hill('h1', 'M-20 72 Q60 26 130 50 T260 34 T420 50', P[0], 'none');
-  hill('h2', 'M-20 60 Q90 26 200 46 T420 38', P[1], 'none');
-  document.documentElement.style.setProperty('--sol', P[2]);
-  const gr = hill('h3', 'M-20 54 Q120 30 240 46 T420 40', P[2], 'xMidYMax slice');
+  const decor = perso.decor || 'jardin';
   const rnd = (i, k) => { const x = Math.sin(i * 12.9898 + k * 78.233) * 43758.5453; return x - Math.floor(x); };
-  for (let i = 0; i < 70; i++) { const x = 40 + rnd(i, 1) * 320, y = 58 + rnd(i, 2) * 58, hh = 4 + (y - 58) / 9; svgEl('path', {d: `M${x} ${y} q${(rnd(i, 3) - .5) * 4} ${-hh / 2} ${(rnd(i, 4) - .5) * 6} ${-hh}`, stroke: shade(P[2], rnd(i, 5) > .5 ? .22 : -.2), 'stroke-width': 1.3, fill: 'none', 'stroke-linecap': 'round'}, gr); }
-  [[96, 104, 7], [250, 110, 9], [300, 96, 5], [150, 112, 5]].forEach(([x, y, r]) => { svgEl('ellipse', {cx: x, cy: y + 2, rx: r * 1.2, ry: r * .45, fill: '#000', opacity: .15}, gr); svgEl('ellipse', {cx: x, cy: y, rx: r, ry: r * .7, fill: nuit ? '#6A7383' : '#A8AEB8'}, gr); svgEl('ellipse', {cx: x - r * .3, cy: y - r * .3, rx: r * .45, ry: r * .25, fill: '#fff', opacity: .45}, gr); });
+  const neige = (fe === 'noel' || fe === 'nouvelan' || o_hiver()) && decor !== 'plage' && decor !== 'espace';
+  const hill = (cls, top, fill, par, sansNeige) => { const s = svgEl('svg', {class: 'hill ' + cls, viewBox: '0 0 400 120', preserveAspectRatio: par}, sc); svgEl('path', {d: top + ' L420 130 L-20 130 Z', fill}, s); svgEl('path', {d: top, stroke: shade(fill, .25), 'stroke-width': 2, fill: 'none', 'vector-effect': 'non-scaling-stroke', opacity: .6}, s); if (neige && !sansNeige) svgEl('path', {d: top, stroke: '#F4F8FF', 'stroke-width': 9, fill: 'none', 'stroke-linecap': 'round', 'vector-effect': 'non-scaling-stroke'}, s); return s; };
+  const PAL = {
+    jardin: {nuit: ['#2E4766', '#24503A', '#1A4029'], soir: ['#8A6A8F', '#4E7A4E', '#35633C'], aube: ['#C9D4B8', '#8CCB8F', '#5DAE6B'], jour: ['#B5DCC4', '#7CC68A', '#4FA05E']},
+    plage: {nuit: ['#1E3D63', '#18375C', '#7E6E52'], soir: ['#D98C78', '#3E7FB0', '#D9B27C'], aube: ['#F0B9A0', '#6FB8D6', '#EFD0A0'], jour: ['#8FD3EC', '#3FA6D3', '#F1D29A']},
+    montagne: {nuit: ['#3A4A70', '#1F3A2E', '#8E9AB4'], soir: ['#9A7EA8', '#46684F', '#D5C9DC'], aube: ['#D8C2D6', '#5F8A6B', '#EEE6EE'], jour: ['#B9C9DE', '#4E7F5C', '#E6EDF3']},
+    ville: {nuit: ['#1E2546', '#151A36', '#22382B'], soir: ['#6E5C86', '#4C4466', '#486B4B'], aube: ['#C9AFC0', '#8C819D', '#7FA57A'], jour: ['#A9B6CC', '#7D8BA3', '#79AD77']},
+    espace: {nuit: ['#3A2B6E', '#2A2152', '#8B879B'], soir: ['#3A2B6E', '#2A2152', '#8B879B'], aube: ['#3A2B6E', '#2A2152', '#8B879B'], jour: ['#3A2B6E', '#2A2152', '#8B879B']}};
+  const P = PAL[decor][ci];
+  document.documentElement.style.setProperty('--sol', P[2]);
   const nb = Math.min(18, Math.floor(C.p.xp / 3) + 3);
-  const cols = ['#FF8FA3', '#FFD24A', '#B495FF', '#FFFFFF', '#FF9E6B'];
-  for (let i = 0; i < nb; i++) { const x = 70 + rnd(i, 7) * 260, y = 62 + rnd(i, 8) * 48, s = .6 + (y - 62) / 60, c = cols[i % cols.length]; svgEl('path', {d: `M${x} ${y} q1 ${-6 * s} 0 ${-12 * s}`, stroke: '#2F7A43', 'stroke-width': 1.6 * s, fill: 'none'}, gr); svgEl('path', {d: `M${x} ${y - 5 * s} q${5 * s} ${-3 * s} ${7 * s} 0 q${-4 * s} ${2 * s} ${-7 * s} 0`, fill: '#3E9A55'}, gr); [0, 72, 144, 216, 288].forEach((a) => svgEl('circle', {cx: x + 3.6 * s * Math.cos(a * Math.PI / 180), cy: y - 12 * s + 3.6 * s * Math.sin(a * Math.PI / 180), r: 3 * s, fill: shade(c, -.06)}, gr)); svgEl('circle', {cx: x, cy: y - 12 * s, r: 1.9 * s, fill: '#FFC94A'}, gr); svgEl('circle', {cx: x - 1.6 * s, cy: y - 13.6 * s, r: 1.2 * s, fill: '#fff', opacity: .7}, gr); }
-  if (neige) for (let i = 0; i < 5; i++) { const x = 70 + rnd(i, 9) * 260, y = 80 + rnd(i, 10) * 30, r = 6 + rnd(i, 11) * 6; svgEl('ellipse', {cx: x, cy: y, rx: r, ry: r * .28, fill: '#E6EEFA'}, gr); svgEl('ellipse', {cx: x - 1, cy: y - .8, rx: r * .7, ry: r * .16, fill: '#fff'}, gr); }
-  if (ci === 'nuit' || ci === 'soir') { const lu = mk('div', 'lucioles'); for (let i = 0; i < 12; i++) { const f = mk('i'); f.style.left = (6 + rnd(i, 12) * 88) + '%'; f.style.bottom = (6 + rnd(i, 13) * 34) + '%'; f.style.animationDelay = (rnd(i, 14) * 6).toFixed(2) + 's'; f.style.animationDuration = (5 + rnd(i, 15) * 4).toFixed(2) + 's'; lu.append(f); } sc.append(lu); }
+  const fleurs = (gr, x0, x1, y0, y1, cols) => { for (let i = 0; i < nb; i++) { const x = x0 + rnd(i, 7) * (x1 - x0), y = y0 + rnd(i, 8) * (y1 - y0), s = .6 + (y - y0) / 60, c = cols[i % cols.length]; svgEl('path', {d: `M${x} ${y} q1 ${-6 * s} 0 ${-12 * s}`, stroke: '#2F7A43', 'stroke-width': 1.6 * s, fill: 'none'}, gr); svgEl('path', {d: `M${x} ${y - 5 * s} q${5 * s} ${-3 * s} ${7 * s} 0 q${-4 * s} ${2 * s} ${-7 * s} 0`, fill: '#3E9A55'}, gr); [0, 72, 144, 216, 288].forEach((a) => svgEl('circle', {cx: x + 3.6 * s * Math.cos(a * Math.PI / 180), cy: y - 12 * s + 3.6 * s * Math.sin(a * Math.PI / 180), r: 3 * s, fill: shade(c, -.06)}, gr)); svgEl('circle', {cx: x, cy: y - 12 * s, r: 1.9 * s, fill: '#FFC94A'}, gr); svgEl('circle', {cx: x - 1.6 * s, cy: y - 13.6 * s, r: 1.2 * s, fill: '#fff', opacity: .7}, gr); } };
+  const herbe = (gr, col, n) => { for (let i = 0; i < (n || 70); i++) { const x = 40 + rnd(i, 1) * 320, y = 58 + rnd(i, 2) * 58, hh = 4 + (y - 58) / 9; svgEl('path', {d: `M${x} ${y} q${(rnd(i, 3) - .5) * 4} ${-hh / 2} ${(rnd(i, 4) - .5) * 6} ${-hh}`, stroke: shade(col, rnd(i, 5) > .5 ? .22 : -.2), 'stroke-width': 1.3, fill: 'none', 'stroke-linecap': 'round'}, gr); } };
+  const cailloux = (gr, coul) => [[96, 104, 7], [250, 110, 9], [300, 96, 5], [150, 112, 5]].forEach(([x, y, r]) => { svgEl('ellipse', {cx: x, cy: y + 2, rx: r * 1.2, ry: r * .45, fill: '#000', opacity: .15}, gr); svgEl('ellipse', {cx: x, cy: y, rx: r, ry: r * .7, fill: coul}, gr); svgEl('ellipse', {cx: x - r * .3, cy: y - r * .3, rx: r * .45, ry: r * .25, fill: '#fff', opacity: .45}, gr); });
+  const lucioles = () => { const lu = mk('div', 'lucioles'); for (let i = 0; i < 12; i++) { const f = mk('i'); f.style.left = (6 + rnd(i, 12) * 88) + '%'; f.style.bottom = (6 + rnd(i, 13) * 34) + '%'; f.style.animationDelay = (rnd(i, 14) * 6).toFixed(2) + 's'; f.style.animationDuration = (5 + rnd(i, 15) * 4).toFixed(2) + 's'; lu.append(f); } sc.append(lu); };
+  const tasNeige = (gr) => { if (neige) for (let i = 0; i < 5; i++) { const x = 70 + rnd(i, 9) * 260, y = 80 + rnd(i, 10) * 30, r = 6 + rnd(i, 11) * 6; svgEl('ellipse', {cx: x, cy: y, rx: r, ry: r * .28, fill: '#E6EEFA'}, gr); svgEl('ellipse', {cx: x - 1, cy: y - .8, rx: r * .7, ry: r * .16, fill: '#fff'}, gr); } };
+  if (decor === 'plage') {
+    const mer = hill('h1', 'M-20 62 L420 62', P[0], 'none', true);
+    for (let i = 0; i < 14; i++) svgEl('path', {d: `M${rnd(i, 20) * 400} ${66 + rnd(i, 21) * 40} l${10 + rnd(i, 22) * 14} 0`, stroke: '#fff', 'stroke-width': 2, opacity: .5, 'vector-effect': 'non-scaling-stroke', 'stroke-linecap': 'round'}, mer);
+    const vag = hill('h2', 'M-20 52 Q10 44 40 52 T100 52 T160 52 T220 52 T280 52 T340 52 T400 52 T460 52', P[1], 'none', true);
+    svgEl('path', {d: 'M-20 52 Q10 44 40 52 T100 52 T160 52 T220 52 T280 52 T340 52 T400 52 T460 52', stroke: '#fff', 'stroke-width': 4, fill: 'none', opacity: .8, 'vector-effect': 'non-scaling-stroke'}, vag);
+    const gr = hill('h3', 'M-20 58 Q120 40 240 52 T420 48', P[2], 'xMidYMax slice', true);
+    for (let i = 0; i < 40; i++) svgEl('circle', {cx: 40 + rnd(i, 30) * 320, cy: 58 + rnd(i, 31) * 58, r: .9, fill: shade(P[2], -.25)}, gr);
+    for (let i = 0; i < nb; i++) { const x = 70 + rnd(i, 7) * 260, y = 66 + rnd(i, 8) * 44, s = .7 + (y - 66) / 60;
+      if (i % 3 === 0) { let d = ''; for (let k = 0; k < 10; k++) { const a = -Math.PI / 2 + k * Math.PI / 5, r = (k % 2 ? 2.6 : 6.5) * s; d += (k ? 'L' : 'M') + (x + r * Math.cos(a)).toFixed(1) + ' ' + (y + r * Math.sin(a)).toFixed(1); } svgEl('path', {d: d + 'Z', fill: ['#FF8A6B', '#F2B84B', '#FF6F9C'][i % 3]}, gr); }
+      else { svgEl('path', {d: `M${x} ${y} l${-6 * s} ${-7 * s} q${6 * s} ${-5 * s} ${12 * s} 0 Z`, fill: ['#FFF1E6', '#FFD7C9', '#F4E3C3'][i % 3], stroke: shade('#E8C9A8', -.1), 'stroke-width': .8}, gr); }
+    }
+    if (C.p.xp >= 10) { svgEl('path', {d: 'M330 112 L332 60', stroke: '#8B5E3C', 'stroke-width': 2.4}, gr); svgEl('path', {d: 'M306 64 Q332 40 358 64 Z', fill: '#E2557A'}, gr); svgEl('path', {d: 'M319 64 Q332 40 345 64 Z', fill: '#fff', opacity: .85}, gr); }
+  } else if (decor === 'montagne') {
+    const pics = 'M-20 96 L30 46 L70 80 L130 22 L190 74 L250 34 L300 78 L360 30 L420 70';
+    const m = hill('h1', pics, P[0], 'none', true);
+    [[30, 46], [130, 22], [250, 34], [360, 30]].forEach(([x, y]) => svgEl('path', {d: `M${x} ${y} L${x - 14} ${y + 16} L${x - 6} ${y + 12} L${x} ${y + 18} L${x + 7} ${y + 12} L${x + 14} ${y + 16} Z`, fill: '#F4F8FF'}, m));
+    const foret = hill('h2', 'M-20 64 Q100 40 200 54 T420 48', P[1], 'none');
+    for (let i = 0; i < 30; i++) { const x = (i * 14.3) % 420 - 10, y = 54 + Math.sin(i) * 6; svgEl('path', {d: `M${x} ${y - 16} L${x - 6} ${y} L${x + 6} ${y} Z`, fill: shade(P[1], -.15)}, foret); }
+    const gr = hill('h3', 'M-20 54 Q120 30 240 46 T420 40', P[2], 'xMidYMax slice');
+    herbe(gr, ci === 'nuit' ? '#5E6E86' : '#9FB7A8', 40); cailloux(gr, nuit ? '#6A7383' : '#A8AEB8');
+    fleurs(gr, 70, 330, 62, 110, ['#B495FF', '#FFFFFF', '#6CA7FF', '#FFD24A']); tasNeige(gr);
+    if (ci === 'nuit') lucioles();
+  } else if (decor === 'ville') {
+    const imm = (cls, base, h0, w0, fill, fen) => { const s = svgEl('svg', {class: 'hill ' + cls, viewBox: '0 0 400 120', preserveAspectRatio: 'none'}, sc); let x = -20, i = 0; while (x < 420) { const w = w0 + rnd(i, 40 + h0) * w0, hh = h0 + rnd(i, 41 + h0) * h0; svgEl('rect', {x, y: base - hh, width: w, height: 130, fill}, s); if (fen) for (let fy = base - hh + 6; fy < base - 4; fy += 9) for (let fx = x + 4; fx < x + w - 5; fx += 8) if (rnd(fx, fy) > .45) svgEl('rect', {x: fx, y: fy, width: 3.4, height: 4.4, fill: nuit ? '#FFD98A' : '#DDE7F5', opacity: nuit ? .9 : .7}, s); x += w + 2; i++; } return s; };
+    imm('h1', 80, 30, 26, P[0], false); imm('h2', 70, 26, 22, P[1], true);
+    const gr = hill('h3', 'M-20 54 Q120 40 240 50 T420 46', P[2], 'xMidYMax slice');
+    herbe(gr, P[2], 40); fleurs(gr, 70, 330, 64, 110, ['#FF8FA3', '#FFD24A', '#FFFFFF']); tasNeige(gr);
+    [[90, 96], [300, 92]].forEach(([x, y]) => { svgEl('path', {d: `M${x} ${y} L${x} ${y - 34}`, stroke: '#3A3F4F', 'stroke-width': 2}, gr); svgEl('circle', {cx: x, cy: y - 36, r: 4, fill: nuit ? '#FFE08A' : '#C9D2E0'}, gr); if (nuit) svgEl('circle', {cx: x, cy: y - 36, r: 12, fill: '#FFE08A', opacity: .25}, gr); });
+  } else if (decor === 'espace') {
+    const pl = svgEl('svg', {class: 'hill h1', viewBox: '0 0 400 120', preserveAspectRatio: 'xMidYMax slice'}, sc);
+    svgEl('circle', {cx: 80, cy: 40, r: 22, fill: '#E27A5A'}, pl); svgEl('ellipse', {cx: 80, cy: 40, rx: 38, ry: 7, fill: 'none', stroke: '#F2C28A', 'stroke-width': 3, transform: 'rotate(-14 80 40)'}, pl); svgEl('circle', {cx: 74, cy: 34, r: 7, fill: '#fff', opacity: .18}, pl);
+    svgEl('circle', {cx: 320, cy: 30, r: 9, fill: '#6CA7FF'}, pl); svgEl('circle', {cx: 317, cy: 27, r: 3, fill: '#fff', opacity: .3}, pl);
+    const gr = hill('h3', 'M-20 54 Q120 36 240 48 T420 42', P[2], 'xMidYMax slice', true);
+    [[80, 80, 14], [200, 98, 20], [300, 72, 10], [140, 110, 9], [350, 104, 12]].forEach(([x, y, r]) => { svgEl('ellipse', {cx: x, cy: y, rx: r, ry: r * .35, fill: shade(P[2], -.22)}, gr); svgEl('ellipse', {cx: x, cy: y - r * .06, rx: r * .82, ry: r * .24, fill: shade(P[2], -.1)}, gr); });
+    for (let i = 0; i < Math.min(12, Math.floor(C.p.xp / 4) + 2); i++) { const x = 60 + rnd(i, 50) * 280, y = 66 + rnd(i, 51) * 44, c = ['#8FF0FF', '#C9A6FF', '#7CFFC4'][i % 3]; svgEl('path', {d: `M${x} ${y} l-3 -7 l3 -6 l3 6 Z`, fill: c, class: 'bulb', style: `animation-delay:${i * .4}s`}, gr); svgEl('circle', {cx: x, cy: y - 5, r: 7, fill: c, opacity: .2}, gr); }
+    if (C.p.xp >= 15) { svgEl('path', {d: 'M318 70 L318 40', stroke: '#DDE', 'stroke-width': 1.6}, gr); svgEl('path', {d: 'M318 40 L334 45 L318 50 Z', fill: '#5DC48A'}, gr); }
+  } else {
+    hill('h1', 'M-20 72 Q60 26 130 50 T260 34 T420 50', P[0], 'none');
+    hill('h2', 'M-20 60 Q90 26 200 46 T420 38', P[1], 'none');
+    const gr = hill('h3', 'M-20 54 Q120 30 240 46 T420 40', P[2], 'xMidYMax slice');
+    herbe(gr, P[2]); cailloux(gr, nuit ? '#6A7383' : '#A8AEB8');
+    fleurs(gr, 70, 330, 62, 110, ['#FF8FA3', '#FFD24A', '#B495FF', '#FFFFFF', '#FF9E6B']); tasNeige(gr);
+    if (nuit) lucioles();
+  }
   // Guirlande de Noël
   const old = acc.querySelector('.garland'); if (old) old.remove();
   if (fe === 'noel' || fe === 'nouvelan') {
@@ -955,8 +1024,8 @@ function rendre() {
   const fe = fete(now), mo = moment(now);
   cl.remove('fete-noel', 'fete-nouvelan', 'fete-anniv', 'fete-valentin', 'fete-paques', 'fete-halloween');
   if (fe) cl.add('fete-' + fe);
-  let acc = store.get('pousse-acc', 'aucun'); const item = GARDE.find((g) => g.id === acc); if (!item || item.xp > C.p.xp) acc = 'aucun';
-  const o = {hiver: cl.contains('th-saison') && cl.contains('s-hiver'), ete: cl.contains('th-saison') && cl.contains('s-ete'), fete: fe, moment: mo, ciel: ciel(now), matin: mo === 'matin', abdos: C.semaine.minutes >= OBJ_SPORT, sportAuj: C.sportAuj, bonnetNuit: mo === 'nuit' || C.h.baille, acc};
+  const pv = persoVisible(C);
+  const o = {hiver: cl.contains('th-saison') && cl.contains('s-hiver'), ete: cl.contains('th-saison') && cl.contains('s-ete'), fete: fe, moment: mo, ciel: ciel(now), perso: pv, matin: mo === 'matin', abdos: C.semaine.minutes >= OBJ().sport, sportAuj: C.sportAuj, bonnetNuit: mo === 'nuit' || C.h.baille};
   document.documentElement.style.setProperty('--mood', C.h.fane ? MOOD.Triste : MOOD[C.h.niveau]);
   const h = now.getHours();
   texte('[data-t=date]', now.toLocaleDateString('fr-BE', {weekday: 'long', day: 'numeric', month: 'long'}));
@@ -965,7 +1034,7 @@ function rendre() {
   let msg = C.h.message;
   if (mo === 'nuit') msg = 'Zzz… Pousse dort. Repose-toi bien toi aussi 🌙';
   else if (fe) msg = FETE_TXT[fe] + ' ' + C.h.message;
-  else if (C.ceMois >= 200) msg = 'Quel mois d’épargne, patron ! 💸 ' + (C.h.niveau === 'Ravi' ? '' : C.h.message);
+  else if (C.ceMois >= OBJ().epargne) msg = 'Quel mois d’épargne, patron ! 💸 ' + (C.h.niveau === 'Ravi' ? '' : C.h.message);
   else if (o.abdos) msg = 'Regarde ces abdos ! 💪 ' + (C.h.niveau === 'Ravi' ? '' : C.h.message);
   texte('[data-t=message]', msg.trim());
   texte('[data-t=score]', C.h.score);
@@ -978,11 +1047,10 @@ function rendre() {
   $('#pin').style.left = C.h.score + '%';
   liste($('#raisons'), C.h.raisons.map(([e, t, p]) => { const li = mk('li'); const s = mk('b', p > 0 ? 'ok' : p < 0 ? 'bad' : '', (p > 0 ? '+' : '') + p); li.append(e + ' ' + t + ' ', s); return li; }), '');
   const ex = [];
-  if (C.ceMois >= 200) ex.push('💸 billets : beau mois d’épargne'); if (o.abdos) ex.push('💪 abdos : objectif sport atteint'); if (C.sportAuj) ex.push('💧 il transpire : séance aujourd’hui'); if (C.dPoids >= 0.5) ex.push('🍩 un peu plus rond : poids en hausse'); if (C.dPoids <= -0.3) ex.push('🌿 un peu plus fin : poids en baisse'); if (o.bonnetNuit) ex.push(mo === 'nuit' ? '🌙 il dort' : '😴 bonnet de nuit : manque de sommeil'); if (fe) ex.push('🎉 tenue de fête');
+  if (C.ceMois >= OBJ().epargne) ex.push('💸 billets : objectif d’épargne atteint'); if (o.abdos) ex.push('💪 abdos : objectif sport atteint'); if (C.sportAuj) ex.push('💧 il transpire : séance aujourd’hui'); if (C.dPoids >= 0.5) ex.push('🍩 un peu plus rond : poids en hausse'); if (C.dPoids <= -0.3) ex.push('🌿 un peu plus fin : poids en baisse'); if (o.bonnetNuit) ex.push(mo === 'nuit' ? '🌙 il dort' : '😴 bonnet de nuit : manque de sommeil'); if (fe) ex.push('🎉 tenue de fête');
   $('#extras').textContent = ex.join(' · ');
   // Garde-robe
-  const wr = $('#wardrobe'); wr.replaceChildren();
-  GARDE.forEach((g) => { const b = mk('button'); b.type = 'button'; b.append(mk('span', '', g.e), mk('b', '', g.nom), mk('small', '', C.p.xp >= g.xp ? (g.xp ? 'Débloqué' : '') : 'à ' + g.xp + ' XP')); b.disabled = C.p.xp < g.xp; b.setAttribute('aria-pressed', String(acc === g.id)); b.onclick = () => { store.set('pousse-acc', g.id); rendre(); danse(); }; wr.append(b); });
+  if (!$('#fiche-garderobe').hidden) renduPerso(C);
   // Badges nouveaux ?
   const got = C.badges.filter((b) => b[3]).map((b) => b[1]);
   let prev = null; try { prev = JSON.parse(store.get('pousse-badges', 'null')); } catch (e) {}
@@ -992,9 +1060,10 @@ function rendre() {
   const ob = C.objectifs[0];
   $('#t-fin-v').textContent = C.lignes.length ? eur0(C.total) : '—';
   const fs = $('#t-fin-s'); fs.replaceChildren(); const sp = mk('span'); signe(sp, C.ceMois, eur0); fs.append(sp, ' ce mois-ci' + (ob ? ` · ${Math.round(ob.part * 100)} % de « ${ob.nom} »` : ''));
-  $('#t-fin-viz').replaceChildren(jar(ob ? ob.part : C.ceMois > 0 ? Math.min(1, C.ceMois / 200) : 0, 'jt', true));
+  $('#t-fin-viz').replaceChildren(jar(ob ? ob.part : C.ceMois > 0 ? Math.min(1, C.ceMois / OBJ().epargne) : 0, 'jt', true));
   $('#t-sport-v').textContent = C.semaine.minutes;
-  $('#t-sport-viz').replaceChildren(ring(Math.min(1, C.semaine.minutes / OBJ_SPORT), '#2FA66B', 14));
+  $('#t-sport-s').textContent = 'min sur ' + OBJ().sport + ' cette semaine';
+  $('#t-sport-viz').replaceChildren(ring(Math.min(1, C.semaine.minutes / OBJ().sport), '#2FA66B', 14));
   $('#t-sante-v').textContent = C.poids !== null ? n1(C.poids) + ' kg' : '—';
   $('#t-sante-s').textContent = C.sommeil !== null ? `😴 ${n1(C.sommeil)} h de sommeil` : C.poids !== null ? 'Dernier poids noté' : 'Note ta première pesée';
   const pw = C.sante.filter((r) => r.poids > 0).sort((a, b) => String(a.date).localeCompare(String(b.date))).slice(-12).map((r) => r.poids);
@@ -1036,7 +1105,7 @@ function rendre() {
   liste($('#fin-mails'), mailItems(S.mails_fin, 6), 'Aucun mail de ce libellé ces 60 derniers jours.');
   // Sport
   $('#k-seances').textContent = C.semaine.seances; $('#k-minutes').textContent = C.semaine.minutes;
-  const rg = $('#sport-ring'); const rp = Math.min(1, C.semaine.minutes / OBJ_SPORT); const rc2 = mk('div', 'ring-c'); rc2.append(mk('b', '', Math.round(rp * 100) + ' %'), mk('small', '', 'de l’objectif')); rg.replaceChildren(ring(rp, '#2FA66B', 10), rc2);
+  const rg = $('#sport-ring'); const rp = Math.min(1, C.semaine.minutes / OBJ().sport); const rc2 = mk('div', 'ring-c'); rc2.append(mk('b', '', Math.round(rp * 100) + ' %'), mk('small', '', 'de l’objectif')); rg.replaceChildren(ring(rp, '#2FA66B', 10), rc2);
   if (!$('#fiche-sport').hidden) barChart($('#sport-chart'), $('#sport-cap'), C.jours14);
   // Santé
   $('#k-poids').textContent = C.poids !== null ? n1(C.poids) : '—'; $('#k-sommeil').textContent = C.sommeil !== null ? n1(C.sommeil) : '—';
@@ -1110,7 +1179,7 @@ function versTuiles() {
 }
 function versAccueil() { fermer(); surTuiles = false; $('#accueil').classList.remove('out'); $('#tuiles').classList.remove('in'); $('#fab').classList.add('off'); }
 function ouvrir(nom) {
-  if (nom === 'reglages') prepWidget();
+  if (nom === 'reglages') { prepWidget(); reglagesPerso(); }
   if (nom === 'bilan') { ouvrirBilan(); return; }
   const sh = $('#fiche-' + nom); if (!sh) return;
   if (ouverte) fermer(true);
@@ -1211,7 +1280,6 @@ $('#setup-go').addEventListener('click', async () => {
   } catch (e) { $('#setup-msg').textContent = 'Impossible de se connecter : ' + e.message; }
 });
 
-
 /* ---------- Regard qui suit le doigt & parallaxe ---------- */
 let lookT = null;
 function parallaxe(x, y) { const s = $('#scene'); if (!s) return; s.style.setProperty('--px', Math.max(-1, Math.min(1, x)).toFixed(3)); s.style.setProperty('--py', Math.max(-1, Math.min(1, y)).toFixed(3)); }
@@ -1234,7 +1302,7 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) requestAnimationFra
 /* ---------- Bilan de l'année ---------- */
 const calme = (C) => Object.assign({}, C, {h: Object.assign({}, C.h, {baille: false})});
 function anneeBilan() { const d = new Date(); return d.getMonth() === 0 && d.getDate() <= 15 ? d.getFullYear() - 1 : d.getFullYear(); }
-function optsBilan(C) { let acc = store.get('pousse-acc', 'aucun'); const it = GARDE.find((g) => g.id === acc); if (!it || it.xp > C.p.xp) acc = 'aucun'; return {fete: fete(new Date()), moment: 'jour', ciel: 'jour', matin: false, abdos: C.semaine.minutes >= OBJ_SPORT, sportAuj: false, bonnetNuit: false, acc, hiver: false, ete: false}; }
+function optsBilan(C) { return {fete: fete(new Date()), moment: 'jour', ciel: 'jour', perso: persoVisible(C), matin: false, abdos: C.semaine.minutes >= OBJ().sport, sportAuj: false, bonnetNuit: false, hiver: false, ete: false}; }
 function bilanData(y) {
   const ys = String(y), inY = (r) => String(r.date || '').slice(0, 4) === ys;
   const sp = S.sport.filter(inY).map((r) => ({date: r.date, a: r.activite || 'Autre', m: num(r.duree_min) || 0}));
@@ -1267,12 +1335,12 @@ function bilanSlides(B) {
   const big = (el, v, f) => { const b = mk('p', 'bl-big'); el.append(b); compteur(b, v, f); };
   const st = ['Graine', 'Pousse', 'Bouton', 'Fleur', 'Arbuste'], ic = ['🌰', '🌱', '🌷', '🌸', '🌳'];
   return [
-    {bg: 'linear-gradient(165deg,#1B1747,#3D35A8 55%,#6C63FF)', f: (el) => { el.append(mk('p', 'bl-k', 'Ton année ' + B.y)); pm(el); el.append(mk('p', 'bl-t', 'Pousse a préparé ton bilan 🎁'), mk('p', 'bl-s', 'Touche à droite pour avancer, à gauche pour revenir.')); }},
+    {bg: 'linear-gradient(165deg,#1B1747,#3D35A8 55%,#6C63FF)', f: (el) => { el.append(mk('p', 'bl-k', 'Ton année ' + B.y)); pm(el); el.append(mk('p', 'bl-t', NOM() + ' a préparé ton bilan 🎁'), mk('p', 'bl-s', 'Touche à droite pour avancer, à gauche pour revenir.')); }},
     {bg: 'linear-gradient(165deg,#0F4D33,#1F7A4F 50%,#5DC48A)', f: (el) => { el.append(mk('p', 'bl-k', '🏃 Sport')); if (B.minutes) { const s = sportTxt(B.minutes); big(el, s.v, s.f); el.append(mk('p', 'bl-t', `${s.u} de sport en ${B.seances} séance${B.seances > 1 ? 's' : ''}`)); const bits = []; if (B.fav) bits.push(`Ton sport préféré : ${B.fav.toLowerCase()}.`); if (B.bestWeek) bits.push(`Ta plus grosse semaine : ${B.bestWeek.m} min, celle du ${new Date(B.bestWeek.d + 'T12:00:00').toLocaleDateString('fr-BE', {day: 'numeric', month: 'long'})}.`); el.append(mk('p', 'bl-s', bits.join(' '))); } else { el.append(mk('p', 'bl-big', '0'), mk('p', 'bl-t', 'Pas encore de sport noté cette année'), mk('p', 'bl-s', 'L’année prochaine, on bouge ensemble ? 💪')); } }},
     {bg: 'linear-gradient(165deg,#5C3B00,#B07A12 50%,#F2B84B)', f: (el) => { el.append(mk('p', 'bl-k', '💶 Épargne')); if (B.epargne !== null) { big(el, Math.max(0, B.epargne), (x) => eur0(x)); el.append(mk('p', 'bl-t', B.epargne > 0 ? 'mis de côté cette année' : 'Ton épargne n’a pas grandi cette année')); const bits = []; if (B.bestM && B.bestM.g > 0) bits.push(`Ton meilleur mois : ${moisNom(B.bestM.m)}, avec ${eur0(B.bestM.g)}.`); if (B.total !== null) bits.push(`Aujourd’hui, tu as ${eur0(B.total)} de côté au total.`); el.append(mk('p', 'bl-s', bits.join(' '))); } else el.append(mk('p', 'bl-t', 'Tes relevés arriveront bientôt'), mk('p', 'bl-s', 'Pousse suit ton Carnet Boursier chaque matin.')); }},
     {bg: 'linear-gradient(165deg,#5E1636,#A8325E 50%,#E2557A)', f: (el) => { el.append(mk('p', 'bl-k', '❤️ Santé')); if (B.sommeil !== null) { big(el, B.sommeil, (x) => n1(Math.round(x * 10) / 10) + ' h'); el.append(mk('p', 'bl-t', 'de sommeil en moyenne par nuit')); } else el.append(mk('p', 'bl-t', 'Pas encore de nuit notée')); let p = ''; if (B.dPoids !== null) p = Math.abs(B.dPoids) < .3 ? 'Ton poids est resté stable ⚖️' : B.dPoids < 0 ? `${n1(-B.dPoids)} kg en moins depuis ta première pesée 🌿` : `+${n1(B.dPoids)} kg depuis ta première pesée, on garde le cap ensemble 💛`; if (B.pesees) p += (p ? ' · ' : '') + `${B.pesees} pesée${B.pesees > 1 ? 's' : ''} notée${B.pesees > 1 ? 's' : ''}`; if (p) el.append(mk('p', 'bl-s', p)); }},
-    {bg: 'linear-gradient(165deg,#1F2466,#3A3F8F 50%,#8FB8DE)', f: (el) => { el.append(mk('p', 'bl-k', '🙂 Humeur')); el.append(mk('p', 'bl-t', B.dom ? `Cette année, Pousse était surtout « ${B.dom} »` : 'Pousse attend tes premières données')); const d = mk('div', 'bl-dots'); B.humeurs.forEach((n) => { const i = mk('i'); if (n) i.style.background = MOOD[n]; d.append(i); }); if (B.humeurs.length) el.append(d); el.append(mk('p', 'bl-s', B.nbJours ? `${B.ravi} jour${B.ravi > 1 ? 's' : ''} « Ravi » sur ${B.nbJours} jour${B.nbJours > 1 ? 's' : ''} suivis. Chaque carré, c’est une journée.` : '')); }},
-    {bg: 'linear-gradient(165deg,#123D2E,#23614A 50%,#7CC68A)', f: (el) => { el.append(mk('p', 'bl-k', '🌱 Pousse a grandi')); const ch = mk('div', 'bl-chain'); const n = st.indexOf(B.C.p.stade); ic.forEach((e, i) => { ch.append(mk('span', i < n ? 'ok' : i === n ? 'ok cur' : '', e)); }); el.append(ch); pm(el); const got = B.C.badges.filter((b) => b[3]).length; el.append(mk('p', 'bl-t', `Pousse est devenue ${B.C.p.stade}`), mk('p', 'bl-s', `${B.C.p.xp} XP gagnés · ${got} badge${got > 1 ? 's' : ''} sur ${B.C.badges.length}.` + (B.C.p.prochain ? ` Prochaine étape : ${B.C.p.prochain} !` : ' Le stade ultime ! 🌳'))); }},
+    {bg: 'linear-gradient(165deg,#1F2466,#3A3F8F 50%,#8FB8DE)', f: (el) => { el.append(mk('p', 'bl-k', '🙂 Humeur')); el.append(mk('p', 'bl-t', B.dom ? `Cette année, ${NOM()} était surtout « ${B.dom} »` : 'Pousse attend tes premières données')); const d = mk('div', 'bl-dots'); B.humeurs.forEach((n) => { const i = mk('i'); if (n) i.style.background = MOOD[n]; d.append(i); }); if (B.humeurs.length) el.append(d); el.append(mk('p', 'bl-s', B.nbJours ? `${B.ravi} jour${B.ravi > 1 ? 's' : ''} « Ravi » sur ${B.nbJours} jour${B.nbJours > 1 ? 's' : ''} suivis. Chaque carré, c’est une journée.` : '')); }},
+    {bg: 'linear-gradient(165deg,#123D2E,#23614A 50%,#7CC68A)', f: (el) => { el.append(mk('p', 'bl-k', '🌱 Pousse a grandi')); const ch = mk('div', 'bl-chain'); const n = st.indexOf(B.C.p.stade); ic.forEach((e, i) => { ch.append(mk('span', i < n ? 'ok' : i === n ? 'ok cur' : '', e)); }); el.append(ch); pm(el); const got = B.C.badges.filter((b) => b[3]).length; el.append(mk('p', 'bl-t', `${NOM()} est devenue ${B.C.p.stade}`), mk('p', 'bl-s', `${B.C.p.xp} XP gagnés · ${got} badge${got > 1 ? 's' : ''} sur ${B.C.badges.length}.` + (B.C.p.prochain ? ` Prochaine étape : ${B.C.p.prochain} !` : ' Le stade ultime ! 🌳'))); }},
     {bg: 'linear-gradient(165deg,#0E1233,#2B2464 50%,#6C63FF)', last: true, f: (el) => { el.append(mk('p', 'bl-k', 'Ta carte ' + B.y)); const img = mk('img', 'bl-card'); img.alt = 'Carte de ton année avec Pousse'; el.append(img); const bt = mk('div', 'bl-btns'); const sh = mk('button', '', 'Partager l’image'); const re = mk('button', 'ghost', 'Revoir'); const fi = mk('button', 'ghost', 'Fermer'); bt.append(sh, re, fi); el.append(bt); re.onclick = (e) => { e.stopPropagation(); montrer(0); }; fi.onclick = (e) => { e.stopPropagation(); fermerBilan(); }; let blob = null; carte(B).then((r) => { blob = r.blob; img.src = r.url; }).catch(() => { sh.hidden = true; }); sh.onclick = async (e) => { e.stopPropagation(); if (!blob) return; const f = new File([blob], `pousse-${B.y}.png`, {type: 'image/png'}); try { if (navigator.canShare && navigator.canShare({files: [f]})) await navigator.share({files: [f], title: 'Mon année avec Pousse'}); else { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = f.name; a.click(); } } catch (err) {} }; }}];
 }
 async function carte(B) {
@@ -1315,7 +1383,6 @@ $('#bl-prev').addEventListener('click', () => montrer(BL.i - 1));
 $('#bl-next').addEventListener('click', () => montrer(BL.i + 1));
 $('#bl-x').addEventListener('click', fermerBilan);
 
-
 /* ---------- Code des widgets (Scriptable) ---------- */
 let codeWidget = null;
 const avecLien = (t) => t.replace("'COLLE_ICI_TON_LIEN_POUSSE'", "'" + api() + "'");
@@ -1334,6 +1401,7 @@ $('#copy-widget').addEventListener('click', async () => {
 });
 
 /* ---------- Démarrage ---------- */
+appliquerPerso();
 theme(store.get('pousse-theme', 'classique'), false);
 if (!api()) $('#setup').hidden = false; else charger(true);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) { rendre(); charger(true); } });
