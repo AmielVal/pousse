@@ -769,7 +769,7 @@ function calc(ref) {
   C.semaine = {seances: s7.length, minutes: s7.reduce((a, r) => a + r.duree_min, 0)};
   C.sportAuj = sport.some((r) => r.date === today);
   C.jours14 = []; for (let i = 13; i >= 0; i--) { const k = dA(i); C.jours14.push({jour: k, minutes: sport.filter((r) => r.date === k).reduce((a, r) => a + r.duree_min, 0)}); }
-  const ss = [...sante].sort((a, b) => String(a.date).localeCompare(String(b.date)));
+  const ss = [...sante].sort((a, b) => String(a.date).localeCompare(String(b.date)) || String(a.cree || '').localeCompare(String(b.cree || '')));
   const pp = ss.filter((r) => r.poids > 0);
   const sl = ss.filter((r) => r.sommeil_h > 0 && r.date >= f7).map((r) => r.sommeil_h);
   const hu = ss.filter((r) => r.humeur > 0 && r.date >= f7).map((r) => r.humeur);
@@ -792,7 +792,13 @@ function calc(ref) {
   const mn = C.semaine.minutes; let sp, spT;
   if (mn >= G.sport) { sp = 25; spT = 'Objectif sport atteint'; } else if (mn >= G.sport * 0.4) { sp = 12; spT = 'Bonne semaine de sport'; } else if (mn > 0) { sp = 4; spT = 'Un peu de sport'; } else { sp = -15; spT = 'Pas de sport en 7 jours'; }
   const p30 = pp.filter((r) => r.date >= dA(30)); let po = 0, poT = 'Pas assez de pesées'; C.dPoids = 0;
-  if (p30.length >= 2) { const d = p30[p30.length - 1].poids - p30[0].poids; C.dPoids = d; if (d <= -0.3) { po = 12; poT = 'Poids en baisse'; } else if (d >= 0.5) { po = -8; poT = 'Poids en hausse'; } else { po = 3; poT = 'Poids stable'; } }
+  if (p30.length >= 2) {
+    // Moins d'une semaine d'historique : on compare à la pesée précédente ; sinon, à il y a 30 jours
+    const court = (new Date(today + 'T12:00:00') - new Date(p30[0].date + 'T12:00:00')) / 864e5 < 7;
+    const ref = court ? p30[p30.length - 2].poids : p30[0].poids, bas = court ? -0.1 : -0.3, haut = court ? 0.3 : 0.5;
+    const d = Math.round((p30[p30.length - 1].poids - ref) * 10) / 10; C.dPoids = d;
+    if (d <= bas) { po = 12; poT = 'Poids en baisse (' + n1(d) + ' kg)'; } else if (d >= haut) { po = -8; poT = 'Poids en hausse (+' + n1(d) + ' kg)'; } else { po = 3; poT = 'Poids stable'; }
+  }
   let so = 0, soT = 'Sommeil non noté', baille = false;
   if (sl.length) { const a = avg(sl); if (a >= G.sommeil) { so = 5; soT = 'Bien dormi'; } else if (a >= G.sommeil - 1) { soT = 'Sommeil correct'; } else { so = -8; soT = 'Nuits trop courtes'; baille = true; } }
   let mo = 0, moT = 'Humeur non notée';
@@ -912,9 +918,14 @@ function scene(C, now, fe) {
     herbe(gr, P[2], 40); fleurs(gr, 70, 330, 64, 110, ['#FF8FA3', '#FFD24A', '#FFFFFF']); tasNeige(gr);
     [[90, 96], [300, 92]].forEach(([x, y]) => { svgEl('path', {d: `M${x} ${y} L${x} ${y - 34}`, stroke: '#3A3F4F', 'stroke-width': 2}, gr); svgEl('circle', {cx: x, cy: y - 36, r: 4, fill: nuit ? '#FFE08A' : '#C9D2E0'}, gr); if (nuit) svgEl('circle', {cx: x, cy: y - 36, r: 12, fill: '#FFE08A', opacity: .25}, gr); });
   } else if (decor === 'espace') {
-    const pl = svgEl('svg', {class: 'hill h1', viewBox: '0 0 400 120', preserveAspectRatio: 'xMidYMax slice'}, sc);
-    svgEl('circle', {cx: 80, cy: 40, r: 22, fill: '#E27A5A'}, pl); svgEl('ellipse', {cx: 80, cy: 40, rx: 38, ry: 7, fill: 'none', stroke: '#F2C28A', 'stroke-width': 3, transform: 'rotate(-14 80 40)'}, pl); svgEl('circle', {cx: 74, cy: 34, r: 7, fill: '#fff', opacity: .18}, pl);
-    svgEl('circle', {cx: 320, cy: 30, r: 9, fill: '#6CA7FF'}, pl); svgEl('circle', {cx: 317, cy: 27, r: 3, fill: '#fff', opacity: .3}, pl);
+    const t = 'rotate(-14 86 196)';
+    svgEl('ellipse', {cx: 86, cy: 196, rx: 46, ry: 9, fill: 'none', stroke: '#C99A62', 'stroke-width': 4, transform: t}, sky);
+    svgEl('circle', {cx: 86, cy: 196, r: 24, fill: '#E27A5A'}, sky);
+    svgEl('path', {d: 'M62 196 A24 24 0 0 0 110 196', fill: '#C9603F', opacity: .55}, sky);
+    svgEl('circle', {cx: 79, cy: 188, r: 7, fill: '#fff', opacity: .2}, sky);
+    svgEl('path', {d: 'M40 196 A46 9 0 0 0 132 196', fill: 'none', stroke: '#F2C28A', 'stroke-width': 4, 'stroke-linecap': 'round', transform: t}, sky);
+    svgEl('circle', {cx: 318, cy: 128, r: 10, fill: '#6CA7FF'}, sky); svgEl('circle', {cx: 315, cy: 125, r: 3.5, fill: '#fff', opacity: .3}, sky);
+    svgEl('circle', {cx: 250, cy: 236, r: 5, fill: '#B495FF'}, sky);
     const gr = hill('h3', 'M-20 54 Q120 36 240 48 T420 42', P[2], 'xMidYMax slice', true);
     [[80, 80, 14], [200, 98, 20], [300, 72, 10], [140, 110, 9], [350, 104, 12]].forEach(([x, y, r]) => { svgEl('ellipse', {cx: x, cy: y, rx: r, ry: r * .35, fill: shade(P[2], -.22)}, gr); svgEl('ellipse', {cx: x, cy: y - r * .06, rx: r * .82, ry: r * .24, fill: shade(P[2], -.1)}, gr); });
     for (let i = 0; i < Math.min(12, Math.floor(C.p.xp / 4) + 2); i++) { const x = 60 + rnd(i, 50) * 280, y = 66 + rnd(i, 51) * 44, c = ['#8FF0FF', '#C9A6FF', '#7CFFC4'][i % 3]; svgEl('path', {d: `M${x} ${y} l-3 -7 l3 -6 l3 6 Z`, fill: c, class: 'bulb', style: `animation-delay:${i * .4}s`}, gr); svgEl('circle', {cx: x, cy: y - 5, r: 7, fill: c, opacity: .2}, gr); }
