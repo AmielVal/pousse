@@ -331,73 +331,139 @@ html.f-moderne{--serif:'Avenir Next','Futura','Helvetica Neue',system-ui,sans-se
 .sky-espace #scene{background:linear-gradient(180deg,#05030F 0%,#1A1040 55%,#3B2366 100%)!important}
 
 /* ---------- Maison (Home Assistant) ---------- */
-#maison{z-index:3;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:calc(var(--st) + 14px) 16px calc(var(--sb) + 40px);background:var(--bg);transform:translateX(100%);opacity:0;pointer-events:none}
+#maison{--amb:transparent;z-index:3;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:calc(var(--st) + 14px) 16px calc(var(--sb) + 40px);background:radial-gradient(130% 55% at 50% -5%,color-mix(in srgb,var(--amb) 38%,transparent),transparent 72%),var(--bg);transform:translateX(100%);opacity:0;pointer-events:none;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .3s,background .8s}
+html.th-verre #maison{background:radial-gradient(130% 55% at 50% -5%,color-mix(in srgb,var(--amb) 30%,transparent),transparent 72%),#161514}
 #maison.on{transform:none;opacity:1;pointer-events:auto}
 #accueil.gauche,#tuiles.gauche{transform:translateX(-30%);opacity:0;pointer-events:none}
+.ic{width:1.15em;height:1.15em;display:inline-block;vertical-align:-.2em;flex:0 0 auto}
 .m-wrap{max-width:820px;margin:0 auto}
-.m-h{font-family:var(--serif);font-weight:400;font-size:20px;margin:22px 4px 10px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.m-wrap .round{display:grid;place-items:center;color:var(--fg)}
+.m-wrap .round .ic{width:22px;height:22px}
+.m-h{font-family:var(--serif);font-weight:400;font-size:20px;margin:24px 4px 10px;display:flex;align-items:center;justify-content:space-between;gap:8px}
 .m-card{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:14px}
+html.th-verre .m-card{-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+/* Ambiances */
 .m-scenes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.m-scene{--c:#7C8BA1;border:0;border-radius:22px;padding:16px 8px;min-height:92px;font:inherit;color:var(--fg);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:linear-gradient(155deg,color-mix(in srgb,var(--c) 30%,var(--panel)),var(--panel));box-shadow:inset 0 0 0 1px var(--line)}
-.m-scene span{font-size:26px}.m-scene b{font-size:14px;font-weight:600}
-.m-scene:active,.m-chip:active,.m-btn2:active{transform:scale(.96)}
+.m-scene{position:relative;overflow:hidden;border:0;border-radius:24px;min-height:128px;padding:12px;font:inherit;color:#fff;cursor:pointer;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;text-align:left;gap:2px;background:var(--g);box-shadow:0 8px 22px -10px var(--sh);transition:transform .2s,box-shadow .3s}
+.m-scene b{font-size:16px;font-weight:700;position:relative}
+.m-scene small{font-size:11.5px;opacity:.8;position:relative;line-height:1.25}
+.m-scene .m-sc-ic{position:absolute;top:12px;left:12px;width:30px;height:30px;color:#fff;opacity:.95}
+.m-scene .m-sc-deco{position:absolute;inset:0;pointer-events:none}
+.m-scene:active{transform:scale(.96)}
+.m-scene.actif{box-shadow:0 0 0 3px var(--bg),0 0 0 5px color-mix(in srgb,var(--sh) 90%,#fff),0 10px 26px -8px var(--sh)}
+.m-scene .m-pill{position:absolute;top:12px;right:10px;font-size:10.5px;font-weight:700;padding:3px 8px;border-radius:999px;background:rgba(255,255,255,.25);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:none}
+.m-scene.actif .m-pill{display:block}
+.sc-film{--g:linear-gradient(160deg,#28336E,#4F5FD8 60%,#7B8CFF);--sh:#4F5FD8}
+.sc-travail{--g:linear-gradient(160deg,#B4600F,#F2A93B 60%,#FFD27A);--sh:#E8962F}
+.sc-dodo{--g:linear-gradient(160deg,#1B1740,#43358F 60%,#7A62D6);--sh:#5A47B8}
+.sc-film .m-sc-deco{background:conic-gradient(from 200deg at 110% -10%,transparent 0 8deg,rgba(255,255,255,.22) 12deg,transparent 20deg 360deg);animation:projo 5s ease-in-out infinite alternate}
+@keyframes projo{to{transform:rotate(6deg);opacity:.6}}
+.sc-travail .m-sc-deco{background:radial-gradient(60% 50% at 80% 20%,rgba(255,255,255,.45),transparent 70%);animation:pulse 4s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.55}}
+.sc-dodo .m-sc-deco i{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;animation:twk 2.6s ease-in-out infinite}
+@keyframes twk{50%{opacity:.15;transform:scale(.6)}}
+/* Plan de la chambre */
+.m-plan{position:relative;aspect-ratio:4/3;border-radius:26px;overflow:hidden;background:radial-gradient(90% 80% at 50% 50%,color-mix(in srgb,var(--amb) 22%,#20232C),#14161C);box-shadow:inset 0 0 0 1px rgba(255,255,255,.06),0 14px 30px -16px rgba(0,0,0,.6);touch-action:pan-y;-webkit-user-select:none;user-select:none;transition:background .8s}
+.m-plan::before{content:'';position:absolute;inset:10px;border:2px solid rgba(255,255,255,.11);border-radius:18px;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);background-size:22px 22px}
+.m-plan.edit{box-shadow:inset 0 0 0 2px #F2C94C,0 14px 30px -16px rgba(0,0,0,.6)}
+.m-plan.edit .m-pt,.m-plan.edit .m-neon{cursor:grab;animation:wig .5s ease-in-out infinite alternate}
+@keyframes wig{from{rotate:-2deg}to{rotate:2deg}}
+.m-place{position:absolute;top:16px;right:16px;z-index:3;display:flex;align-items:center;gap:5px;border:0;border-radius:999px;padding:6px 11px;font:inherit;font-size:12px;font-weight:600;color:#fff;background:rgba(255,255,255,.12);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);cursor:pointer}
+.m-plan.edit #m-placer{background:#F2C94C;color:#1B1F24}
+.m-plan-aide{text-align:center;margin:8px 0 0;font-size:12px}
+.m-place.m-eteint{right:auto;left:16px}
+.m-pt,.m-neon{--c:#9AA3AE;--p:0;position:absolute;transform:translate(-50%,-50%);border:0;background:none;padding:0;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;z-index:1}
+.m-pt{width:64px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.m-halo{position:absolute;left:50%;top:17px;width:calc(70px + var(--p) * 1.1px);height:calc(70px + var(--p) * 1.1px);transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,var(--c) 0%,color-mix(in srgb,var(--c) 45%,transparent) 28%,transparent 68%);opacity:0;mix-blend-mode:screen;pointer-events:none;transition:opacity .5s,width .5s,height .5s,background .5s}
+.m-pt.allume .m-halo{opacity:calc(.35 + var(--p) / 160)}
+.m-core{position:relative;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#2B2F3A;color:rgba(255,255,255,.45);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.14);transition:background .4s,color .4s,box-shadow .2s,transform .2s}
+.m-core .ic{width:18px;height:18px}
+.m-pt.allume .m-core{background:color-mix(in srgb,var(--c) 85%,#fff);color:rgba(0,0,0,.55);box-shadow:0 0 14px 2px color-mix(in srgb,var(--c) 70%,transparent)}
+.m-pt small,.m-neon small{position:relative;font-size:11px;font-weight:600;color:rgba(255,255,255,.62);white-space:nowrap;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.m-pt.sel .m-core{box-shadow:0 0 0 3px #14161C,0 0 0 5.5px #fff;transform:scale(1.08)}
+.m-pt.allume.sel .m-core{box-shadow:0 0 0 3px #14161C,0 0 0 5.5px #fff,0 0 16px 4px color-mix(in srgb,var(--c) 70%,transparent)}
+.m-pt.sel small,.m-neon.sel small{color:#fff}
+.m-pt.ko .m-core{background:transparent;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.25);border:1.5px dashed rgba(255,255,255,.3)}
+.m-pt.ko small::after{content:' · hors ligne';opacity:.7}
+.m-neon{width:56%;display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 0}
+.m-neon.vert{width:auto;height:40%;flex-direction:row;padding:0 8px}
+.m-neon i{display:block;width:100%;height:8px;border-radius:6px;background:#3A3E4A;transition:background .4s,box-shadow .5s}
+.m-neon.vert i{width:8px;height:100%}
+.m-neon.allume i{background:color-mix(in srgb,var(--c) 80%,#fff);box-shadow:0 0 calc(8px + var(--p) * .25px) calc(2px + var(--p) * .08px) var(--c),0 0 calc(24px + var(--p) * .5px) calc(4px + var(--p) * .12px) color-mix(in srgb,var(--c) 55%,transparent)}
+.m-neon.sel i{outline:2.5px solid #fff;outline-offset:4px}
+.m-neon.ko i{background:transparent;border:1.5px dashed rgba(255,255,255,.3)}
+.m-sel{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:12px 0 12px}
 .m-chips{display:flex;flex-wrap:wrap;gap:8px}
-.m-chip{border:1px solid var(--line);background:var(--panel);color:var(--fg);border-radius:999px;padding:9px 14px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-.m-quick{margin:-2px 0 10px}
-.m-lights{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-@media (min-width:760px){.m-lights{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.m-light{--c:#9AA3AE;--b:0%;position:relative;overflow:hidden;border:0;border-radius:20px;padding:14px;text-align:left;font:inherit;color:var(--fg);cursor:pointer;display:flex;flex-direction:column;gap:3px;background:var(--panel);box-shadow:inset 0 0 0 1px var(--line);touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;transition:transform .15s}
-.m-light>*{position:relative}
-.m-light .m-fill{position:absolute;inset:0 auto 0 0;width:var(--b);background:linear-gradient(155deg,color-mix(in srgb,var(--c) 55%,var(--panel)),color-mix(in srgb,var(--c) 25%,var(--panel)));transition:width .35s,background .3s}
-.m-light.drag .m-fill{transition:none}
-.m-light.drag{transform:scale(1.03)}
-.m-light:active:not(.drag){transform:scale(.97)}
-.m-light b{font-size:15px;font-weight:600}.m-light small{color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums}
-.m-light.allume small{color:var(--fg);opacity:.75}
-.m-light .m-bulb{font-size:20px;filter:grayscale(1);opacity:.5}.m-light.allume .m-bulb{filter:none;opacity:1}
-.m-light.ko{opacity:.55}
-.m-astuce{text-align:center;margin:10px 0 0}
-.m-bar{height:10px;border-radius:6px;background:var(--line);overflow:hidden;margin:10px 0 8px}
-.m-bar i{display:block;height:100%;width:0;background:var(--ok);border-radius:6px;transition:width .6s}
-.m-row{display:flex;gap:8px;align-items:center}
-.m-row+.m-row,.m-chips+.m-row,.m-muted+.m-chips{margin-top:10px}
-.m-btn{border:0;border-radius:12px;padding:10px 14px;font:inherit;font-weight:600;background:var(--fg);color:var(--bg);cursor:pointer;flex:0 0 auto}
-.m-btn2{border:1px solid var(--line);border-radius:12px;padding:9px 12px;font:inherit;font-size:14px;font-weight:600;background:var(--bg);color:var(--fg);cursor:pointer}
+.m-chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--panel);color:var(--fg);border-radius:999px;padding:9px 14px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.m-chip[aria-pressed=true]{background:var(--fg);color:var(--bg);border-color:transparent}
+.m-chip:active,.m-btn2:active,.m-pow:active{transform:scale(.95)}
+.m-chip.lien{margin-left:auto}
+/* Panneau de réglage */
+.m-ctrl{--c:#F2C94C;display:flex;flex-direction:column;gap:14px;transition:opacity .3s}
+.m-ctrl.vide{opacity:.45;pointer-events:none}
+.m-ctrl-h{display:flex;align-items:center;gap:12px}
+.m-ctrl-h div{flex:1;min-width:0}
+.m-ctrl-h b{display:block;font-size:17px}
+.m-ctrl-h span{display:block;font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.m-pow{width:52px;height:52px;border-radius:50%;border:0;display:grid;place-items:center;cursor:pointer;background:var(--bg);color:var(--muted);box-shadow:inset 0 0 0 1px var(--line);transition:background .3s,color .3s,box-shadow .3s}
+.m-pow .ic{width:24px;height:24px}
+.m-pow.on{background:color-mix(in srgb,var(--c) 85%,#fff);color:rgba(0,0,0,.6);box-shadow:0 0 18px 2px color-mix(in srgb,var(--c) 55%,transparent)}
+.ml-range{-webkit-appearance:none;appearance:none;width:100%;height:48px;border-radius:16px;background:linear-gradient(90deg,color-mix(in srgb,var(--c) 75%,var(--panel)) var(--v,50%),var(--bg) var(--v,50%));border:1px solid var(--line);margin:0;outline:none}
+.ml-range::-webkit-slider-thumb{-webkit-appearance:none;width:8px;height:32px;border-radius:5px;background:#fff;box-shadow:0 1px 6px rgba(0,0,0,.35)}
+.ml-range::-moz-range-thumb{width:8px;height:32px;border:0;border-radius:5px;background:#fff;box-shadow:0 1px 6px rgba(0,0,0,.35)}
+.ml-lbl{font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin:0 0 -6px}
+.ml-sw{display:flex;flex-wrap:wrap;gap:10px}
+.ml-sw button{width:40px;height:40px;border-radius:50%;border:0;padding:0;background:var(--sc);cursor:pointer;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12),0 3px 10px -4px var(--sc);transition:transform .15s}
+.ml-sw button:active{transform:scale(.88)}
+.ml-sw .ml-blanc{width:auto;border-radius:999px;padding:0 14px;font:inherit;font-size:13px;font-weight:600;color:rgba(0,0,0,.65)}
+.ml-sw label{position:relative;width:40px;height:40px;border-radius:50%;background:conic-gradient(red,#ff0,lime,cyan,blue,#f0f,red);cursor:pointer;box-shadow:inset 0 0 0 3px var(--panel)}
+.ml-sw label input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+/* Imprimante */
+.mp-top{display:flex;gap:14px;align-items:center}
+.mp-ring{position:relative;width:96px;height:96px;flex:0 0 auto}
+.mp-ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.mp-ring circle{fill:none;stroke-width:9}
+.mp-ring .trk{stroke:var(--line)}
+.mp-ring .val{stroke:var(--ok);stroke-linecap:round;transition:stroke-dashoffset .8s,stroke .3s}
+.mp-ring img{position:absolute;inset:16px;width:64px;height:64px;border-radius:50%;object-fit:cover;opacity:.9}
+.mp-ring b{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--serif);font-weight:400;font-size:24px;font-variant-numeric:tabular-nums}
+.mp-ring.img b{color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.7)}
+.mp-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.mp-t b{font-size:17px}
+.mp-t span{font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mp-badge{align-self:flex-start;font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px;background:color-mix(in srgb,var(--etat,var(--muted)) 18%,transparent);color:var(--etat,var(--muted))}
+.mp-alerte{display:flex;gap:8px;align-items:center;margin:12px 0 0;padding:10px 12px;border-radius:14px;background:color-mix(in srgb,var(--bad) 14%,transparent);color:var(--bad);font-size:14px;font-weight:600}
+.mp-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.mp-kpis div{background:color-mix(in srgb,var(--fg) 4%,transparent);border-radius:14px;padding:9px 10px;display:flex;flex-direction:column;gap:1px}
+.mp-kpis span{font-size:12px;color:var(--muted)}
+.mp-kpis b{font-family:var(--serif);font-weight:400;font-size:19px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.mp-ams{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:12px}
+.mp-slot{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 2px 7px;border-radius:16px;font-size:11px;color:var(--muted);text-align:center;min-width:0;transition:background .3s}
+.mp-slot svg{width:48px;height:48px;overflow:visible}
+.mp-slot b{color:var(--fg);font-size:12px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mp-slot.actif{background:color-mix(in srgb,var(--ok) 12%,transparent)}
+.mp-slot.actif svg{animation:spin 6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.mp-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.m-btn2{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:14px;padding:9px 12px;font:inherit;font-size:14px;font-weight:600;background:var(--bg);color:var(--fg);cursor:pointer}
+html.th-verre .m-btn2{background:rgba(255,255,255,.06)}
 .m-btn2.danger{color:var(--bad)}
 .m-btn2.confirm{background:var(--bad);color:#fff;border-color:transparent}
-.m-btn2.on{background:var(--fg);color:var(--bg)}
+.m-btn2.on{background:var(--fg);color:var(--bg);border-color:transparent}
+.mp-cam{position:relative;margin-top:12px;border-radius:18px;overflow:hidden;background:#000;aspect-ratio:16/9;display:grid;place-items:center;color:#aaa;font-size:13px}
+.mp-cam img{width:100%;height:100%;object-fit:cover;display:block}
+.mp-cam::after{content:'EN DIRECT';position:absolute;top:10px;left:10px;font-size:10px;font-weight:800;letter-spacing:.08em;color:#fff;background:#E5484D;padding:3px 7px;border-radius:6px}
+/* Divers */
+.m-row{display:flex;gap:8px;align-items:center}
+.m-row+.m-row,.m-chips+.m-row,.m-muted+.m-chips{margin-top:10px}
+.m-btn{display:inline-grid;place-items:center;border:0;border-radius:12px;padding:10px 14px;font:inherit;font-weight:600;background:var(--fg);color:var(--bg);cursor:pointer;flex:0 0 auto}
 .m-muted{color:var(--muted);font-size:13px;line-height:1.4;margin:0}
+.m-minut{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;margin:0 0 10px}
+.m-minut .ic{color:var(--muted)}
 #m-setup label{display:block;margin:8px 0;font-size:13px;color:var(--muted)}
 .m-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--muted);margin-right:6px;vertical-align:middle}
 .m-dot.ok{background:var(--ok)}.m-dot.ko{background:var(--bad)}
-.mp-head{display:flex;gap:12px;align-items:center}
-.mp-head img{width:52px;height:52px;border-radius:14px;object-fit:cover;background:var(--bg);flex:0 0 auto}
-.mp-t{flex:1;min-width:0}.mp-t b{display:block;font-size:17px}
-.mp-t span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.mp-alerte{margin:8px 0 0;padding:10px 12px;border-radius:14px;background:color-mix(in srgb,var(--bad) 14%,transparent);color:var(--bad);font-size:14px;font-weight:600}
-.mp-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
-.mp-kpis div{background:var(--bg);border-radius:14px;padding:9px 10px;display:flex;flex-direction:column;gap:1px}
-.mp-kpis span{font-size:12px;color:var(--muted)}
-.mp-kpis b{font-family:var(--serif);font-weight:400;font-size:19px;white-space:nowrap;font-variant-numeric:tabular-nums}
-.mp-ams{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
-.mp-slot{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 4px;border-radius:14px;background:var(--bg);font-size:11px;color:var(--muted);text-align:center;min-width:0}
-.mp-slot i{width:26px;height:26px;border-radius:50%;background:var(--sc,#ccc);box-shadow:inset 0 0 0 1.5px rgba(128,128,128,.55),0 2px 6px rgba(0,0,0,.12)}
-.mp-slot b{color:var(--fg);font-size:12px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.mp-slot.actif{box-shadow:inset 0 0 0 2px var(--ok)}
-.mp-btns{flex-wrap:wrap;margin-top:12px}
-.mp-cam{margin-top:12px;border-radius:16px;overflow:hidden;background:#000;aspect-ratio:16/9;display:grid;place-items:center;color:#aaa;font-size:13px}
-.mp-cam img{width:100%;height:100%;object-fit:cover;display:block}
-/* Fiche lumière */
-.ml-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.ml-pct{font-family:var(--serif);font-size:40px;line-height:1;font-variant-numeric:tabular-nums}
-.ml-range{-webkit-appearance:none;appearance:none;width:100%;height:46px;border-radius:16px;background:linear-gradient(90deg,color-mix(in srgb,var(--c) 70%,var(--panel)) var(--v,50%),var(--panel) var(--v,50%));border:1px solid var(--line);margin:4px 0;outline:none}
-.ml-range::-webkit-slider-thumb{-webkit-appearance:none;width:10px;height:34px;border-radius:6px;background:#fff;box-shadow:0 1px 6px rgba(0,0,0,.35)}
-.ml-range::-moz-range-thumb{width:10px;height:34px;border:0;border-radius:6px;background:#fff;box-shadow:0 1px 6px rgba(0,0,0,.35)}
-.ml-sw{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-.ml-sw button{aspect-ratio:1;border-radius:50%;border:0;background:var(--sc);cursor:pointer;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12);font-size:11px;font-weight:600;color:rgba(0,0,0,.65);max-width:64px;justify-self:center;width:100%}
-.ml-sw button:active{transform:scale(.92)}
-.ml-libre{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-radius:16px;background:var(--panel);border:1px solid var(--line);font-size:15px;font-weight:600}
-.ml-libre input{width:46px;height:34px;border:0;padding:0;background:none}
+@media (prefers-reduced-motion:reduce){.m-scene .m-sc-deco,.m-scene .m-sc-deco i,.mp-slot.actif svg,.m-plan.edit .m-pt,.m-plan.edit .m-neon{animation:none}}
 </style>
 </head>
 <body>
@@ -437,9 +503,9 @@ html.f-moderne{--serif:'Avenir Next','Futura','Helvetica Neue',system-ui,sans-se
 <section class="screen" id="maison" aria-label="Maison">
  <div class="m-wrap">
   <div class="top">
-    <button class="round" id="m-retour" aria-label="Retour">‹</button>
+    <button class="round" id="m-retour" aria-label="Retour"><i data-ic="back"></i></button>
     <div class="top-t"><b>Maison</b><span id="m-etat"><i class="m-dot"></i>Pas connecté</span></div>
-    <button class="round" id="m-config" aria-label="Connexion Home Assistant">🔌</button>
+    <button class="round" id="m-config" aria-label="Connexion Home Assistant"><i data-ic="plug"></i></button>
   </div>
   <div class="m-card" id="m-setup" hidden>
     <b>Connexion à Home Assistant</b>
@@ -449,70 +515,74 @@ html.f-moderne{--serif:'Avenir Next','Futura','Helvetica Neue',system-ui,sans-se
   </div>
   <h3 class="m-h">Ambiances</h3>
   <div class="m-scenes">
-    <button class="m-scene" data-scene="scene.film" style="--c:#4F7CFF"><span>🎬</span><b>Film</b></button>
-    <button class="m-scene" data-scene="scene.travail" style="--c:#F2B33D"><span>💻</span><b>Travail</b></button>
-    <button class="m-scene" data-scene="scene.dodo" style="--c:#6C63FF"><span>🌙</span><b>Dodo</b></button>
+    <button class="m-scene sc-film" data-scene="scene.film"><span class="m-sc-deco"></span><i class="m-sc-ic" data-ic="film"></i><span class="m-pill">En cours</span><b>Film</b><small>Néon bleu tamisé</small></button>
+    <button class="m-scene sc-travail" data-scene="scene.travail"><span class="m-sc-deco"></span><i class="m-sc-ic" data-ic="laptop"></i><span class="m-pill">En cours</span><b>Travail</b><small>Bureau à fond</small></button>
+    <button class="m-scene sc-dodo" data-scene="scene.dodo"><span class="m-sc-deco" id="m-etoiles"></span><i class="m-sc-ic" data-ic="moon"></i><span class="m-pill">En cours</span><b>Dodo</b><small>Tout s’éteint</small></button>
   </div>
   <h3 class="m-h">Lumières</h3>
-  <div class="m-chips m-quick"><button class="m-chip" id="m-spots">💡 Allumer les spots</button><button class="m-chip" id="m-tout">⏻ Tout éteindre</button></div>
-  <div class="m-lights" id="m-lights"></div>
-  <p class="m-muted m-astuce">Touche pour allumer · glisse sur la tuile pour l’intensité · appui long pour la couleur</p>
+  <div class="m-plan" id="m-plan">
+    <button class="m-place" id="m-placer"><i data-ic="edit"></i><span>Placer</span></button>
+    <button class="m-place m-eteint" id="m-tout"><i data-ic="power"></i><span>Tout éteindre</span></button>
+  </div>
+  <p class="m-muted m-plan-aide" id="m-plan-aide">Touche une lumière pour la choisir · deux fois pour l’allumer</p>
+  <div class="m-sel">
+    <button class="m-chip" data-sel="toutes">Toutes</button>
+    <button class="m-chip" data-sel="spots">Spots</button>
+    <button class="m-chip" data-sel="neon">Néon</button>
+  </div>
+  <div class="m-card m-ctrl" id="m-ctrl">
+    <div class="m-ctrl-h"><div><b id="mc-titre">Toutes les lumières</b><span id="mc-sous">—</span></div><button class="m-pow" id="mc-pow" aria-label="Allumer ou éteindre"><i data-ic="power"></i></button></div>
+    <input type="range" class="ml-range" id="ml-bri" min="1" max="100" value="50" aria-label="Intensité">
+    <p class="ml-lbl">Blancs</p>
+    <div class="ml-sw" id="ml-blancs"></div>
+    <p class="ml-lbl">Couleurs</p>
+    <div class="ml-sw" id="ml-couleurs"></div>
+  </div>
   <h3 class="m-h">Imprimante 3D</h3>
   <div class="m-card" id="m-print">
-    <div class="mp-head"><img id="mp-img" alt="" hidden><div class="mp-t"><b id="m-p-etat">—</b><span class="m-muted" id="mp-fichier"></span></div></div>
-    <div class="m-bar"><i id="m-p-bar"></i></div>
-    <p class="m-muted" id="m-p-info"></p>
+    <div class="mp-top">
+      <div class="mp-ring" id="mp-ring"><svg viewBox="0 0 100 100"><circle class="trk" cx="50" cy="50" r="44"/><circle class="val" id="mp-arc" cx="50" cy="50" r="44" stroke-dasharray="276.5" stroke-dashoffset="276.5"/></svg><img id="mp-img" alt="" hidden><b id="mp-pct">—</b></div>
+      <div class="mp-t"><span class="mp-badge" id="mp-badge">—</span><b id="mp-fichier">Imprimante 3D</b><span id="m-p-info"></span></div>
+    </div>
     <p class="mp-alerte" id="mp-alerte" hidden></p>
     <div class="mp-kpis"><div><span>Buse</span><b id="mp-buse">—</b></div><div><span>Plateau</span><b id="mp-lit">—</b></div><div><span>Couche</span><b id="mp-couche">—</b></div></div>
     <div class="mp-ams" id="mp-ams"></div>
-    <div class="m-row mp-btns">
-      <button class="m-btn2" id="mp-pause" hidden>⏸ Pause</button>
-      <button class="m-btn2" id="mp-reprise" hidden>▶️ Reprendre</button>
-      <button class="m-btn2 danger" id="mp-arret" hidden>⏹ Arrêter</button>
-      <button class="m-btn2" id="mp-lampe">💡 Lampe</button>
-      <button class="m-btn2" id="mp-cam-b">📷 Caméra</button>
+    <div class="mp-btns">
+      <button class="m-btn2" id="mp-pause" hidden><i data-ic="pause"></i>Pause</button>
+      <button class="m-btn2" id="mp-reprise" hidden><i data-ic="play"></i>Reprendre</button>
+      <button class="m-btn2 danger" id="mp-arret" hidden><i data-ic="stop"></i><span>Arrêter</span></button>
+      <button class="m-btn2" id="mp-lampe"><i data-ic="bulb"></i>Lampe</button>
+      <button class="m-btn2" id="mp-cam-b"><i data-ic="camera"></i>Caméra</button>
     </div>
     <div class="mp-cam" id="mp-cam" hidden><img id="mp-cam-img" alt="Caméra de l’imprimante"></div>
   </div>
   <h3 class="m-h">Fire TV</h3>
   <div class="m-card">
     <div class="m-chips">
-      <button class="m-chip" data-alexa="ouvre YouTube sur Fire TV">▶️ YouTube</button>
-      <button class="m-chip" data-alexa="ouvre Netflix sur Fire TV">🎬 Netflix</button>
-      <button class="m-chip" data-alexa="mets en pause sur Fire TV">⏸ Pause</button>
-      <button class="m-chip" data-alexa="reprends la lecture sur Fire TV">▶ Lecture</button>
+      <button class="m-chip" data-alexa="ouvre YouTube sur Fire TV"><i data-ic="play"></i>YouTube</button>
+      <button class="m-chip" data-alexa="ouvre Netflix sur Fire TV"><i data-ic="tv"></i>Netflix</button>
+      <button class="m-chip" data-alexa="mets en pause sur Fire TV"><i data-ic="pause"></i>Pause</button>
+      <button class="m-chip" data-alexa="reprends la lecture sur Fire TV"><i data-ic="play"></i>Lecture</button>
     </div>
     <p class="m-muted" style="margin-top:10px">Passe par Alexa : allume d’abord la télé si besoin.</p>
   </div>
   <h3 class="m-h">Echo</h3>
   <div class="m-card">
-    <p class="m-muted" id="m-minuteur">⏲️ Aucun minuteur</p>
+    <p class="m-minut"><i data-ic="timer"></i><span id="m-minuteur">Aucun minuteur</span></p>
     <div class="m-chips">
-      <button class="m-chip" data-alexa="mets un minuteur de 5 minutes">⏲️ 5 min</button>
-      <button class="m-chip" data-alexa="mets un minuteur de 10 minutes">⏲️ 10 min</button>
-      <button class="m-chip" data-alexa="mets un minuteur de 20 minutes">⏲️ 20 min</button>
-      <button class="m-chip" data-alexa="annule le minuteur">✖ Annuler</button>
+      <button class="m-chip" data-alexa="mets un minuteur de 5 minutes">5 min</button>
+      <button class="m-chip" data-alexa="mets un minuteur de 10 minutes">10 min</button>
+      <button class="m-chip" data-alexa="mets un minuteur de 20 minutes">20 min</button>
+      <button class="m-chip" data-alexa="annule le minuteur"><i data-ic="x"></i>Annuler</button>
     </div>
-    <div class="m-row"><input class="in" id="m-say" maxlength="200" placeholder="Fais parler l’Echo…"><button class="m-btn" id="m-say-go">Dire</button></div>
-    <div class="m-row"><input class="in" id="m-alexa" maxlength="200" placeholder="Demande à Alexa…"><button class="m-btn" id="m-alexa-go">OK</button></div>
+    <div class="m-row"><input class="in" id="m-say" maxlength="200" placeholder="Fais parler l’Echo…"><button class="m-btn" id="m-say-go" aria-label="Dire"><i data-ic="send"></i></button></div>
+    <div class="m-row"><input class="in" id="m-alexa" maxlength="200" placeholder="Demande à Alexa…"><button class="m-btn" id="m-alexa-go" aria-label="Envoyer à Alexa"><i data-ic="mic"></i></button></div>
   </div>
   <p class="m-muted" style="text-align:center;margin-top:22px">Glisse vers la droite pour revenir</p>
  </div>
 </section>
 <div id="scrim"></div>
 
-<section class="sheet" id="fiche-lumiere" style="--c:#F2C94C" aria-label="Lumière">
-  <div class="sh-h"><div class="grab"></div><div class="sh-t"><h2><span class="ico">💡</span><span id="ml-nom">Lumière</span></h2><button class="close" aria-label="Fermer">×</button></div></div>
-  <div class="sh-b">
-    <div class="ml-top"><span class="ml-pct" id="ml-pct">—</span><button class="m-btn" id="ml-power">Allumer</button></div>
-    <input type="range" class="ml-range" id="ml-bri" min="1" max="100" value="50" aria-label="Intensité">
-    <h3 id="ml-h-blancs">Blancs</h3>
-    <div class="ml-sw" id="ml-blancs"></div>
-    <h3>Couleurs</h3>
-    <div class="ml-sw" id="ml-couleurs"></div>
-    <label class="ml-libre">🎨 Autre couleur<input type="color" id="ml-color" value="#ff8800"></label>
-  </div>
-</section>
 
 <section class="sheet" id="fiche-pousse" aria-label="Pousse">
   <div class="sh-h"><div class="grab"></div><div class="sh-t"><h2><span class="ico">🌱</span><span data-nom>Pousse</span></h2><button class="close" aria-label="Fermer">×</button></div></div>
@@ -1570,14 +1640,21 @@ $('#copy-widget').addEventListener('click', async () => {
 /* ---------- Maison (Home Assistant) ---------- */
 const MAISON = {
   lumieres: [
-    ['light.chambre_lsc_smart_gu10_bureau', 'Spot bureau'],
-    ['light.chambre_lsc_smart_gu10_porte', 'Spot porte'],
-    ['light.chambre_lsc_smart_gu10_milieu', 'Spot milieu'],
-    ['light.chambre_lsc_smart_gu10_4_fenetre', 'Spot fenêtre'],
-    ['light.chambre_lsc_smart_gu10_5_garde_robe', 'Spot garde-robe'],
+    ['light.chambre_lsc_smart_gu10_bureau', 'Bureau'],
+    ['light.chambre_lsc_smart_gu10_porte', 'Porte'],
+    ['light.chambre_lsc_smart_gu10_milieu', 'Milieu'],
+    ['light.chambre_lsc_smart_gu10_4_fenetre', 'Fenêtre'],
+    ['light.chambre_lsc_smart_gu10_5_garde_robe', 'Garde-robe'],
     ['light.chambre_lsc_smart_neon_striplight', 'Néon']
   ],
+  neon: 'light.chambre_lsc_smart_neon_striplight',
   spots: ['light.chambre_lsc_smart_gu10_bureau', 'light.chambre_lsc_smart_gu10_porte', 'light.chambre_lsc_smart_gu10_milieu', 'light.chambre_lsc_smart_gu10_4_fenetre', 'light.chambre_lsc_smart_gu10_5_garde_robe'],
+  // Place par défaut sur le plan (en %) : déplaçables avec « Placer »
+  plan: {
+    'light.chambre_lsc_smart_gu10_4_fenetre': [22, 30], 'light.chambre_lsc_smart_gu10_5_garde_robe': [78, 30],
+    'light.chambre_lsc_smart_gu10_milieu': [50, 48], 'light.chambre_lsc_smart_gu10_bureau': [20, 63],
+    'light.chambre_lsc_smart_gu10_porte': [78, 63], 'light.chambre_lsc_smart_neon_striplight': [50, 86, 0]
+  },
   scenes: ['scene.film', 'scene.travail', 'scene.dodo'],
   impr: {
     etat: 'sensor.a1_03900d631504385_etat_de_l_impression', prog: 'sensor.a1_03900d631504385_progression_de_l_impression', reste: 'sensor.a1_03900d631504385_temps_restant', fin: 'sensor.a1_03900d631504385_heure_de_fin',
@@ -1602,10 +1679,28 @@ const haConfig = () => !!(haUrl() && store.get('pousse-ha-token', ''));
 const haS = (id) => HA.st[id] || null;
 const haV = (id) => { const e = HA.st[id]; return e && !['unknown', 'unavailable'].includes(e.state) ? e.state : null; };
 const heureHA = (v) => new Date(v).toLocaleTimeString('fr-BE', {hour: '2-digit', minute: '2-digit'});
+
+/* Icônes dessinées (traits fins, couleur du texte) */
+const ICONES_M = {
+  back: '<path d="M15 5l-7 7 7 7"/>', plug: '<path d="M9 2v5M15 2v5M6 7h12v4a6 6 0 0 1-12 0zM12 17v5"/>',
+  film: '<rect x="3" y="9" width="18" height="11" rx="2"/><path d="M3 9l1.6-4.6a1 1 0 0 1 1.2-.6l14.6 4M8.5 5l2 4.2M14 6.5l2 3"/>',
+  laptop: '<rect x="4.5" y="5" width="15" height="10.5" rx="1.6"/><path d="M2.5 19h19"/>', moon: '<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',
+  power: '<path d="M12 3v8M6.4 6.6a8 8 0 1 0 11.2 0"/>', bulb: '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.1V16h5v-.1c0-.8.4-1.6 1.1-2.1A6 6 0 0 0 12 3z"/>',
+  pause: '<path d="M8.5 5v14M15.5 5v14" stroke-width="2.6"/>', play: '<path d="M7 4.5l12 7.5-12 7.5z" fill="currentColor"/>', stop: '<rect x="6" y="6" width="12" height="12" rx="2.5" fill="currentColor"/>',
+  camera: '<path d="M3 8.5h3.2l2-3h7.6l2 3H21V19H3z"/><circle cx="12" cy="13" r="3.4"/>', tv: '<rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8.5 21h7"/>',
+  timer: '<circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.6 1.8M9.5 2.5h5"/>', x: '<path d="M6 6l12 12M18 6L6 18"/>',
+  edit: '<path d="M4 20h4L19 9l-4-4L4 16z"/>', check: '<path d="M5 12.5l4.5 4.5L19 7"/>', send: '<path d="M4 12l16-8-5.5 16-2.7-6.3z"/>',
+  mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/>', thermo: '<path d="M14 14.8V5a2 2 0 0 0-4 0v9.8a4 4 0 1 0 4 0z"/>',
+  alerte: '<path d="M12 3.5l9.5 16.5h-19zM12 10v4.5M12 17.4v.1"/>'
+};
+const icone = (n) => `<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONES_M[n] || ''}</svg>`;
+$$('#maison [data-ic]').forEach((el) => { el.outerHTML = icone(el.dataset.ic).replace('class="ic"', 'class="ic' + (el.className ? ' ' + el.className : '') + '"'); });
+(function () { const e = $('#m-etoiles'); for (let i = 0; i < 14; i++) { const s = mk('i'); s.style.cssText = `left:${(i * 37) % 100}%;top:${(i * 53) % 62}%;animation-delay:${(i % 5) * .5}s;opacity:${.4 + (i % 3) * .2}`; e.append(s); } })();
+
 function haEtat(txt, cls) { HA.etat = [txt, cls || '']; etatAfficher(); }
 function etatAfficher() {
   const t = HA.ok ? parseFloat(haV(MAISON.temp)) : NaN;
-  $('#m-etat').innerHTML = `<i class="m-dot ${HA.etat[1]}"></i>` + HA.etat[0] + (isNaN(t) ? '' : ` · 🌡️ ${n1(Math.round(t * 10) / 10)} °C`);
+  $('#m-etat').innerHTML = `<i class="m-dot ${HA.etat[1]}"></i>` + HA.etat[0] + (isNaN(t) ? '' : ` · ${icone('thermo')} ${n1(Math.round(t * 10) / 10)} °C`);
 }
 function haConnecter() {
   const url = haUrl(), tok = store.get('pousse-ha-token', '');
@@ -1655,75 +1750,137 @@ function alexa(phrase) { return haAction('alexa_devices', 'send_text_command', {
 
 /* Lumières */
 const lumOn = (id) => { const e = haS(id); return !!e && e.state === 'on'; };
+const lumKo = (id) => { const e = haS(id); return HA.ok && (!e || e.state === 'unavailable'); };
 const lumPct = (id) => { const e = haS(id); return e && e.state === 'on' ? (e.attributes.brightness ? Math.max(1, Math.round(e.attributes.brightness / 2.55)) : 100) : 0; };
-const lumCouleur = (id) => { const a = (haS(id) || {}).attributes || {}; return a.rgb_color ? `rgb(${a.rgb_color.join(',')})` : '#F2C94C'; };
+const lumRgb = (id) => { const a = (haS(id) || {}).attributes || {}; return a.rgb_color || [255, 201, 138]; };
+const lumCouleur = (id) => `rgb(${lumRgb(id).join(',')})`;
+const lumTemp = (id) => ((((haS(id) || {}).attributes || {}).supported_color_modes) || ['color_temp']).includes('color_temp');
+const SEL = new Set(MAISON.lumieres.map((l) => l[0]));
+const selIds = () => MAISON.lumieres.map((l) => l[0]).filter((id) => SEL.has(id));
 function lumRegler(ids, pct) { return pct <= 0 ? haAction('light', 'turn_off', {}, {entity_id: ids}) : haAction('light', 'turn_on', {brightness_pct: Math.min(100, Math.round(pct))}, {entity_id: ids}); }
-function lumTuile(id, nom) {
-  const b = mk('button', 'm-light'); b.type = 'button'; b.dataset.id = id;
-  b.innerHTML = `<span class="m-fill"></span><span class="m-bulb">💡</span><b></b><small>—</small>`; b.querySelector('b').textContent = nom;
-  let x0 = null, b0 = 0, drag = false, long = false, t = null, v = 0;
+function lumBlanc(k) {
+  const ids = selIds(), t = ids.filter(lumTemp), w = ids.filter((id) => !lumTemp(id));
+  if (t.length) haAction('light', 'turn_on', {color_temp_kelvin: k}, {entity_id: t});
+  if (w.length) haAction('light', 'turn_on', {white: true}, {entity_id: w});
+}
+function planPos() { let p = {}; try { p = JSON.parse(store.get('pousse-plan', '{}')) || {}; } catch (e) {} return Object.assign({}, MAISON.plan, p); }
+function planConstruire() {
+  const plan = $('#m-plan'), pos = planPos();
+  MAISON.lumieres.forEach(([id, nom]) => {
+    const neon = id === MAISON.neon, [x, y, o] = pos[id];
+    const b = mk('button', neon ? 'm-neon' : 'm-pt'); b.type = 'button'; b.dataset.id = id; b.setAttribute('aria-label', nom);
+    b.style.left = x + '%'; b.style.top = y + '%'; if (neon && o) b.classList.add('vert');
+    b.innerHTML = neon ? '<i></i><small></small>' : `<span class="m-halo"></span><span class="m-core">${icone('bulb')}</span><small></small>`;
+    b.querySelector('small').textContent = nom;
+    planGestes(b, id); plan.append(b);
+  });
+}
+let planEdit = false;
+function planGestes(b, id) {
+  let tap = 0, drag = null;
+  b.addEventListener('click', () => {
+    if (planEdit) return;
+    const t = Date.now();
+    if (t - tap < 330) { tap = 0; SEL.has(id) ? SEL.delete(id) : SEL.add(id); haAction('light', 'toggle', {}, {entity_id: id}); }
+    else { tap = t; vibrer(8); SEL.has(id) ? SEL.delete(id) : SEL.add(id); }
+    maisonRendre();
+  });
   b.addEventListener('pointerdown', (e) => {
-    if (e.button > 0) return;
-    x0 = e.clientX; drag = false; long = false; b0 = lumPct(id);
-    clearTimeout(t); t = setTimeout(() => { long = true; vibrer(25); lumFiche([id], nom); }, 520);
+    if (!planEdit) return; e.preventDefault();
+    drag = {x: e.clientX, y: e.clientY, bouge: false}; try { b.setPointerCapture(e.pointerId); } catch (_) {}
   });
   b.addEventListener('pointermove', (e) => {
-    if (x0 === null || long) return; const dx = e.clientX - x0;
-    if (!drag && Math.abs(dx) > 10) { drag = true; clearTimeout(t); b.classList.add('drag'); try { b.setPointerCapture(e.pointerId); } catch (_) {} }
-    if (drag) { v = Math.max(0, Math.min(100, Math.round(b0 + dx / b.offsetWidth * 110))); b.style.setProperty('--b', v + '%'); b.querySelector('small').textContent = v ? v + ' %' : 'Éteint'; }
+    if (!drag) return; if (Math.abs(e.clientX - drag.x) + Math.abs(e.clientY - drag.y) > 6) drag.bouge = true; if (!drag.bouge) return;
+    const r = $('#m-plan').getBoundingClientRect();
+    b.style.left = Math.max(8, Math.min(92, (e.clientX - r.left) / r.width * 100)) + '%';
+    b.style.top = Math.max(10, Math.min(90, (e.clientY - r.top) / r.height * 100)) + '%';
   });
-  const fin = (annule) => {
-    clearTimeout(t); if (x0 === null) return; x0 = null;
-    if (drag) { b.classList.remove('drag'); drag = false; lumRegler([id], v); }
-    else if (!long && !annule) haAction('light', 'toggle', {}, {entity_id: id});
+  const fin = () => {
+    if (!drag) return; const d = drag; drag = null;
+    if (!d.bouge && id === MAISON.neon) b.classList.toggle('vert');
+    let p = {}; try { p = JSON.parse(store.get('pousse-plan', '{}')) || {}; } catch (e) {}
+    p[id] = [Math.round(parseFloat(b.style.left)), Math.round(parseFloat(b.style.top))].concat(id === MAISON.neon ? [b.classList.contains('vert') ? 1 : 0] : []);
+    store.set('pousse-plan', JSON.stringify(p));
   };
-  b.addEventListener('pointerup', () => fin(false));
-  b.addEventListener('pointercancel', () => fin(true));
-  b.addEventListener('pointerleave', () => { if (!drag) clearTimeout(t); });
-  b.addEventListener('contextmenu', (e) => e.preventDefault());
-  b.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); haAction('light', 'toggle', {}, {entity_id: id}); } });
-  return b;
+  b.addEventListener('pointerup', fin); b.addEventListener('pointercancel', fin);
+}
+function planRendre() {
+  $$('#m-plan [data-id]').forEach((b) => {
+    const id = b.dataset.id, on = lumOn(id);
+    b.classList.toggle('allume', on); b.classList.toggle('sel', SEL.has(id)); b.classList.toggle('ko', lumKo(id));
+    b.style.setProperty('--c', lumCouleur(id)); b.style.setProperty('--p', lumPct(id));
+  });
+  const ids = MAISON.lumieres.map((l) => l[0]);
+  const choix = {toutes: ids, spots: MAISON.spots, neon: [MAISON.neon]};
+  $$('[data-sel]').forEach((c) => { const l = choix[c.dataset.sel]; c.setAttribute('aria-pressed', String(l.length === SEL.size && l.every((id) => SEL.has(id)))); });
 }
 const ML_BLANCS = [['Chaud', 2700, '#FFC98A'], ['Neutre', 4000, '#FFE9CF'], ['Froid', 6500, '#E4EEFF']];
 const ML_COULEURS = [['Rouge', [0, 100], '#FF3B30'], ['Orange', [28, 100], '#FF8A1F'], ['Jaune', [50, 100], '#FFD60A'], ['Vert', [125, 100], '#34C759'], ['Cyan', [185, 100], '#32D3E6'], ['Bleu', [225, 100], '#2F6BFF'], ['Violet', [275, 100], '#9B51E0'], ['Rose', [320, 75], '#FF5FA8']];
-const LUM = {ids: [], nom: ''};
-function lumFiche(ids, nom) {
-  LUM.ids = ids; LUM.nom = nom; $('#ml-nom').textContent = nom;
-  const temp = ids.every((id) => (((haS(id) || {}).attributes || {}).supported_color_modes || ['color_temp']).includes('color_temp'));
-  const bl = $('#ml-blancs'); bl.replaceChildren();
-  (temp ? ML_BLANCS : [['Blanc', null, '#FFF4E0']]).forEach(([n, k, c]) => { const x = mk('button', '', n); x.style.setProperty('--sc', c); x.onclick = () => haAction('light', 'turn_on', k ? {color_temp_kelvin: k} : {white: true}, {entity_id: LUM.ids}); bl.append(x); });
-  const co = $('#ml-couleurs'); if (!co.children.length) ML_COULEURS.forEach(([n, hs, c]) => { const x = mk('button', '', ''); x.title = n; x.setAttribute('aria-label', n); x.style.setProperty('--sc', c); x.onclick = () => haAction('light', 'turn_on', {hs_color: hs}, {entity_id: LUM.ids}); co.append(x); });
-  ouvrir('lumiere'); lumFicheRendre();
+function ctrlConstruire() {
+  const co = $('#ml-couleurs');
+  ML_COULEURS.forEach(([n, hs, c]) => { const x = mk('button'); x.type = 'button'; x.title = n; x.setAttribute('aria-label', n); x.style.setProperty('--sc', c); x.onclick = () => haAction('light', 'turn_on', {hs_color: hs}, {entity_id: selIds()}); co.append(x); });
+  const lib = mk('label'); lib.title = 'Autre couleur'; const inp = mk('input'); inp.type = 'color'; inp.value = '#ff8800'; inp.setAttribute('aria-label', 'Autre couleur');
+  inp.addEventListener('change', () => { const h = inp.value; haAction('light', 'turn_on', {rgb_color: [1, 3, 5].map((i) => parseInt(h.substr(i, 2), 16))}, {entity_id: selIds()}); });
+  lib.append(inp); co.append(lib);
 }
-function lumFicheRendre() {
-  if (!LUM.ids.length || $('#fiche-lumiere').hidden) return;
-  const on = LUM.ids.find(lumOn); const p = on ? lumPct(on) : 0;
-  $('#ml-pct').textContent = on ? p + ' %' : 'Éteint';
-  $('#ml-power').textContent = on ? 'Éteindre' : 'Allumer';
-  const r = $('#ml-bri'); if (document.activeElement !== r) { r.value = p || 50; r.style.setProperty('--v', (on ? p : 0) + '%'); }
-  $('#fiche-lumiere').style.setProperty('--c', on ? lumCouleur(on) : '#F2C94C');
+function ctrlRendre() {
+  const ids = selIds(), on = ids.filter(lumOn), box = $('#m-ctrl');
+  box.classList.toggle('vide', !ids.length);
+  const noms = MAISON.lumieres.filter((l) => SEL.has(l[0])).map((l) => l[1]);
+  $('#mc-titre').textContent = !ids.length ? 'Aucune lumière choisie' : ids.length === 6 ? 'Toutes les lumières' : ids.length === 5 && !SEL.has(MAISON.neon) ? 'Les 5 spots' : ids.length === 1 ? (noms[0] === 'Néon' ? 'Le néon' : 'Spot ' + noms[0].toLowerCase()) : noms.join(', ');
+  const p = on.length ? Math.max(...on.map(lumPct)) : 0;
+  $('#mc-sous').textContent = !ids.length ? 'Touche une lumière sur le plan' : !HA.ok ? '—' : on.length ? `${on.length} allumée${on.length > 1 ? 's' : ''} sur ${ids.length} · ${p} %` : ids.length > 1 ? 'Toutes éteintes' : 'Éteinte';
+  const c = on.length ? lumCouleur(on[0]) : '#F2C94C';
+  box.style.setProperty('--c', c);
+  $('#mc-pow').classList.toggle('on', on.length > 0);
+  const r = $('#ml-bri'); if (document.activeElement !== r) { r.value = p || 50; r.style.setProperty('--v', p + '%'); }
+  const bl = $('#ml-blancs'), temp = ids.some(lumTemp), cle = temp ? 't' : 'w';
+  if (bl.dataset.k !== cle) {
+    bl.dataset.k = cle; bl.replaceChildren();
+    (temp ? ML_BLANCS : [['Blanc', 4000, '#FFF4E0']]).forEach(([n, k, sc]) => { const x = mk('button', 'ml-blanc', n); x.type = 'button'; x.style.setProperty('--sc', sc); x.onclick = () => lumBlanc(k); bl.append(x); });
+  }
+}
+function ambiance() {
+  const on = MAISON.lumieres.map((l) => l[0]).filter(lumOn); if (!on.length) return 'transparent';
+  let r = 0, g = 0, b = 0, w = 0;
+  on.forEach((id) => { const p = lumPct(id) + 15, c = lumRgb(id); r += c[0] * p; g += c[1] * p; b += c[2] * p; w += p; });
+  return `rgb(${Math.round(r / w)},${Math.round(g / w)},${Math.round(b / w)})`;
+}
+function sceneActive() {
+  const t = (id) => { const d = Date.parse(haV(id) || ''); return isNaN(d) ? 0 : d; };
+  let best = null; MAISON.scenes.forEach((s) => { if (t(s) && (!best || t(s) > t(best))) best = s; });
+  if (!best || Date.now() - t(best) > 12 * 3600 * 1000) return null;
+  const apres = MAISON.lumieres.some(([id]) => { const e = haS(id); return e && Date.parse(e.last_changed || 0) > t(best) + 20000; });
+  return apres ? null : best;
 }
 
 /* Imprimante */
-const IMPR_NOMS = {idle: 'Au repos', running: 'Impression en cours', printing: 'Impression en cours', pause: 'En pause', paused: 'En pause', finish: 'Terminée 🎉', failed: 'Échec', prepare: 'Préparation', offline: 'Hors ligne', unavailable: 'Injoignable'};
+const IMPR_NOMS = {idle: 'Au repos', running: 'Impression', printing: 'Impression', pause: 'En pause', paused: 'En pause', finish: 'Terminée 🎉', failed: 'Échec', prepare: 'Préparation', offline: 'Hors ligne', unavailable: 'Injoignable'};
+const IMPR_COUL = {running: 'var(--ok)', printing: 'var(--ok)', prepare: '#4F7CFF', pause: '#E0A526', paused: '#E0A526', finish: 'var(--ok)', failed: 'var(--bad)'};
 function imprimanteChange(avant, apres) {
   if (IMPR_ACTIF.includes(avant) && apres === 'finish') { store.set('pousse-impr-fin', String(Date.now())); bravo('Ton impression est finie ! 🖨️'); maisonPousse(true); }
   else if (IMPR_ACTIF.includes(avant) && apres === 'failed') { vibrer([30, 60, 30]); toast('L’impression a échoué 😕 Va voir l’imprimante.'); }
 }
 function dureeH(h) { const m = Math.round(h * 60); return m >= 60 ? `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, '0')}` : m + ' min'; }
+function bobine(col, reste, vide) {
+  const r = vide ? 9 : 9 + 12 * Math.max(0, Math.min(100, reste)) / 100;
+  return `<svg viewBox="-24 -24 48 48" aria-hidden="true"><circle r="23" style="fill:color-mix(in srgb,var(--fg) 10%,var(--panel));stroke:color-mix(in srgb,var(--fg) 18%,transparent)" stroke-width="1"/><circle r="${r}" fill="${vide ? 'none' : col}" stroke="rgba(0,0,0,.18)" stroke-width=".8"/>${vide ? '' : `<circle r="${r - 2.5}" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="1" stroke-dasharray="2 3"/>`}<circle r="8" style="fill:color-mix(in srgb,var(--fg) 16%,var(--panel))"/><circle r="3" style="fill:var(--panel)"/><path d="M0-8v-0M0 -6.5V-4M5.6 3.2l2.2 1.3M-5.6 3.2l-2.2 1.3" stroke="color-mix(in srgb,var(--fg) 35%,transparent)" stroke-width="1.4" stroke-linecap="round"/></svg>`;
+}
 function imprimanteRendre() {
   const I = MAISON.impr, s = haV(I.etat), p = parseFloat(haV(I.prog)) || 0, actif = IMPR_ACTIF.includes(s);
-  $('#m-p-etat').textContent = !HA.ok ? '—' : s ? (IMPR_NOMS[s] || s) : 'Injoignable';
-  const tache = haV(I.tache); $('#mp-fichier').textContent = tache && tache !== 'None' ? tache.replace(/(\.gcode)?\.3mf$|\.gcode$/i, '').replace(/[_-]+/g, ' ') : '';
-  const img = haS(I.image), im = $('#mp-img');
-  if (HA.ok && img && img.state !== 'unavailable' && img.attributes.entity_picture && tache) { const src = haUrl() + img.attributes.entity_picture; if (im.dataset.src !== src) { im.dataset.src = src; im.src = src; } im.hidden = false; } else im.hidden = true;
-  $('#m-p-bar').style.width = (actif || s === 'finish' ? p : 0) + '%';
+  const badge = $('#mp-badge'); badge.textContent = !HA.ok ? '—' : s ? (IMPR_NOMS[s] || s) : 'Injoignable'; badge.style.setProperty('--etat', IMPR_COUL[s] || 'var(--muted)');
+  const tache = haV(I.tache), nom = tache && tache !== 'None' ? tache.replace(/(\.gcode)?\.3mf$|\.gcode$/i, '').replace(/[_-]+/g, ' ') : '';
+  $('#mp-fichier').textContent = nom ? nom.charAt(0).toUpperCase() + nom.slice(1) : 'Imprimante 3D';
+  const vp = actif || s === 'finish' ? (s === 'finish' ? 100 : p) : 0;
+  $('#mp-arc').style.strokeDashoffset = 276.5 * (1 - vp / 100); $('#mp-arc').style.stroke = IMPR_COUL[s] || 'var(--ok)';
+  $('#mp-pct').textContent = actif ? Math.round(p) + ' %' : s === 'finish' ? '✓' : '—';
+  const img = haS(I.image), im = $('#mp-img'), voirImg = HA.ok && img && img.state !== 'unavailable' && img.attributes.entity_picture && nom && (actif || s === 'finish');
+  if (voirImg) { const src = haUrl() + img.attributes.entity_picture; if (im.dataset.src !== src) { im.dataset.src = src; im.src = src; } }
+  im.hidden = !voirImg; $('#mp-ring').classList.toggle('img', !!voirImg);
   let info = '';
-  if (actif) {
-    info = p + ' %';
-    const h = parseFloat(haV(I.reste)); if (h > 0) info += ' · reste ' + dureeH(h);
-    const f = haV(I.fin); if (f) info += ' · fin vers ' + heureHA(f);
-  }
+  if (actif) { const f = haV(I.fin), h = parseFloat(haV(I.reste)); info = (f ? 'Fin vers ' + heureHA(f) : '') + (h > 0 ? (f ? ' · ' : '') + 'reste ' + dureeH(h) : ''); }
+  else if (s === 'idle') info = 'Prête pour la prochaine impression';
+  else if (s === 'finish') info = 'Va récupérer ta pièce sur le plateau';
   $('#m-p-info').textContent = info;
   const deg = (a, c) => { const x = parseFloat(haV(a)), y = parseFloat(haV(c)); return isNaN(x) ? '—' : Math.round(x) + (y > 0 && Math.abs(y - x) > 2 ? ' → ' + Math.round(y) : '') + ' °C'; };
   $('#mp-buse').textContent = deg(I.buse, I.buseC); $('#mp-lit').textContent = deg(I.lit, I.litC);
@@ -1731,14 +1888,17 @@ function imprimanteRendre() {
   const hms = haS(I.hms), err = haV(I.erreur) === 'on', nh = hms && hms.state === 'on' ? (hms.attributes.Count || 1) : 0;
   const al = $('#mp-alerte');
   al.hidden = !(err || nh || s === 'failed');
-  al.textContent = s === 'failed' ? '⚠️ L’impression a échoué. Regarde l’écran de l’imprimante.' : err ? '⚠️ L’imprimante signale une erreur : regarde son écran.' : nh ? `⚠️ ${nh} alerte${nh > 1 ? 's' : ''} de l’imprimante : regarde son écran.` : '';
+  al.innerHTML = icone('alerte') + '<span></span>';
+  al.querySelector('span').textContent = s === 'failed' ? 'L’impression a échoué. Regarde l’écran de l’imprimante.' : err ? 'L’imprimante signale une erreur : regarde son écran.' : nh ? `${nh} alerte${nh > 1 ? 's' : ''} de l’imprimante : regarde son écran.` : '';
   const box = $('#mp-ams');
   if (!box.children.length) MAISON.ams.forEach(() => box.append(mk('div', 'mp-slot')));
   MAISON.ams.forEach((id, i) => {
     const e = haS(id), a = (e && e.attributes) || {}, d = box.children[i];
-    const col = a.color ? '#' + String(a.color).replace('#', '').slice(0, 6) : 'transparent';
+    const col = a.color ? '#' + String(a.color).replace('#', '').slice(0, 6) : '#888';
+    const cle = [col, a.remain, a.empty, a.type, !!a.active && actif].join('|'); if (d.dataset.k === cle) return; d.dataset.k = cle;
     d.classList.toggle('actif', !!a.active && actif);
-    d.replaceChildren(); const r = mk('i'); r.style.setProperty('--sc', a.empty ? 'transparent' : col); d.append(r, mk('b', '', a.empty ? 'Vide' : (a.type || '—')), mk('span', '', (i + 1) + (a.remain >= 0 && !a.empty ? ` · ${a.remain} %` : '')));
+    d.innerHTML = bobine(col, a.remain, a.empty || !e);
+    d.append(mk('b', '', !e ? '—' : a.empty ? 'Vide' : (a.type || '—')), mk('span', '', (i + 1) + (a.remain >= 0 && !a.empty && e ? ` · ${a.remain} %` : '')));
     d.title = e ? e.state : '';
   });
   $('#mp-pause').hidden = !['running', 'printing', 'prepare'].includes(s);
@@ -1764,26 +1924,19 @@ function cameraTic() {
 /* Echo */
 function minuteurRendre() {
   const v = haV(MAISON.minuteur), el = $('#m-minuteur'); const t = v ? new Date(v) : null;
-  if (t && !isNaN(t) && t > Date.now()) { const m = Math.ceil((t - Date.now()) / 60000); el.textContent = `⏲️ Minuteur : sonne à ${heureHA(t)} (dans ${m} min)`; }
-  else el.textContent = '⏲️ Aucun minuteur';
+  if (t && !isNaN(t) && t > Date.now()) { const m = Math.ceil((t - Date.now()) / 60000); el.textContent = `Minuteur : sonne à ${heureHA(t)} (dans ${m} min)`; }
+  else el.textContent = 'Aucun minuteur';
 }
 
 /* Rendu de l'écran + tuile */
 function maisonPlanifier() { if (!HA.raf) HA.raf = requestAnimationFrame(() => { HA.raf = 0; maisonRendre(); }); }
 function maisonRendre() {
   maisonTuile(); etatAfficher();
-  if (!surMaison && $('#fiche-lumiere').hidden) return;
-  const box = $('#m-lights');
-  if (!box.children.length) MAISON.lumieres.forEach(([id, nom]) => box.append(lumTuile(id, nom)));
-  $$('#m-lights .m-light').forEach((b) => {
-    if (b.classList.contains('drag')) return;
-    const id = b.dataset.id, e = haS(id), on = lumOn(id), ko = !e || e.state === 'unavailable';
-    b.classList.toggle('allume', on); b.classList.toggle('ko', HA.ok && ko);
-    b.style.setProperty('--c', lumCouleur(id)); b.style.setProperty('--b', lumPct(id) + '%');
-    b.querySelector('small').textContent = !HA.ok || !e ? '—' : ko ? 'Injoignable' : on ? lumPct(id) + ' %' : 'Éteint';
-  });
-  $('#m-spots').textContent = MAISON.spots.some(lumOn) ? '💡 Éteindre les spots' : '💡 Allumer les spots';
-  imprimanteRendre(); minuteurRendre(); lumFicheRendre();
+  if (!surMaison) return;
+  if (!$('#m-plan [data-id]')) { planConstruire(); ctrlConstruire(); }
+  $('#maison').style.setProperty('--amb', ambiance());
+  const sa = sceneActive(); $$('.m-scene').forEach((b) => b.classList.toggle('actif', b.dataset.scene === sa));
+  planRendre(); ctrlRendre(); imprimanteRendre(); minuteurRendre();
 }
 function maisonTuile() {
   const v = $('#t-maison-v'), s = $('#t-maison-s'); if (!v) return;
@@ -1829,6 +1982,7 @@ function versMaison() {
 }
 function quitterMaison() {
   if (!surMaison) return; surMaison = false;
+  if (planEdit) $('#m-placer').click();
   $('#maison').classList.remove('on'); $('#accueil').classList.remove('gauche'); $('#tuiles').classList.remove('gauche');
   if (surTuiles) $('#fab').classList.remove('off');
   clearInterval(HA.tic); clearTimeout(HA.camT);
@@ -1840,7 +1994,7 @@ function quitterMaison() {
     if (x0 === null || ouverte) { x0 = null; return; }
     const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
     if (Math.abs(dx) < 70 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
-    if (e.target.closest && e.target.closest('input,textarea,select,.m-light')) return;
+    if (e.target.closest && e.target.closest('input,textarea,select,.m-plan.edit')) return;
     if (!surMaison && dx < 0 && e.target.closest('#accueil,#tuiles')) { e.stopPropagation(); versMaison(); }
     else if (surMaison && dx > 0) { e.stopPropagation(); quitterMaison(); }
   }, {capture: true});
@@ -1855,25 +2009,27 @@ $('#m-connect').addEventListener('click', () => {
   HA.essai = 0; haConnecter();
 });
 $$('.m-scene').forEach((b) => b.addEventListener('click', async () => { if (await haAction('scene', 'turn_on', {}, {entity_id: b.dataset.scene})) toast(b.querySelector('b').textContent + ' ✨'); }));
-(function () {
-  const b = $('#m-spots'); let t = null, long = false;
-  b.addEventListener('pointerdown', () => { long = false; t = setTimeout(() => { long = true; vibrer(25); lumFiche(MAISON.spots, 'Les 5 spots'); }, 520); });
-  ['pointerup', 'pointerleave', 'pointercancel'].forEach((ev) => b.addEventListener(ev, () => clearTimeout(t)));
-  b.addEventListener('contextmenu', (e) => e.preventDefault());
-  b.addEventListener('click', () => { if (long) { long = false; return; } haAction('light', MAISON.spots.some(lumOn) ? 'turn_off' : 'turn_on', {}, {entity_id: MAISON.spots}); });
-})();
+$('#m-placer').addEventListener('click', () => {
+  planEdit = !planEdit; const p = $('#m-plan'); p.classList.toggle('edit', planEdit);
+  $('#m-placer span').textContent = planEdit ? 'Terminé' : 'Placer';
+  $('#m-plan-aide').textContent = planEdit ? 'Fais glisser chaque lumière à sa place · touche le néon pour le tourner' : 'Touche une lumière pour la choisir · deux fois pour l’allumer';
+  if (planEdit) toast('Déplace les lumières à leur vraie place 🏠');
+});
+$$('[data-sel]').forEach((c) => c.addEventListener('click', () => {
+  const k = c.dataset.sel, l = k === 'toutes' ? MAISON.lumieres.map((x) => x[0]) : k === 'spots' ? MAISON.spots : [MAISON.neon];
+  SEL.clear(); l.forEach((id) => SEL.add(id)); vibrer(8); maisonRendre();
+}));
 $('#m-tout').addEventListener('click', async () => { if (await haAction('light', 'turn_off', {}, {entity_id: MAISON.lumieres.map((l) => l[0])})) toast('Tout est éteint 🌑'); });
-$('#ml-power').addEventListener('click', () => haAction('light', LUM.ids.some(lumOn) ? 'turn_off' : 'turn_on', {}, {entity_id: LUM.ids}));
-$('#ml-bri').addEventListener('input', (e) => { const v = +e.target.value; e.target.style.setProperty('--v', v + '%'); $('#ml-pct').textContent = v + ' %'; });
-$('#ml-bri').addEventListener('change', (e) => { lumRegler(LUM.ids, +e.target.value); e.target.blur(); });
-$('#ml-color').addEventListener('change', (e) => { const h = e.target.value; haAction('light', 'turn_on', {rgb_color: [1, 3, 5].map((i) => parseInt(h.substr(i, 2), 16))}, {entity_id: LUM.ids}); });
+$('#mc-pow').addEventListener('click', () => { const ids = selIds(); if (ids.length) haAction('light', ids.some(lumOn) ? 'turn_off' : 'turn_on', {}, {entity_id: ids}); });
+$('#ml-bri').addEventListener('input', (e) => { const v = +e.target.value; e.target.style.setProperty('--v', v + '%'); $('#mc-sous').textContent = v + ' %'; });
+$('#ml-bri').addEventListener('change', (e) => { const ids = selIds(); if (ids.length) lumRegler(ids, +e.target.value); e.target.blur(); });
 $('#mp-pause').addEventListener('click', async () => { if (await haAction('button', 'press', {}, {entity_id: MAISON.impr.pause})) toast('Impression en pause ⏸'); });
 $('#mp-reprise').addEventListener('click', async () => { if (await haAction('button', 'press', {}, {entity_id: MAISON.impr.reprise})) toast('C’est reparti ▶️'); });
 (function () {
-  const b = $('#mp-arret'); let t = null;
+  const b = $('#mp-arret'), txt = b.querySelector('span'); let t = null;
   b.addEventListener('click', async () => {
-    if (!b.classList.contains('confirm')) { b.classList.add('confirm'); b.textContent = 'Sûr ? Touche encore'; vibrer(30); clearTimeout(t); t = setTimeout(() => { b.classList.remove('confirm'); b.textContent = '⏹ Arrêter'; }, 4000); return; }
-    clearTimeout(t); b.classList.remove('confirm'); b.textContent = '⏹ Arrêter';
+    if (!b.classList.contains('confirm')) { b.classList.add('confirm'); txt.textContent = 'Sûr ? Touche encore'; vibrer(30); clearTimeout(t); t = setTimeout(() => { b.classList.remove('confirm'); txt.textContent = 'Arrêter'; }, 4000); return; }
+    clearTimeout(t); b.classList.remove('confirm'); txt.textContent = 'Arrêter';
     if (await haAction('button', 'press', {}, {entity_id: MAISON.impr.arret})) toast('Impression arrêtée ⏹');
   });
 })();
