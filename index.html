@@ -329,6 +329,31 @@ html.f-manuscrite{--serif:'Bradley Hand','Noteworthy','Segoe Print','Comic Sans 
 html.f-machine{--serif:'American Typewriter','Courier New',Courier,monospace}
 html.f-moderne{--serif:'Avenir Next','Futura','Helvetica Neue',system-ui,sans-serif}
 .sky-espace #scene{background:linear-gradient(180deg,#05030F 0%,#1A1040 55%,#3B2366 100%)!important}
+
+/* ---------- Maison (Home Assistant) ---------- */
+#maison{z-index:3;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:calc(var(--st) + 14px) 16px calc(var(--sb) + 40px);background:var(--bg);transform:translateX(100%);opacity:0;pointer-events:none}
+#maison.on{transform:none;opacity:1;pointer-events:auto}
+#accueil.gauche,#tuiles.gauche{transform:translateX(-30%);opacity:0;pointer-events:none}
+.m-wrap{max-width:820px;margin:0 auto}
+.m-h{font-family:var(--serif);font-weight:400;font-size:20px;margin:22px 4px 10px}
+.m-card{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:14px}
+.m-scenes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.m-scene{--c:#7C8BA1;border:0;border-radius:22px;padding:16px 8px;min-height:92px;font:inherit;color:var(--fg);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:linear-gradient(155deg,color-mix(in srgb,var(--c) 30%,var(--panel)),var(--panel));box-shadow:inset 0 0 0 1px var(--line)}
+.m-scene span{font-size:26px}.m-scene b{font-size:14px;font-weight:600}
+.m-scene:active,.m-light:active{transform:scale(.96)}
+.m-lights{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.m-light{--c:#9AA3AE;border:0;border-radius:20px;padding:14px;text-align:left;font:inherit;color:var(--fg);cursor:pointer;display:flex;flex-direction:column;gap:3px;background:var(--panel);box-shadow:inset 0 0 0 1px var(--line);transition:background .3s}
+.m-light.allume{background:linear-gradient(155deg,color-mix(in srgb,var(--c) 45%,var(--panel)),var(--panel))}
+.m-light b{font-size:15px;font-weight:600}.m-light small{color:var(--muted);font-size:13px}
+.m-light .m-bulb{font-size:20px;filter:grayscale(1);opacity:.5}.m-light.allume .m-bulb{filter:none;opacity:1}
+.m-bar{height:10px;border-radius:6px;background:var(--line);overflow:hidden;margin:10px 0 8px}
+.m-bar i{display:block;height:100%;width:0;background:var(--ok);border-radius:6px;transition:width .6s}
+.m-row{display:flex;gap:8px;align-items:center}
+.m-btn{border:0;border-radius:12px;padding:10px 14px;font:inherit;font-weight:600;background:var(--fg);color:var(--bg);cursor:pointer;flex:0 0 auto}
+.m-muted{color:var(--muted);font-size:13px;line-height:1.4}
+#m-setup label{display:block;margin:8px 0;font-size:13px;color:var(--muted)}
+.m-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--muted);margin-right:6px;vertical-align:middle}
+.m-dot.ok{background:var(--ok)}.m-dot.ko{background:var(--bad)}
 </style>
 </head>
 <body>
@@ -346,6 +371,7 @@ html.f-moderne{--serif:'Avenir Next','Futura','Helvetica Neue',system-ui,sans-se
   <div class="top">
     <button class="mini" data-open="pousse" aria-label="Voir Pousse"><div class="mascot" data-mascot></div></button>
     <div class="top-t"><b data-t="salut"></b><span data-t="message"></span></div>
+    <button class="round" id="vers-maison" aria-label="Maison">🏠</button>
     <button class="round" data-open="reglages" aria-label="Réglages">⚙️</button>
   </div>
   <div class="tiles" id="tiles">
@@ -363,6 +389,34 @@ html.f-moderne{--serif:'Avenir Next','Futura','Helvetica Neue',system-ui,sans-se
 </section>
 <button class="fab off" id="fab" data-open="ajout" aria-label="Noter une séance, ta journée ou une tâche">+</button>
 
+<section class="screen" id="maison" aria-label="Maison">
+ <div class="m-wrap">
+  <div class="top">
+    <button class="round" id="m-retour" aria-label="Retour">‹</button>
+    <div class="top-t"><b>Maison</b><span id="m-etat"><i class="m-dot"></i>Pas connecté</span></div>
+    <button class="round" id="m-config" aria-label="Connexion Home Assistant">🔌</button>
+  </div>
+  <div class="m-card" id="m-setup" hidden>
+    <b>Connexion à Home Assistant</b>
+    <label>Adresse (https)<input class="in" id="m-url" placeholder="https://…ts.net" autocomplete="off"></label>
+    <label>Jeton d’accès longue durée<input class="in" id="m-token" type="password" placeholder="Colle ton jeton ici" autocomplete="off"></label>
+    <div class="m-row"><button class="m-btn" id="m-connect">Connecter</button><span class="m-muted">Le jeton reste uniquement sur cet appareil.</span></div>
+  </div>
+  <h3 class="m-h">Ambiances</h3>
+  <div class="m-scenes">
+    <button class="m-scene" data-scene="scene.film" style="--c:#4F7CFF"><span>🎬</span><b>Film</b></button>
+    <button class="m-scene" data-scene="scene.travail" style="--c:#F2B33D"><span>💻</span><b>Travail</b></button>
+    <button class="m-scene" data-scene="scene.dodo" style="--c:#6C63FF"><span>🌙</span><b>Dodo</b></button>
+  </div>
+  <h3 class="m-h">Lumières</h3>
+  <div class="m-lights" id="m-lights"></div>
+  <h3 class="m-h">Imprimante 3D</h3>
+  <div class="m-card" id="m-print"><b id="m-p-etat">—</b><div class="m-bar"><i id="m-p-bar"></i></div><p class="m-muted" id="m-p-info"></p></div>
+  <h3 class="m-h">Echo</h3>
+  <div class="m-card"><div class="m-row"><input class="in" id="m-say" maxlength="200" placeholder="Fais parler l’Echo…"><button class="m-btn" id="m-say-go">Dire</button></div></div>
+  <p class="m-muted" style="text-align:center;margin-top:22px">Glisse vers la droite pour revenir</p>
+ </div>
+</section>
 <div id="scrim"></div>
 
 <section class="sheet" id="fiche-pousse" aria-label="Pousse">
@@ -1414,6 +1468,113 @@ $('#copy-widget').addEventListener('click', async () => {
     if (codeWidget) { ta.value = codeWidget; ta.hidden = false; ta.focus(); ta.select(); toast('Sélectionne tout le texte et copie-le'); } else toast('Impossible de copier, réessaie dans un instant');
   }
 });
+
+/* ---------- Maison (Home Assistant) ---------- */
+const MAISON = {
+  lumieres: [
+    ['light.chambre_lsc_smart_gu10_bureau', 'Spot bureau'],
+    ['light.chambre_lsc_smart_gu10_porte', 'Spot porte'],
+    ['light.chambre_lsc_smart_gu10_milieu', 'Spot milieu'],
+    ['light.chambre_lsc_smart_gu10_4_fenetre', 'Spot fenêtre'],
+    ['light.chambre_lsc_smart_gu10_5_garde_robe', 'Spot garde-robe'],
+    ['light.chambre_lsc_smart_neon_striplight', 'Néon']
+  ],
+  impr: {etat: 'sensor.a1_03900d631504385_etat_de_l_impression', prog: 'sensor.a1_03900d631504385_progression_de_l_impression', reste: 'sensor.a1_03900d631504385_temps_restant', fin: 'sensor.a1_03900d631504385_heure_de_fin'},
+  echo: 'notify.chambre_amiel_s_echo_dot_parler'
+};
+const HA = {ws: null, id: 1, ok: false, st: {}, wait: {}, essai: 0};
+let surMaison = false;
+function haEtat(txt, cls) { $('#m-etat').innerHTML = `<i class="m-dot ${cls || ''}"></i>` + txt; }
+function haUrl() { return store.get('pousse-ha-url', '').trim().replace(/\/+$/, ''); }
+function haConnecter() {
+  const url = haUrl(), tok = store.get('pousse-ha-token', '');
+  if (!url || !tok) { haEtat('Pas connecté'); $('#m-setup').hidden = false; return; }
+  try { if (HA.ws) HA.ws.close(); } catch (e) {}
+  haEtat('Connexion…');
+  let ws; try { ws = new WebSocket(url.replace(/^http/, 'ws') + '/api/websocket'); } catch (e) { haEtat('Adresse invalide', 'ko'); return; }
+  HA.ws = ws; HA.ok = false;
+  ws.onmessage = (ev) => {
+    const m = JSON.parse(ev.data);
+    if (m.type === 'auth_required') ws.send(JSON.stringify({type: 'auth', access_token: tok}));
+    else if (m.type === 'auth_invalid') { haEtat('Jeton refusé', 'ko'); $('#m-setup').hidden = false; ws.close(); }
+    else if (m.type === 'auth_ok') {
+      HA.ok = true; HA.essai = 0; haEtat('Connecté', 'ok'); $('#m-setup').hidden = true;
+      haEnvoyer({type: 'get_states'}).then((l) => { (l || []).forEach((e) => { HA.st[e.entity_id] = e; }); maisonRendre(); });
+      haEnvoyer({type: 'subscribe_events', event_type: 'state_changed'});
+    } else if (m.type === 'event' && m.event && m.event.data) { const d = m.event.data; if (d.new_state) { HA.st[d.entity_id] = d.new_state; maisonRendre(); } }
+    else if (m.type === 'result' && HA.wait[m.id]) { const w = HA.wait[m.id]; delete HA.wait[m.id]; m.success ? w.ok(m.result) : w.ko(m.error); }
+  };
+  ws.onclose = () => { if (HA.ws !== ws) return; HA.ok = false; haEtat('Déconnecté', 'ko'); if (surMaison && HA.essai < 3) { HA.essai++; setTimeout(haConnecter, 2000 * HA.essai); } };
+  ws.onerror = () => haEtat('Impossible de joindre la maison', 'ko');
+}
+function haEnvoyer(msg) {
+  return new Promise((ok, ko) => {
+    if (!HA.ok) { ko({message: 'non connecté'}); return; }
+    const id = HA.id++; HA.wait[id] = {ok, ko}; HA.ws.send(JSON.stringify(Object.assign({id}, msg)));
+  });
+}
+function haAction(domain, service, data, target) {
+  vibrer(15);
+  return haEnvoyer({type: 'call_service', domain, service, service_data: data || {}, target: target || {}}).catch(() => toast('La maison ne répond pas'));
+}
+function maisonRendre() {
+  const box = $('#m-lights');
+  if (!box.children.length) MAISON.lumieres.forEach(([id, nom]) => { const b = document.createElement('button'); b.className = 'm-light'; b.dataset.id = id; b.innerHTML = `<span class="m-bulb">💡</span><b>${nom}</b><small>—</small>`; b.addEventListener('click', () => haAction('light', 'toggle', {}, {entity_id: id})); box.append(b); });
+  $$('#m-lights .m-light').forEach((b) => {
+    const e = HA.st[b.dataset.id]; const on = e && e.state === 'on'; const a = (e && e.attributes) || {};
+    b.classList.toggle('allume', on);
+    b.style.setProperty('--c', on && a.rgb_color ? `rgb(${a.rgb_color.join(',')})` : '#F2C94C');
+    b.querySelector('small').textContent = !e ? '—' : e.state === 'unavailable' ? 'Injoignable' : on ? (a.brightness ? Math.round(a.brightness / 2.55) + ' %' : 'Allumé') : 'Éteint';
+  });
+  const g = (k) => HA.st[MAISON.impr[k]]; const etat = g('etat'), prog = g('prog'), reste = g('reste'), fin = g('fin');
+  const noms = {idle: 'Au repos', running: 'Impression en cours', printing: 'Impression en cours', pause: 'En pause', paused: 'En pause', finish: 'Terminée', failed: 'Échec', prepare: 'Préparation', offline: 'Hors ligne', unavailable: 'Injoignable'};
+  const s = etat ? etat.state : null; const p = prog ? parseFloat(prog.state) || 0 : 0;
+  $('#m-p-etat').textContent = s ? (noms[s] || s) : '—';
+  $('#m-p-bar').style.width = (s === 'idle' ? 0 : p) + '%';
+  let info = '';
+  if (s && !['idle', 'offline', 'unavailable'].includes(s)) {
+    info = p + ' %';
+    const h = reste ? parseFloat(reste.state) : NaN; if (h > 0) info += ` · reste ${Math.floor(h)} h ${String(Math.round((h % 1) * 60)).padStart(2, '0')}`;
+    if (fin && fin.state && !['unknown', 'unavailable'].includes(fin.state)) info += ' · fin vers ' + new Date(fin.state).toLocaleTimeString('fr-BE', {hour: '2-digit', minute: '2-digit'});
+  }
+  $('#m-p-info').textContent = info;
+}
+function versMaison() {
+  if (surMaison || ouverte) return; surMaison = true;
+  $('#accueil').classList.add('gauche'); $('#tuiles').classList.add('gauche'); $('#fab').classList.add('off');
+  $('#maison').classList.add('on'); maisonRendre();
+  if (!HA.ok) haConnecter();
+}
+function quitterMaison() {
+  if (!surMaison) return; surMaison = false;
+  $('#maison').classList.remove('on'); $('#accueil').classList.remove('gauche'); $('#tuiles').classList.remove('gauche');
+  if (surTuiles) $('#fab').classList.remove('off');
+}
+(function () {
+  let x0 = null, y0 = null;
+  document.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, {capture: true, passive: true});
+  document.addEventListener('touchend', (e) => {
+    if (x0 === null || ouverte) { x0 = null; return; }
+    const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
+    if (Math.abs(dx) < 70 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+    if (e.target.closest && e.target.closest('input,textarea,select')) return;
+    if (!surMaison && dx < 0 && e.target.closest('#accueil,#tuiles')) { e.stopPropagation(); versMaison(); }
+    else if (surMaison && dx > 0) { e.stopPropagation(); quitterMaison(); }
+  }, {capture: true});
+})();
+$('#vers-maison').addEventListener('click', versMaison);
+$('#m-retour').addEventListener('click', quitterMaison);
+$('#m-config').addEventListener('click', () => { $('#m-url').value = haUrl(); $('#m-token').value = ''; $('#m-setup').hidden = !$('#m-setup').hidden; });
+$('#m-connect').addEventListener('click', () => {
+  const u = $('#m-url').value.trim(), t = $('#m-token').value.trim();
+  if (!/^https:\/\//.test(u)) { toast('L’adresse doit commencer par https://'); return; }
+  store.set('pousse-ha-url', u); if (t) store.set('pousse-ha-token', t);
+  HA.essai = 0; haConnecter();
+});
+$$('.m-scene').forEach((b) => b.addEventListener('click', () => haAction('scene', 'turn_on', {}, {entity_id: b.dataset.scene}).then(() => toast(b.querySelector('b').textContent + ' ✨'))));
+$('#m-say-go').addEventListener('click', () => { const t = $('#m-say').value.trim(); if (!t) return; haAction('notify', 'send_message', {message: t}, {entity_id: MAISON.echo}).then(() => { $('#m-say').value = ''; toast('Message envoyé à l’Echo 🔊'); }); });
+document.addEventListener('keydown', (e) => { if (ouverte || e.target.closest('input,textarea')) return; if (e.key === 'ArrowRight' && !surMaison) versMaison(); else if (e.key === 'ArrowLeft' && surMaison) quitterMaison(); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden && surMaison && !HA.ok) { HA.essai = 0; haConnecter(); } });
 
 /* ---------- Démarrage ---------- */
 appliquerPerso();
