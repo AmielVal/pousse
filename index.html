@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -371,6 +372,21 @@ html.th-verre .m-card{-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18
 .m-place{position:absolute;top:16px;right:16px;z-index:3;display:flex;align-items:center;gap:5px;border:0;border-radius:999px;padding:6px 11px;font:inherit;font-size:12px;font-weight:600;color:#fff;background:rgba(255,255,255,.12);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);cursor:pointer}
 .m-plan.edit #m-placer{background:#F2C94C;color:#1B1F24}
 .m-plan-aide{text-align:center;margin:8px 0 0;font-size:12px}
+.m-3d{position:relative;aspect-ratio:1/1.02;border-radius:28px;overflow:hidden;background:radial-gradient(90% 75% at 50% 42%,color-mix(in srgb,var(--amb) 18%,#2C2A35),#141318);box-shadow:inset 0 0 0 1px rgba(255,255,255,.06),0 16px 34px -18px rgba(0,0,0,.65);-webkit-user-select:none;user-select:none;transition:background .8s}
+.m-3d canvas{position:absolute;inset:0}
+.m-3d .m-place{z-index:3}
+#m-recentrer{padding:7px 9px}
+.m-3d-charge{position:absolute;inset:0;display:grid;place-items:center;margin:0;color:rgba(255,255,255,.55);font-size:13px;animation:pulse 1.6s ease-in-out infinite}
+.m-racc{justify-content:center;margin-top:12px}
+.m-fiche .sh-b>.m-card{border:0;background:transparent;padding:0}
+.m-fiche .ico .ic{width:20px;height:20px}
+.mp-ring .a1{position:absolute;inset:16px;width:64px;height:64px}
+.a1-piece,.a1-ok{opacity:0;transition:opacity .4s}
+.mp-ring.imprime .a1-piece,.mp-ring.fini .a1-piece,.mp-ring.fini .a1-ok{opacity:1}
+.mp-ring.imprime .a1-tete{animation:a1t 1.3s ease-in-out infinite alternate}
+.mp-ring.imprime .a1-plateau{animation:a1p 2.2s ease-in-out infinite alternate}
+@keyframes a1t{from{transform:translateX(-8px)}to{transform:translateX(8px)}}
+@keyframes a1p{from{transform:translateX(-2px)}to{transform:translateX(2px)}}
 .m-place.m-eteint{right:auto;left:16px}
 .m-pt,.m-neon{--c:#9AA3AE;--p:0;position:absolute;transform:translate(-50%,-50%);border:0;background:none;padding:0;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;z-index:1}
 .m-pt{width:64px;display:flex;flex-direction:column;align-items:center;gap:4px}
@@ -519,12 +535,22 @@ html.th-verre .m-btn2{background:rgba(255,255,255,.06)}
     <button class="m-scene sc-travail" data-scene="scene.travail"><span class="m-sc-deco"></span><i class="m-sc-ic" data-ic="laptop"></i><span class="m-pill">En cours</span><b>Travail</b><small>Bureau à fond</small></button>
     <button class="m-scene sc-dodo" data-scene="scene.dodo"><span class="m-sc-deco" id="m-etoiles"></span><i class="m-sc-ic" data-ic="moon"></i><span class="m-pill">En cours</span><b>Dodo</b><small>Tout s’éteint</small></button>
   </div>
-  <h3 class="m-h">Lumières</h3>
-  <div class="m-plan" id="m-plan">
-    <button class="m-place" id="m-placer"><i data-ic="edit"></i><span>Placer</span></button>
+  <h3 class="m-h">Ma chambre</h3>
+  <div class="m-3d" id="m-3d">
     <button class="m-place m-eteint" id="m-tout"><i data-ic="power"></i><span>Tout éteindre</span></button>
+    <button class="m-place" id="m-recentrer" aria-label="Recentrer la vue"><i data-ic="recentrer"></i></button>
+    <p class="m-3d-charge" id="m-3d-charge">Ta chambre arrive…</p>
   </div>
-  <p class="m-muted m-plan-aide" id="m-plan-aide">Touche une lumière pour la choisir · deux fois pour l’allumer</p>
+  <div class="m-plan" id="m-plan" hidden>
+    <button class="m-place" id="m-placer"><i data-ic="edit"></i><span>Placer</span></button>
+  </div>
+  <p class="m-muted m-plan-aide" id="m-plan-aide">Touche une lumière ou un objet · fais tourner avec le doigt</p>
+  <div class="m-chips m-racc">
+    <button class="m-chip" data-fiche="imprimante"><i data-ic="printer"></i><span id="m-r-impr">Imprimante</span></button>
+    <button class="m-chip" data-fiche="firetv"><i data-ic="tv"></i>Fire TV</button>
+    <button class="m-chip" data-fiche="echo"><i data-ic="speaker"></i>Echo</button>
+  </div>
+  <h3 class="m-h">Lumières</h3>
   <div class="m-sel">
     <button class="m-chip" data-sel="toutes">Toutes</button>
     <button class="m-chip" data-sel="spots">Spots</button>
@@ -538,10 +564,16 @@ html.th-verre .m-btn2{background:rgba(255,255,255,.06)}
     <p class="ml-lbl">Couleurs</p>
     <div class="ml-sw" id="ml-couleurs"></div>
   </div>
-  <h3 class="m-h">Imprimante 3D</h3>
+  <p class="m-muted" style="text-align:center;margin-top:22px">Glisse vers la droite pour revenir</p>
+ </div>
+</section>
+<div id="scrim"></div>
+<section class="sheet m-fiche" id="fiche-imprimante" style="--c:#2FA66B" aria-label="Imprimante 3D">
+  <div class="sh-h"><div class="grab"></div><div class="sh-t"><h2><span class="ico"><i data-ic="printer"></i></span>Imprimante 3D</h2><button class="close" aria-label="Fermer">×</button></div></div>
+  <div class="sh-b">
   <div class="m-card" id="m-print">
     <div class="mp-top">
-      <div class="mp-ring" id="mp-ring"><svg viewBox="0 0 100 100"><circle class="trk" cx="50" cy="50" r="44"/><circle class="val" id="mp-arc" cx="50" cy="50" r="44" stroke-dasharray="276.5" stroke-dashoffset="276.5"/></svg><img id="mp-img" alt="" hidden><b id="mp-pct">—</b></div>
+      <div class="mp-ring" id="mp-ring"><svg viewBox="0 0 100 100"><circle class="trk" cx="50" cy="50" r="44"/><circle class="val" id="mp-arc" cx="50" cy="50" r="44" stroke-dasharray="276.5" stroke-dashoffset="276.5"/></svg><svg class="a1" viewBox="0 0 60 60" aria-hidden="true"><g class="a1-plateau"><rect x="15" y="36.5" width="30" height="3.2" rx="1.2" fill="#C9AE84"/><rect class="a1-piece" x="26.5" y="30" width="8" height="6.5" rx="1.2" fill="var(--ok)"/></g><rect x="9" y="39.5" width="42" height="9" rx="3.5" fill="#FBF9F5" stroke="#C9CDD4" stroke-width="1"/><rect x="41" y="42" width="6.5" height="4" rx="1" fill="#2A2D35"/><rect x="10.5" y="10" width="5" height="30" rx="2" fill="#A7ACB5"/><circle cx="13" cy="8.5" r="5" fill="#8CC48F" stroke="#6E9C70" stroke-width="1"/><circle cx="13" cy="8.5" r="1.6" fill="#FBF9F5"/><g class="a1-bras"><rect x="12" y="16" width="36" height="3.6" rx="1.6" fill="#A7ACB5"/><g class="a1-tete"><rect x="25.5" y="13" width="10" height="11" rx="2.6" fill="#FBF9F5" stroke="#C9CDD4" stroke-width="1"/><path d="M29 24h3l-1.5 3z" fill="#7A7F88"/></g></g><g class="a1-ok"><circle cx="47" cy="12" r="7" fill="var(--ok)"/><path d="M43.8 12.2l2.3 2.3 4.2-4.6" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g></svg></div>
       <div class="mp-t"><span class="mp-badge" id="mp-badge">—</span><b id="mp-fichier">Imprimante 3D</b><span id="m-p-info"></span></div>
     </div>
     <p class="mp-alerte" id="mp-alerte" hidden></p>
@@ -556,7 +588,11 @@ html.th-verre .m-btn2{background:rgba(255,255,255,.06)}
     </div>
     <div class="mp-cam" id="mp-cam" hidden><img id="mp-cam-img" alt="Caméra de l’imprimante"></div>
   </div>
-  <h3 class="m-h">Fire TV</h3>
+  </div>
+</section>
+<section class="sheet m-fiche" id="fiche-firetv" style="--c:#4F7CFF" aria-label="Fire TV">
+  <div class="sh-h"><div class="grab"></div><div class="sh-t"><h2><span class="ico"><i data-ic="tv"></i></span>Fire TV</h2><button class="close" aria-label="Fermer">×</button></div></div>
+  <div class="sh-b">
   <div class="m-card">
     <div class="m-chips">
       <button class="m-chip" data-alexa="ouvre YouTube sur Fire TV"><i data-ic="play"></i>YouTube</button>
@@ -566,7 +602,11 @@ html.th-verre .m-btn2{background:rgba(255,255,255,.06)}
     </div>
     <p class="m-muted" style="margin-top:10px">Passe par Alexa : allume d’abord la télé si besoin.</p>
   </div>
-  <h3 class="m-h">Echo</h3>
+  </div>
+</section>
+<section class="sheet m-fiche" id="fiche-echo" style="--c:#28A8E0" aria-label="Echo">
+  <div class="sh-h"><div class="grab"></div><div class="sh-t"><h2><span class="ico"><i data-ic="speaker"></i></span>Echo</h2><button class="close" aria-label="Fermer">×</button></div></div>
+  <div class="sh-b">
   <div class="m-card">
     <p class="m-minut"><i data-ic="timer"></i><span id="m-minuteur">Aucun minuteur</span></p>
     <div class="m-chips">
@@ -578,10 +618,8 @@ html.th-verre .m-btn2{background:rgba(255,255,255,.06)}
     <div class="m-row"><input class="in" id="m-say" maxlength="200" placeholder="Fais parler l’Echo…"><button class="m-btn" id="m-say-go" aria-label="Dire"><i data-ic="send"></i></button></div>
     <div class="m-row"><input class="in" id="m-alexa" maxlength="200" placeholder="Demande à Alexa…"><button class="m-btn" id="m-alexa-go" aria-label="Envoyer à Alexa"><i data-ic="mic"></i></button></div>
   </div>
-  <p class="m-muted" style="text-align:center;margin-top:22px">Glisse vers la droite pour revenir</p>
- </div>
+  </div>
 </section>
-<div id="scrim"></div>
 
 
 <section class="sheet" id="fiche-pousse" aria-label="Pousse">
@@ -1691,10 +1729,12 @@ const ICONES_M = {
   timer: '<circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.6 1.8M9.5 2.5h5"/>', x: '<path d="M6 6l12 12M18 6L6 18"/>',
   edit: '<path d="M4 20h4L19 9l-4-4L4 16z"/>', check: '<path d="M5 12.5l4.5 4.5L19 7"/>', send: '<path d="M4 12l16-8-5.5 16-2.7-6.3z"/>',
   mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/>', thermo: '<path d="M14 14.8V5a2 2 0 0 0-4 0v9.8a4 4 0 1 0 4 0z"/>',
-  alerte: '<path d="M12 3.5l9.5 16.5h-19zM12 10v4.5M12 17.4v.1"/>'
+  alerte: '<path d="M12 3.5l9.5 16.5h-19zM12 10v4.5M12 17.4v.1"/>',
+  printer: '<path d="M6.5 9V3.5h11V9M6.5 17.5H4V10h16v7.5h-2.5"/><rect x="6.5" y="14" width="11" height="7" rx="1"/>', speaker: '<circle cx="12" cy="13.5" r="7"/><path d="M8.2 10.6a5 5 0 0 1 7.6 0"/>',
+  recentrer: '<circle cx="12" cy="12" r="3"/><path d="M12 2.5v4M12 17.5v4M2.5 12h4M17.5 12h4"/>'
 };
 const icone = (n) => `<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONES_M[n] || ''}</svg>`;
-$$('#maison [data-ic]').forEach((el) => { el.outerHTML = icone(el.dataset.ic).replace('class="ic"', 'class="ic' + (el.className ? ' ' + el.className : '') + '"'); });
+$$('[data-ic]').forEach((el) => { el.outerHTML = icone(el.dataset.ic).replace('class="ic"', 'class="ic' + (el.className ? ' ' + el.className : '') + '"'); });
 (function () { const e = $('#m-etoiles'); for (let i = 0; i < 14; i++) { const s = mk('i'); s.style.cssText = `left:${(i * 37) % 100}%;top:${(i * 53) % 62}%;animation-delay:${(i % 5) * .5}s;opacity:${.4 + (i % 3) * .2}`; e.append(s); } })();
 
 function haEtat(txt, cls) { HA.etat = [txt, cls || '']; etatAfficher(); }
@@ -1868,15 +1908,13 @@ function bobine(col, reste, vide) {
 }
 function imprimanteRendre() {
   const I = MAISON.impr, s = haV(I.etat), p = parseFloat(haV(I.prog)) || 0, actif = IMPR_ACTIF.includes(s);
-  const badge = $('#mp-badge'); badge.textContent = !HA.ok ? '—' : s ? (IMPR_NOMS[s] || s) : 'Injoignable'; badge.style.setProperty('--etat', IMPR_COUL[s] || 'var(--muted)');
+  const badge = $('#mp-badge'); badge.textContent = !HA.ok ? '—' : s ? (IMPR_NOMS[s] || s) + (actif ? ' · ' + Math.round(p) + ' %' : '') : 'Injoignable';
+  $('#mp-ring').classList.toggle('imprime', ['running', 'printing', 'prepare'].includes(s)); $('#mp-ring').classList.toggle('fini', s === 'finish');
+  $('#m-r-impr').textContent = actif ? `Imprimante · ${Math.round(p)} %` : s === 'finish' ? 'Imprimante · finie' : 'Imprimante'; badge.style.setProperty('--etat', IMPR_COUL[s] || 'var(--muted)');
   const tache = haV(I.tache), nom = tache && tache !== 'None' ? tache.replace(/(\.gcode)?\.3mf$|\.gcode$/i, '').replace(/[_-]+/g, ' ') : '';
   $('#mp-fichier').textContent = nom ? nom.charAt(0).toUpperCase() + nom.slice(1) : 'Imprimante 3D';
   const vp = actif || s === 'finish' ? (s === 'finish' ? 100 : p) : 0;
   $('#mp-arc').style.strokeDashoffset = 276.5 * (1 - vp / 100); $('#mp-arc').style.stroke = IMPR_COUL[s] || 'var(--ok)';
-  $('#mp-pct').textContent = actif ? Math.round(p) + ' %' : s === 'finish' ? '✓' : '—';
-  const img = haS(I.image), im = $('#mp-img'), voirImg = HA.ok && img && img.state !== 'unavailable' && img.attributes.entity_picture && nom && (actif || s === 'finish');
-  if (voirImg) { const src = haUrl() + img.attributes.entity_picture; if (im.dataset.src !== src) { im.dataset.src = src; im.src = src; } }
-  im.hidden = !voirImg; $('#mp-ring').classList.toggle('img', !!voirImg);
   let info = '';
   if (actif) { const f = haV(I.fin), h = parseFloat(haV(I.reste)); info = (f ? 'Fin vers ' + heureHA(f) : '') + (h > 0 ? (f ? ' · ' : '') + 'reste ' + dureeH(h) : ''); }
   else if (s === 'idle') info = 'Prête pour la prochaine impression';
@@ -1928,6 +1966,35 @@ function minuteurRendre() {
   else el.textContent = 'Aucun minuteur';
 }
 
+/* Chambre 3D */
+const CH_CLES = {bureau: 'light.chambre_lsc_smart_gu10_bureau', porte: 'light.chambre_lsc_smart_gu10_porte', milieu: 'light.chambre_lsc_smart_gu10_milieu', fenetre: 'light.chambre_lsc_smart_gu10_4_fenetre', garderobe: 'light.chambre_lsc_smart_gu10_5_garde_robe', neon: 'light.chambre_lsc_smart_neon_striplight'};
+let CH = null, chCharge = false;
+function chambreSecours() { $('#m-3d').hidden = true; $('#m-plan').hidden = false; $('#m-plan').append($('#m-tout')); $('#m-plan-aide').textContent = 'Touche une lumière pour la choisir · deux fois pour l’allumer'; maisonRendre(); }
+function chambre3D() {
+  if (chCharge) { if (CH && surMaison) CH.reprendre(); return; } chCharge = true;
+  import('./maison3d.js').then((m) => {
+    try { CH = m.creerChambre($('#m-3d'), {onTap: chambreTap}); } catch (e) { chambreSecours(); return; }
+    const c = $('#m-3d-charge'); if (c) c.remove(); maisonRendre(); if (!surMaison) CH.pause();
+  }).catch(chambreSecours);
+}
+function chambreTap(c) {
+  vibrer(10);
+  if (c === 'imprimante') ouvrir('imprimante');
+  else if (c === 'tv') ouvrir('firetv');
+  else if (c === 'echo') ouvrir('echo');
+  else {
+    const k = c === 'pc' ? 'bureau' : c.replace('spot:', ''), id = CH_CLES[k]; if (!id) return;
+    SEL.clear(); SEL.add(id); maisonRendre();
+    toast((MAISON.lumieres.find((l) => l[0] === id) || [, ''])[1] === 'Néon' ? 'Le néon 💡' : 'Spot ' + MAISON.lumieres.find((l) => l[0] === id)[1].toLowerCase() + ' 💡');
+    $('#m-ctrl').scrollIntoView({behavior: 'smooth', block: 'center'});
+  }
+}
+function chambreEtat() {
+  const L = {}; Object.entries(CH_CLES).forEach(([k, id]) => { L[k] = {on: lumOn(id), pct: lumPct(id), rgb: lumRgb(id)}; });
+  const I = MAISON.impr;
+  return {lumieres: L, imprimante: {etat: haV(I.etat), prog: parseFloat(haV(I.prog)) || 0, lampe: lumOn(I.lampe), ams: MAISON.ams.map((id) => { const a = ((haS(id) || {}).attributes) || {}; return {color: a.color ? '#' + String(a.color).replace('#', '').slice(0, 6) : null, empty: !!a.empty}; })}};
+}
+
 /* Rendu de l'écran + tuile */
 function maisonPlanifier() { if (!HA.raf) HA.raf = requestAnimationFrame(() => { HA.raf = 0; maisonRendre(); }); }
 function maisonRendre() {
@@ -1937,6 +2004,7 @@ function maisonRendre() {
   $('#maison').style.setProperty('--amb', ambiance());
   const sa = sceneActive(); $$('.m-scene').forEach((b) => b.classList.toggle('actif', b.dataset.scene === sa));
   planRendre(); ctrlRendre(); imprimanteRendre(); minuteurRendre();
+  if (CH) CH.maj(chambreEtat());
 }
 function maisonTuile() {
   const v = $('#t-maison-v'), s = $('#t-maison-s'); if (!v) return;
@@ -1977,6 +2045,7 @@ function versMaison() {
   $('#accueil').classList.add('gauche'); $('#tuiles').classList.add('gauche'); $('#fab').classList.add('off');
   $('#maison').classList.add('on'); maisonRendre();
   if (!HA.ok) { HA.essai = 0; haConnecter(); }
+  chambre3D();
   clearInterval(HA.tic); HA.tic = setInterval(() => { if (!document.hidden) maisonRendre(); }, 20000);
   cameraTic();
 }
@@ -1985,7 +2054,7 @@ function quitterMaison() {
   if (planEdit) $('#m-placer').click();
   $('#maison').classList.remove('on'); $('#accueil').classList.remove('gauche'); $('#tuiles').classList.remove('gauche');
   if (surTuiles) $('#fab').classList.remove('off');
-  clearInterval(HA.tic); clearTimeout(HA.camT);
+  clearInterval(HA.tic); clearTimeout(HA.camT); if (CH) CH.pause();
 }
 (function () {
   let x0 = null, y0 = null;
@@ -1994,7 +2063,7 @@ function quitterMaison() {
     if (x0 === null || ouverte) { x0 = null; return; }
     const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
     if (Math.abs(dx) < 70 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
-    if (e.target.closest && e.target.closest('input,textarea,select,.m-plan.edit')) return;
+    if (e.target.closest && e.target.closest('input,textarea,select,.m-plan.edit,.m-3d')) return;
     if (!surMaison && dx < 0 && e.target.closest('#accueil,#tuiles')) { e.stopPropagation(); versMaison(); }
     else if (surMaison && dx > 0) { e.stopPropagation(); quitterMaison(); }
   }, {capture: true});
@@ -2019,6 +2088,8 @@ $$('[data-sel]').forEach((c) => c.addEventListener('click', () => {
   const k = c.dataset.sel, l = k === 'toutes' ? MAISON.lumieres.map((x) => x[0]) : k === 'spots' ? MAISON.spots : [MAISON.neon];
   SEL.clear(); l.forEach((id) => SEL.add(id)); vibrer(8); maisonRendre();
 }));
+$$('[data-fiche]').forEach((b) => b.addEventListener('click', () => ouvrir(b.dataset.fiche)));
+$('#m-recentrer').addEventListener('click', () => { if (CH) CH.recentrer(); });
 $('#m-tout').addEventListener('click', async () => { if (await haAction('light', 'turn_off', {}, {entity_id: MAISON.lumieres.map((l) => l[0])})) toast('Tout est éteint 🌑'); });
 $('#mc-pow').addEventListener('click', () => { const ids = selIds(); if (ids.length) haAction('light', ids.some(lumOn) ? 'turn_off' : 'turn_on', {}, {entity_id: ids}); });
 $('#ml-bri').addEventListener('input', (e) => { const v = +e.target.value; e.target.style.setProperty('--v', v + '%'); $('#mc-sous').textContent = v + ' %'; });
@@ -2040,7 +2111,7 @@ $('#m-say-go').addEventListener('click', async () => { const t = $('#m-say').val
 $('#m-alexa-go').addEventListener('click', async () => { const t = $('#m-alexa').value.trim().replace(/^alexa[,\s]*/i, ''); if (!t) return; if (await alexa(t)) { $('#m-alexa').value = ''; toast('Demandé à Alexa 🗣️'); } });
 [['#m-say', '#m-say-go'], ['#m-alexa', '#m-alexa-go']].forEach(([i, b]) => $(i).addEventListener('keydown', (e) => { if (e.key === 'Enter') $(b).click(); }));
 document.addEventListener('keydown', (e) => { if (ouverte || e.target.closest('input,textarea')) return; if (e.key === 'ArrowRight' && !surMaison) versMaison(); else if (e.key === 'ArrowLeft' && surMaison) quitterMaison(); });
-document.addEventListener('visibilitychange', () => { if (document.hidden) { clearTimeout(HA.camT); return; } if (!HA.ok && haConfig()) { HA.essai = 0; haConnecter(); } else maisonRendre(); cameraTic(); });
+document.addEventListener('visibilitychange', () => { if (document.hidden) { clearTimeout(HA.camT); if (CH) CH.pause(); return; } if (CH && surMaison) CH.reprendre(); if (!HA.ok && haConfig()) { HA.essai = 0; haConnecter(); } else maisonRendre(); cameraTic(); });
 
 /* ---------- Démarrage ---------- */
 appliquerPerso();
