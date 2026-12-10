@@ -335,25 +335,69 @@ html.f-moderne{--serif:'Avenir Next','Futura','Helvetica Neue',system-ui,sans-se
 #maison.on{transform:none;opacity:1;pointer-events:auto}
 #accueil.gauche,#tuiles.gauche{transform:translateX(-30%);opacity:0;pointer-events:none}
 .m-wrap{max-width:820px;margin:0 auto}
-.m-h{font-family:var(--serif);font-weight:400;font-size:20px;margin:22px 4px 10px}
+.m-h{font-family:var(--serif);font-weight:400;font-size:20px;margin:22px 4px 10px;display:flex;align-items:center;justify-content:space-between;gap:8px}
 .m-card{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:14px}
 .m-scenes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .m-scene{--c:#7C8BA1;border:0;border-radius:22px;padding:16px 8px;min-height:92px;font:inherit;color:var(--fg);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:linear-gradient(155deg,color-mix(in srgb,var(--c) 30%,var(--panel)),var(--panel));box-shadow:inset 0 0 0 1px var(--line)}
 .m-scene span{font-size:26px}.m-scene b{font-size:14px;font-weight:600}
-.m-scene:active,.m-light:active{transform:scale(.96)}
+.m-scene:active,.m-chip:active,.m-btn2:active{transform:scale(.96)}
+.m-chips{display:flex;flex-wrap:wrap;gap:8px}
+.m-chip{border:1px solid var(--line);background:var(--panel);color:var(--fg);border-radius:999px;padding:9px 14px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.m-quick{margin:-2px 0 10px}
 .m-lights{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.m-light{--c:#9AA3AE;border:0;border-radius:20px;padding:14px;text-align:left;font:inherit;color:var(--fg);cursor:pointer;display:flex;flex-direction:column;gap:3px;background:var(--panel);box-shadow:inset 0 0 0 1px var(--line);transition:background .3s}
-.m-light.allume{background:linear-gradient(155deg,color-mix(in srgb,var(--c) 45%,var(--panel)),var(--panel))}
-.m-light b{font-size:15px;font-weight:600}.m-light small{color:var(--muted);font-size:13px}
+@media (min-width:760px){.m-lights{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.m-light{--c:#9AA3AE;--b:0%;position:relative;overflow:hidden;border:0;border-radius:20px;padding:14px;text-align:left;font:inherit;color:var(--fg);cursor:pointer;display:flex;flex-direction:column;gap:3px;background:var(--panel);box-shadow:inset 0 0 0 1px var(--line);touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;transition:transform .15s}
+.m-light>*{position:relative}
+.m-light .m-fill{position:absolute;inset:0 auto 0 0;width:var(--b);background:linear-gradient(155deg,color-mix(in srgb,var(--c) 55%,var(--panel)),color-mix(in srgb,var(--c) 25%,var(--panel)));transition:width .35s,background .3s}
+.m-light.drag .m-fill{transition:none}
+.m-light.drag{transform:scale(1.03)}
+.m-light:active:not(.drag){transform:scale(.97)}
+.m-light b{font-size:15px;font-weight:600}.m-light small{color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums}
+.m-light.allume small{color:var(--fg);opacity:.75}
 .m-light .m-bulb{font-size:20px;filter:grayscale(1);opacity:.5}.m-light.allume .m-bulb{filter:none;opacity:1}
+.m-light.ko{opacity:.55}
+.m-astuce{text-align:center;margin:10px 0 0}
 .m-bar{height:10px;border-radius:6px;background:var(--line);overflow:hidden;margin:10px 0 8px}
 .m-bar i{display:block;height:100%;width:0;background:var(--ok);border-radius:6px;transition:width .6s}
 .m-row{display:flex;gap:8px;align-items:center}
+.m-row+.m-row,.m-chips+.m-row,.m-muted+.m-chips{margin-top:10px}
 .m-btn{border:0;border-radius:12px;padding:10px 14px;font:inherit;font-weight:600;background:var(--fg);color:var(--bg);cursor:pointer;flex:0 0 auto}
-.m-muted{color:var(--muted);font-size:13px;line-height:1.4}
+.m-btn2{border:1px solid var(--line);border-radius:12px;padding:9px 12px;font:inherit;font-size:14px;font-weight:600;background:var(--bg);color:var(--fg);cursor:pointer}
+.m-btn2.danger{color:var(--bad)}
+.m-btn2.confirm{background:var(--bad);color:#fff;border-color:transparent}
+.m-btn2.on{background:var(--fg);color:var(--bg)}
+.m-muted{color:var(--muted);font-size:13px;line-height:1.4;margin:0}
 #m-setup label{display:block;margin:8px 0;font-size:13px;color:var(--muted)}
 .m-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--muted);margin-right:6px;vertical-align:middle}
 .m-dot.ok{background:var(--ok)}.m-dot.ko{background:var(--bad)}
+.mp-head{display:flex;gap:12px;align-items:center}
+.mp-head img{width:52px;height:52px;border-radius:14px;object-fit:cover;background:var(--bg);flex:0 0 auto}
+.mp-t{flex:1;min-width:0}.mp-t b{display:block;font-size:17px}
+.mp-t span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mp-alerte{margin:8px 0 0;padding:10px 12px;border-radius:14px;background:color-mix(in srgb,var(--bad) 14%,transparent);color:var(--bad);font-size:14px;font-weight:600}
+.mp-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.mp-kpis div{background:var(--bg);border-radius:14px;padding:9px 10px;display:flex;flex-direction:column;gap:1px}
+.mp-kpis span{font-size:12px;color:var(--muted)}
+.mp-kpis b{font-family:var(--serif);font-weight:400;font-size:19px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.mp-ams{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
+.mp-slot{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 4px;border-radius:14px;background:var(--bg);font-size:11px;color:var(--muted);text-align:center;min-width:0}
+.mp-slot i{width:26px;height:26px;border-radius:50%;background:var(--sc,#ccc);box-shadow:inset 0 0 0 1.5px rgba(128,128,128,.55),0 2px 6px rgba(0,0,0,.12)}
+.mp-slot b{color:var(--fg);font-size:12px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mp-slot.actif{box-shadow:inset 0 0 0 2px var(--ok)}
+.mp-btns{flex-wrap:wrap;margin-top:12px}
+.mp-cam{margin-top:12px;border-radius:16px;overflow:hidden;background:#000;aspect-ratio:16/9;display:grid;place-items:center;color:#aaa;font-size:13px}
+.mp-cam img{width:100%;height:100%;object-fit:cover;display:block}
+/* Fiche lumière */
+.ml-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.ml-pct{font-family:var(--serif);font-size:40px;line-height:1;font-variant-numeric:tabular-nums}
+.ml-range{-webkit-appearance:none;appearance:none;width:100%;height:46px;border-radius:16px;background:linear-gradient(90deg,color-mix(in srgb,var(--c) 70%,var(--panel)) var(--v,50%),var(--panel) var(--v,50%));border:1px solid var(--line);margin:4px 0;outline:none}
+.ml-range::-webkit-slider-thumb{-webkit-appearance:none;width:10px;height:34px;border-radius:6px;background:#fff;box-shadow:0 1px 6px rgba(0,0,0,.35)}
+.ml-range::-moz-range-thumb{width:10px;height:34px;border:0;border-radius:6px;background:#fff;box-shadow:0 1px 6px rgba(0,0,0,.35)}
+.ml-sw{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.ml-sw button{aspect-ratio:1;border-radius:50%;border:0;background:var(--sc);cursor:pointer;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12);font-size:11px;font-weight:600;color:rgba(0,0,0,.65);max-width:64px;justify-self:center;width:100%}
+.ml-sw button:active{transform:scale(.92)}
+.ml-libre{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-radius:16px;background:var(--panel);border:1px solid var(--line);font-size:15px;font-weight:600}
+.ml-libre input{width:46px;height:34px;border:0;padding:0;background:none}
 </style>
 </head>
 <body>
@@ -382,6 +426,7 @@ html.f-moderne{--serif:'Avenir Next','Futura','Helvetica Neue',system-ui,sans-se
     <button class="tile" data-open="mails" style="--c:#8A5CF6"><span class="tile-h">✉️ Mails <span class="pastille" id="t-mails-p"></span></span><span class="tile-v" id="t-mails-v">—</span><span class="tile-s" id="t-mails-s"></span></button>
     <button class="tile" data-open="taches" style="--c:#F07A2E"><span class="tile-h">✅ Tâches</span><span class="tile-v" id="t-taches-v">—</span><span class="tile-s" id="t-taches-s"></span></button>
     <button class="tile" data-open="badges" style="--c:#C9852C"><span class="tile-h">🏆 Badges</span><span class="tile-v" id="t-badges-v">—</span><span class="tile-s" id="t-badges-s"></span></button>
+    <button class="tile" data-open="maison" style="--c:#2BA0B8"><span class="tile-h">🏠 Maison</span><span class="tile-v" id="t-maison-v">—</span><span class="tile-s" id="t-maison-s"></span></button>
     <button class="tile w2" data-open="recap" style="--c:#6C63FF"><span class="tile-h">🌙 Récap</span><span class="tile-v" id="t-recap-v" style="font-size:19px;white-space:normal">—</span><span class="tile-s" id="t-recap-s"></span></button>
     <button class="tile w2 bilan-tile" data-open="bilan" id="t-bilan" hidden><span class="tile-h">🎁 Bilan</span><span class="tile-v" id="t-bilan-v" style="font-size:22px;white-space:normal">Ton année</span><span class="tile-s">Pousse te raconte ton année en 7 écrans</span></button>
   </div>
@@ -409,15 +454,65 @@ html.f-moderne{--serif:'Avenir Next','Futura','Helvetica Neue',system-ui,sans-se
     <button class="m-scene" data-scene="scene.dodo" style="--c:#6C63FF"><span>🌙</span><b>Dodo</b></button>
   </div>
   <h3 class="m-h">Lumières</h3>
+  <div class="m-chips m-quick"><button class="m-chip" id="m-spots">💡 Allumer les spots</button><button class="m-chip" id="m-tout">⏻ Tout éteindre</button></div>
   <div class="m-lights" id="m-lights"></div>
+  <p class="m-muted m-astuce">Touche pour allumer · glisse sur la tuile pour l’intensité · appui long pour la couleur</p>
   <h3 class="m-h">Imprimante 3D</h3>
-  <div class="m-card" id="m-print"><b id="m-p-etat">—</b><div class="m-bar"><i id="m-p-bar"></i></div><p class="m-muted" id="m-p-info"></p></div>
+  <div class="m-card" id="m-print">
+    <div class="mp-head"><img id="mp-img" alt="" hidden><div class="mp-t"><b id="m-p-etat">—</b><span class="m-muted" id="mp-fichier"></span></div></div>
+    <div class="m-bar"><i id="m-p-bar"></i></div>
+    <p class="m-muted" id="m-p-info"></p>
+    <p class="mp-alerte" id="mp-alerte" hidden></p>
+    <div class="mp-kpis"><div><span>Buse</span><b id="mp-buse">—</b></div><div><span>Plateau</span><b id="mp-lit">—</b></div><div><span>Couche</span><b id="mp-couche">—</b></div></div>
+    <div class="mp-ams" id="mp-ams"></div>
+    <div class="m-row mp-btns">
+      <button class="m-btn2" id="mp-pause" hidden>⏸ Pause</button>
+      <button class="m-btn2" id="mp-reprise" hidden>▶️ Reprendre</button>
+      <button class="m-btn2 danger" id="mp-arret" hidden>⏹ Arrêter</button>
+      <button class="m-btn2" id="mp-lampe">💡 Lampe</button>
+      <button class="m-btn2" id="mp-cam-b">📷 Caméra</button>
+    </div>
+    <div class="mp-cam" id="mp-cam" hidden><img id="mp-cam-img" alt="Caméra de l’imprimante"></div>
+  </div>
+  <h3 class="m-h">Fire TV</h3>
+  <div class="m-card">
+    <div class="m-chips">
+      <button class="m-chip" data-alexa="ouvre YouTube sur Fire TV">▶️ YouTube</button>
+      <button class="m-chip" data-alexa="ouvre Netflix sur Fire TV">🎬 Netflix</button>
+      <button class="m-chip" data-alexa="mets en pause sur Fire TV">⏸ Pause</button>
+      <button class="m-chip" data-alexa="reprends la lecture sur Fire TV">▶ Lecture</button>
+    </div>
+    <p class="m-muted" style="margin-top:10px">Passe par Alexa : allume d’abord la télé si besoin.</p>
+  </div>
   <h3 class="m-h">Echo</h3>
-  <div class="m-card"><div class="m-row"><input class="in" id="m-say" maxlength="200" placeholder="Fais parler l’Echo…"><button class="m-btn" id="m-say-go">Dire</button></div></div>
+  <div class="m-card">
+    <p class="m-muted" id="m-minuteur">⏲️ Aucun minuteur</p>
+    <div class="m-chips">
+      <button class="m-chip" data-alexa="mets un minuteur de 5 minutes">⏲️ 5 min</button>
+      <button class="m-chip" data-alexa="mets un minuteur de 10 minutes">⏲️ 10 min</button>
+      <button class="m-chip" data-alexa="mets un minuteur de 20 minutes">⏲️ 20 min</button>
+      <button class="m-chip" data-alexa="annule le minuteur">✖ Annuler</button>
+    </div>
+    <div class="m-row"><input class="in" id="m-say" maxlength="200" placeholder="Fais parler l’Echo…"><button class="m-btn" id="m-say-go">Dire</button></div>
+    <div class="m-row"><input class="in" id="m-alexa" maxlength="200" placeholder="Demande à Alexa…"><button class="m-btn" id="m-alexa-go">OK</button></div>
+  </div>
   <p class="m-muted" style="text-align:center;margin-top:22px">Glisse vers la droite pour revenir</p>
  </div>
 </section>
 <div id="scrim"></div>
+
+<section class="sheet" id="fiche-lumiere" style="--c:#F2C94C" aria-label="Lumière">
+  <div class="sh-h"><div class="grab"></div><div class="sh-t"><h2><span class="ico">💡</span><span id="ml-nom">Lumière</span></h2><button class="close" aria-label="Fermer">×</button></div></div>
+  <div class="sh-b">
+    <div class="ml-top"><span class="ml-pct" id="ml-pct">—</span><button class="m-btn" id="ml-power">Allumer</button></div>
+    <input type="range" class="ml-range" id="ml-bri" min="1" max="100" value="50" aria-label="Intensité">
+    <h3 id="ml-h-blancs">Blancs</h3>
+    <div class="ml-sw" id="ml-blancs"></div>
+    <h3>Couleurs</h3>
+    <div class="ml-sw" id="ml-couleurs"></div>
+    <label class="ml-libre">🎨 Autre couleur<input type="color" id="ml-color" value="#ff8800"></label>
+  </div>
+</section>
 
 <section class="sheet" id="fiche-pousse" aria-label="Pousse">
   <div class="sh-h"><div class="grab"></div><div class="sh-t"><h2><span class="ico">🌱</span><span data-nom>Pousse</span></h2><button class="close" aria-label="Fermer">×</button></div></div>
@@ -721,7 +816,7 @@ function persoDepuisFeuille() {
   const r = ligneReglages(); if (!r) { if (perso.t) envoyerPerso(); return; }
   try { const p = JSON.parse(r.montant); if ((p.t || 0) > (perso.t || 0)) { perso = fusionPerso(p); store.set('pousse-perso', JSON.stringify(perso)); appliquerPerso(); } else if ((perso.t || 0) > (p.t || 0)) envoyerPerso(); } catch (e) {}
 }
-const TUILES = [['finances', '💶 Finances'], ['sport', '🏃 Sport'], ['sante', '❤️ Santé'], ['agenda', '📅 Agenda'], ['mails', '✉️ Mails'], ['taches', '✅ Tâches'], ['badges', '🏆 Badges'], ['recap', '🌙 Récap']];
+const TUILES = [['finances', '💶 Finances'], ['sport', '🏃 Sport'], ['sante', '❤️ Santé'], ['agenda', '📅 Agenda'], ['mails', '✉️ Mails'], ['taches', '✅ Tâches'], ['badges', '🏆 Badges'], ['maison', '🏠 Maison'], ['recap', '🌙 Récap']];
 const ordreTuiles = () => { const o = (perso.tuiles || []).filter((id) => TUILES.some((t) => t[0] === id)); TUILES.forEach((t) => { if (!o.includes(t[0])) o.push(t[0]); }); return o; };
 const DECORS = [['jardin', 'Jardin', '🌳'], ['plage', 'Plage', '🏖️'], ['montagne', 'Montagne', '🏔️'], ['ville', 'Ville', '🌃'], ['espace', 'Espace', '🚀']];
 const POLICES = [['elegante', 'Élégante', "'New York','Iowan Old Style',Georgia,serif"], ['ronde', 'Ronde', "ui-rounded,'SF Pro Rounded','Arial Rounded MT Bold',system-ui,sans-serif"], ['moderne', 'Moderne', "'Avenir Next',Futura,'Helvetica Neue',sans-serif"], ['manuscrite', 'Manuscrite', "'Bradley Hand',Noteworthy,'Segoe Print',cursive"], ['machine', 'Machine à écrire', "'American Typewriter','Courier New',monospace"]];
@@ -1090,7 +1185,8 @@ function rendre() {
   const now = new Date();
   const C = calc(now);
   const cl = document.documentElement.classList;
-  const fe = fete(now), mo = moment(now);
+  let dodo = false, mai = null; try { dodo = maisonDodo(); mai = maisonMsg(); } catch (e) {}
+  const fe = fete(now), mo = dodo ? 'nuit' : moment(now);
   cl.remove('fete-noel', 'fete-nouvelan', 'fete-anniv', 'fete-valentin', 'fete-paques', 'fete-halloween');
   if (fe) cl.add('fete-' + fe);
   const pv = persoVisible(C);
@@ -1101,7 +1197,8 @@ function rendre() {
   texte('[data-t=salut]', (mo === 'nuit' ? 'Bonne nuit' : h >= 18 ? 'Bonsoir' : 'Bonjour') + ', Amiël');
   texte('[data-t=niveau]', mo === 'nuit' ? 'Endormi' : C.h.niveau);
   let msg = C.h.message;
-  if (mo === 'nuit') msg = 'Zzz… Pousse dort. Repose-toi bien toi aussi 🌙';
+  if (mo === 'nuit') msg = dodo ? 'Tu as lancé Dodo : Pousse s’endort avec toi. Bonne nuit 🌙' : 'Zzz… Pousse dort. Repose-toi bien toi aussi 🌙';
+  else if (mai && mai.msg) msg = mai.msg;
   else if (fe) msg = FETE_TXT[fe] + ' ' + C.h.message;
   else if (C.ceMois >= OBJ().epargne) msg = 'Quel mois d’épargne, patron ! 💸 ' + (C.h.niveau === 'Ravi' ? '' : C.h.message);
   else if (o.abdos) msg = 'Regarde ces abdos ! 💪 ' + (C.h.niveau === 'Ravi' ? '' : C.h.message);
@@ -1116,7 +1213,7 @@ function rendre() {
   $('#pin').style.left = C.h.score + '%';
   liste($('#raisons'), C.h.raisons.map(([e, t, p]) => { const li = mk('li'); const s = mk('b', p > 0 ? 'ok' : p < 0 ? 'bad' : '', (p > 0 ? '+' : '') + p); li.append(e + ' ' + t + ' ', s); return li; }), '');
   const ex = [];
-  if (C.ceMois >= OBJ().epargne) ex.push('💸 billets : objectif d’épargne atteint'); if (o.abdos) ex.push('💪 abdos : objectif sport atteint'); if (C.sportAuj) ex.push('💧 il transpire : séance aujourd’hui'); if (C.dPoids >= 0.5) ex.push('🍩 un peu plus rond : poids en hausse'); if (C.dPoids <= -0.3) ex.push('🌿 un peu plus fin : poids en baisse'); if (o.bonnetNuit) ex.push(mo === 'nuit' ? '🌙 il dort' : '😴 bonnet de nuit : manque de sommeil'); if (fe) ex.push('🎉 tenue de fête');
+  if (C.ceMois >= OBJ().epargne) ex.push('💸 billets : objectif d’épargne atteint'); if (o.abdos) ex.push('💪 abdos : objectif sport atteint'); if (C.sportAuj) ex.push('💧 il transpire : séance aujourd’hui'); if (C.dPoids >= 0.5) ex.push('🍩 un peu plus rond : poids en hausse'); if (C.dPoids <= -0.3) ex.push('🌿 un peu plus fin : poids en baisse'); if (o.bonnetNuit) ex.push(mo === 'nuit' ? '🌙 il dort' : '😴 bonnet de nuit : manque de sommeil'); if (mai && mai.ex) ex.push(mai.ex); if (fe) ex.push('🎉 tenue de fête');
   $('#extras').textContent = ex.join(' · ');
   // Garde-robe
   if (!$('#fiche-garderobe').hidden) renduPerso(C);
@@ -1250,6 +1347,7 @@ function versAccueil() { fermer(); surTuiles = false; $('#accueil').classList.re
 function ouvrir(nom) {
   if (nom === 'reglages') { prepWidget(); reglagesPerso(); }
   if (nom === 'bilan') { ouvrirBilan(); return; }
+  if (nom === 'maison') { versMaison(); return; }
   const sh = $('#fiche-' + nom); if (!sh) return;
   if (ouverte) fermer(true);
   sh.hidden = false; ouverte = sh;
@@ -1260,7 +1358,7 @@ function ouvrir(nom) {
 function fermer(vite) {
   if (!ouverte) return; const sh = ouverte; ouverte = null;
   sh.classList.remove('on'); sh.style.transform = '';
-  $('#scrim').classList.remove('on'); $('#tuiles').classList.remove('behind'); if (surTuiles) $('#fab').classList.remove('off');
+  $('#scrim').classList.remove('on'); $('#tuiles').classList.remove('behind'); if (surTuiles && !surMaison) $('#fab').classList.remove('off');
   setTimeout(() => { if (ouverte !== sh) sh.hidden = true; }, vite ? 0 : 380);
 }
 $$('.sheet').forEach((s) => { s.hidden = true; });
@@ -1479,32 +1577,65 @@ const MAISON = {
     ['light.chambre_lsc_smart_gu10_5_garde_robe', 'Spot garde-robe'],
     ['light.chambre_lsc_smart_neon_striplight', 'Néon']
   ],
-  impr: {etat: 'sensor.a1_03900d631504385_etat_de_l_impression', prog: 'sensor.a1_03900d631504385_progression_de_l_impression', reste: 'sensor.a1_03900d631504385_temps_restant', fin: 'sensor.a1_03900d631504385_heure_de_fin'},
-  echo: 'notify.chambre_amiel_s_echo_dot_parler'
+  spots: ['light.chambre_lsc_smart_gu10_bureau', 'light.chambre_lsc_smart_gu10_porte', 'light.chambre_lsc_smart_gu10_milieu', 'light.chambre_lsc_smart_gu10_4_fenetre', 'light.chambre_lsc_smart_gu10_5_garde_robe'],
+  scenes: ['scene.film', 'scene.travail', 'scene.dodo'],
+  impr: {
+    etat: 'sensor.a1_03900d631504385_etat_de_l_impression', prog: 'sensor.a1_03900d631504385_progression_de_l_impression', reste: 'sensor.a1_03900d631504385_temps_restant', fin: 'sensor.a1_03900d631504385_heure_de_fin',
+    tache: 'sensor.a1_03900d631504385_nom_de_la_tache', buse: 'sensor.a1_03900d631504385_temperature_de_la_buse', buseC: 'sensor.a1_03900d631504385_temperature_cible_de_la_buse',
+    lit: 'sensor.a1_03900d631504385_temperature_du_lit', litC: 'sensor.a1_03900d631504385_temperature_cible_du_lit', couche: 'sensor.a1_03900d631504385_couche_actuelle', couches: 'sensor.a1_03900d631504385_nombre_total_de_couches',
+    erreur: 'binary_sensor.a1_03900d631504385_erreur_d_impression', hms: 'binary_sensor.a1_03900d631504385_erreurs_hms', enLigne: 'binary_sensor.a1_03900d631504385_en_ligne',
+    lampe: 'light.a1_03900d631504385_lumiere_de_la_chambre', camera: 'camera.a1_03900d631504385_camera', image: 'image.a1_03900d631504385_image_du_modele',
+    pause: 'button.chambre_imprimante_3d_pause', reprise: 'button.chambre_imprimante_3d_reprise', arret: 'button.chambre_imprimante_3d_arret'
+  },
+  ams: [1, 2, 3, 4].map((n) => 'sensor.chambre_a1_03900d631504385_ams_1_emplacement_' + n),
+  echo: 'notify.chambre_amiel_s_echo_dot_parler',
+  echoDevice: '8f11cf6b4975d08101994eb882880c68',
+  temp: 'sensor.chambre_amiel_s_echo_dot_temperature',
+  minuteur: 'sensor.chambre_amiel_s_echo_dot_prochaine_minuterie'
 };
-const HA = {ws: null, id: 1, ok: false, st: {}, wait: {}, essai: 0};
+const SUIVIS = new Set([...MAISON.lumieres.map((l) => l[0]), ...MAISON.scenes, ...Object.values(MAISON.impr), ...MAISON.ams, MAISON.temp, MAISON.minuteur]);
+const IMPR_ACTIF = ['running', 'printing', 'prepare', 'pause', 'paused'];
+const HA = {ws: null, id: 1, ok: false, st: {}, wait: {}, essai: 0, etat: ['Pas connecté', ''], raf: 0, cam: false, camT: 0, tic: 0};
 let surMaison = false;
-function haEtat(txt, cls) { $('#m-etat').innerHTML = `<i class="m-dot ${cls || ''}"></i>` + txt; }
-function haUrl() { return store.get('pousse-ha-url', '').trim().replace(/\/+$/, ''); }
+const haUrl = () => store.get('pousse-ha-url', '').trim().replace(/\/+$/, '');
+const haConfig = () => !!(haUrl() && store.get('pousse-ha-token', ''));
+const haS = (id) => HA.st[id] || null;
+const haV = (id) => { const e = HA.st[id]; return e && !['unknown', 'unavailable'].includes(e.state) ? e.state : null; };
+const heureHA = (v) => new Date(v).toLocaleTimeString('fr-BE', {hour: '2-digit', minute: '2-digit'});
+function haEtat(txt, cls) { HA.etat = [txt, cls || '']; etatAfficher(); }
+function etatAfficher() {
+  const t = HA.ok ? parseFloat(haV(MAISON.temp)) : NaN;
+  $('#m-etat').innerHTML = `<i class="m-dot ${HA.etat[1]}"></i>` + HA.etat[0] + (isNaN(t) ? '' : ` · 🌡️ ${n1(Math.round(t * 10) / 10)} °C`);
+}
 function haConnecter() {
   const url = haUrl(), tok = store.get('pousse-ha-token', '');
-  if (!url || !tok) { haEtat('Pas connecté'); $('#m-setup').hidden = false; return; }
+  if (!url || !tok) { haEtat('Pas connecté'); $('#m-setup').hidden = false; maisonTuile(); return; }
   try { if (HA.ws) HA.ws.close(); } catch (e) {}
   haEtat('Connexion…');
   let ws; try { ws = new WebSocket(url.replace(/^http/, 'ws') + '/api/websocket'); } catch (e) { haEtat('Adresse invalide', 'ko'); return; }
   HA.ws = ws; HA.ok = false;
   ws.onmessage = (ev) => {
-    const m = JSON.parse(ev.data);
+    let m; try { m = JSON.parse(ev.data); } catch (e) { return; }
     if (m.type === 'auth_required') ws.send(JSON.stringify({type: 'auth', access_token: tok}));
-    else if (m.type === 'auth_invalid') { haEtat('Jeton refusé', 'ko'); $('#m-setup').hidden = false; ws.close(); }
+    else if (m.type === 'auth_invalid') { haEtat('Jeton refusé', 'ko'); $('#m-setup').hidden = false; HA.essai = 99; ws.close(); }
     else if (m.type === 'auth_ok') {
       HA.ok = true; HA.essai = 0; haEtat('Connecté', 'ok'); $('#m-setup').hidden = true;
-      haEnvoyer({type: 'get_states'}).then((l) => { (l || []).forEach((e) => { HA.st[e.entity_id] = e; }); maisonRendre(); });
-      haEnvoyer({type: 'subscribe_events', event_type: 'state_changed'});
-    } else if (m.type === 'event' && m.event && m.event.data) { const d = m.event.data; if (d.new_state) { HA.st[d.entity_id] = d.new_state; maisonRendre(); } }
-    else if (m.type === 'result' && HA.wait[m.id]) { const w = HA.wait[m.id]; delete HA.wait[m.id]; m.success ? w.ok(m.result) : w.ko(m.error); }
+      haEnvoyer({type: 'get_states'}).then((l) => { (l || []).forEach((e) => { if (SUIVIS.has(e.entity_id)) HA.st[e.entity_id] = e; }); maisonPlanifier(); maisonPousse(); }).catch(() => {});
+      haEnvoyer({type: 'subscribe_events', event_type: 'state_changed'}).catch(() => {});
+    } else if (m.type === 'event' && m.event && m.event.data) {
+      const d = m.event.data; if (!SUIVIS.has(d.entity_id) || !d.new_state) return;
+      HA.st[d.entity_id] = d.new_state;
+      if (d.entity_id === MAISON.impr.etat) imprimanteChange(d.old_state && d.old_state.state, d.new_state.state);
+      maisonPlanifier();
+      if (d.entity_id.startsWith('light.') || d.entity_id === 'scene.dodo') maisonPousse();
+    } else if (m.type === 'result' && HA.wait[m.id]) { const w = HA.wait[m.id]; delete HA.wait[m.id]; m.success ? w.ok(m.result) : w.ko(m.error); }
   };
-  ws.onclose = () => { if (HA.ws !== ws) return; HA.ok = false; haEtat('Déconnecté', 'ko'); if (surMaison && HA.essai < 3) { HA.essai++; setTimeout(haConnecter, 2000 * HA.essai); } };
+  ws.onclose = () => {
+    if (HA.ws !== ws) return; HA.ok = false;
+    Object.values(HA.wait).forEach((w) => w.ko({message: 'déconnecté'})); HA.wait = {};
+    haEtat('Déconnecté', 'ko'); maisonPlanifier();
+    if (!document.hidden && HA.essai < 3) { HA.essai++; setTimeout(haConnecter, 2000 * HA.essai); }
+  };
   ws.onerror = () => haEtat('Impossible de joindre la maison', 'ko');
 }
 function haEnvoyer(msg) {
@@ -1513,42 +1644,194 @@ function haEnvoyer(msg) {
     const id = HA.id++; HA.wait[id] = {ok, ko}; HA.ws.send(JSON.stringify(Object.assign({id}, msg)));
   });
 }
+// Renvoie true si la maison a bien reçu l'ordre, false sinon (et prévient Amiël)
 function haAction(domain, service, data, target) {
   vibrer(15);
-  return haEnvoyer({type: 'call_service', domain, service, service_data: data || {}, target: target || {}}).catch(() => toast('La maison ne répond pas'));
+  const msg = {type: 'call_service', domain, service, service_data: data || {}};
+  if (target) msg.target = target;
+  return haEnvoyer(msg).then(() => true, () => { toast(HA.ok ? 'La maison n’a pas compris 😕' : 'La maison ne répond pas'); return false; });
 }
-function maisonRendre() {
-  const box = $('#m-lights');
-  if (!box.children.length) MAISON.lumieres.forEach(([id, nom]) => { const b = document.createElement('button'); b.className = 'm-light'; b.dataset.id = id; b.innerHTML = `<span class="m-bulb">💡</span><b>${nom}</b><small>—</small>`; b.addEventListener('click', () => haAction('light', 'toggle', {}, {entity_id: id})); box.append(b); });
-  $$('#m-lights .m-light').forEach((b) => {
-    const e = HA.st[b.dataset.id]; const on = e && e.state === 'on'; const a = (e && e.attributes) || {};
-    b.classList.toggle('allume', on);
-    b.style.setProperty('--c', on && a.rgb_color ? `rgb(${a.rgb_color.join(',')})` : '#F2C94C');
-    b.querySelector('small').textContent = !e ? '—' : e.state === 'unavailable' ? 'Injoignable' : on ? (a.brightness ? Math.round(a.brightness / 2.55) + ' %' : 'Allumé') : 'Éteint';
+function alexa(phrase) { return haAction('alexa_devices', 'send_text_command', {device_id: MAISON.echoDevice, text_command: phrase}); }
+
+/* Lumières */
+const lumOn = (id) => { const e = haS(id); return !!e && e.state === 'on'; };
+const lumPct = (id) => { const e = haS(id); return e && e.state === 'on' ? (e.attributes.brightness ? Math.max(1, Math.round(e.attributes.brightness / 2.55)) : 100) : 0; };
+const lumCouleur = (id) => { const a = (haS(id) || {}).attributes || {}; return a.rgb_color ? `rgb(${a.rgb_color.join(',')})` : '#F2C94C'; };
+function lumRegler(ids, pct) { return pct <= 0 ? haAction('light', 'turn_off', {}, {entity_id: ids}) : haAction('light', 'turn_on', {brightness_pct: Math.min(100, Math.round(pct))}, {entity_id: ids}); }
+function lumTuile(id, nom) {
+  const b = mk('button', 'm-light'); b.type = 'button'; b.dataset.id = id;
+  b.innerHTML = `<span class="m-fill"></span><span class="m-bulb">💡</span><b></b><small>—</small>`; b.querySelector('b').textContent = nom;
+  let x0 = null, b0 = 0, drag = false, long = false, t = null, v = 0;
+  b.addEventListener('pointerdown', (e) => {
+    if (e.button > 0) return;
+    x0 = e.clientX; drag = false; long = false; b0 = lumPct(id);
+    clearTimeout(t); t = setTimeout(() => { long = true; vibrer(25); lumFiche([id], nom); }, 520);
   });
-  const g = (k) => HA.st[MAISON.impr[k]]; const etat = g('etat'), prog = g('prog'), reste = g('reste'), fin = g('fin');
-  const noms = {idle: 'Au repos', running: 'Impression en cours', printing: 'Impression en cours', pause: 'En pause', paused: 'En pause', finish: 'Terminée', failed: 'Échec', prepare: 'Préparation', offline: 'Hors ligne', unavailable: 'Injoignable'};
-  const s = etat ? etat.state : null; const p = prog ? parseFloat(prog.state) || 0 : 0;
-  $('#m-p-etat').textContent = s ? (noms[s] || s) : '—';
-  $('#m-p-bar').style.width = (s === 'idle' ? 0 : p) + '%';
+  b.addEventListener('pointermove', (e) => {
+    if (x0 === null || long) return; const dx = e.clientX - x0;
+    if (!drag && Math.abs(dx) > 10) { drag = true; clearTimeout(t); b.classList.add('drag'); try { b.setPointerCapture(e.pointerId); } catch (_) {} }
+    if (drag) { v = Math.max(0, Math.min(100, Math.round(b0 + dx / b.offsetWidth * 110))); b.style.setProperty('--b', v + '%'); b.querySelector('small').textContent = v ? v + ' %' : 'Éteint'; }
+  });
+  const fin = (annule) => {
+    clearTimeout(t); if (x0 === null) return; x0 = null;
+    if (drag) { b.classList.remove('drag'); drag = false; lumRegler([id], v); }
+    else if (!long && !annule) haAction('light', 'toggle', {}, {entity_id: id});
+  };
+  b.addEventListener('pointerup', () => fin(false));
+  b.addEventListener('pointercancel', () => fin(true));
+  b.addEventListener('pointerleave', () => { if (!drag) clearTimeout(t); });
+  b.addEventListener('contextmenu', (e) => e.preventDefault());
+  b.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); haAction('light', 'toggle', {}, {entity_id: id}); } });
+  return b;
+}
+const ML_BLANCS = [['Chaud', 2700, '#FFC98A'], ['Neutre', 4000, '#FFE9CF'], ['Froid', 6500, '#E4EEFF']];
+const ML_COULEURS = [['Rouge', [0, 100], '#FF3B30'], ['Orange', [28, 100], '#FF8A1F'], ['Jaune', [50, 100], '#FFD60A'], ['Vert', [125, 100], '#34C759'], ['Cyan', [185, 100], '#32D3E6'], ['Bleu', [225, 100], '#2F6BFF'], ['Violet', [275, 100], '#9B51E0'], ['Rose', [320, 75], '#FF5FA8']];
+const LUM = {ids: [], nom: ''};
+function lumFiche(ids, nom) {
+  LUM.ids = ids; LUM.nom = nom; $('#ml-nom').textContent = nom;
+  const temp = ids.every((id) => (((haS(id) || {}).attributes || {}).supported_color_modes || ['color_temp']).includes('color_temp'));
+  const bl = $('#ml-blancs'); bl.replaceChildren();
+  (temp ? ML_BLANCS : [['Blanc', null, '#FFF4E0']]).forEach(([n, k, c]) => { const x = mk('button', '', n); x.style.setProperty('--sc', c); x.onclick = () => haAction('light', 'turn_on', k ? {color_temp_kelvin: k} : {white: true}, {entity_id: LUM.ids}); bl.append(x); });
+  const co = $('#ml-couleurs'); if (!co.children.length) ML_COULEURS.forEach(([n, hs, c]) => { const x = mk('button', '', ''); x.title = n; x.setAttribute('aria-label', n); x.style.setProperty('--sc', c); x.onclick = () => haAction('light', 'turn_on', {hs_color: hs}, {entity_id: LUM.ids}); co.append(x); });
+  ouvrir('lumiere'); lumFicheRendre();
+}
+function lumFicheRendre() {
+  if (!LUM.ids.length || $('#fiche-lumiere').hidden) return;
+  const on = LUM.ids.find(lumOn); const p = on ? lumPct(on) : 0;
+  $('#ml-pct').textContent = on ? p + ' %' : 'Éteint';
+  $('#ml-power').textContent = on ? 'Éteindre' : 'Allumer';
+  const r = $('#ml-bri'); if (document.activeElement !== r) { r.value = p || 50; r.style.setProperty('--v', (on ? p : 0) + '%'); }
+  $('#fiche-lumiere').style.setProperty('--c', on ? lumCouleur(on) : '#F2C94C');
+}
+
+/* Imprimante */
+const IMPR_NOMS = {idle: 'Au repos', running: 'Impression en cours', printing: 'Impression en cours', pause: 'En pause', paused: 'En pause', finish: 'Terminée 🎉', failed: 'Échec', prepare: 'Préparation', offline: 'Hors ligne', unavailable: 'Injoignable'};
+function imprimanteChange(avant, apres) {
+  if (IMPR_ACTIF.includes(avant) && apres === 'finish') { store.set('pousse-impr-fin', String(Date.now())); bravo('Ton impression est finie ! 🖨️'); maisonPousse(true); }
+  else if (IMPR_ACTIF.includes(avant) && apres === 'failed') { vibrer([30, 60, 30]); toast('L’impression a échoué 😕 Va voir l’imprimante.'); }
+}
+function dureeH(h) { const m = Math.round(h * 60); return m >= 60 ? `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, '0')}` : m + ' min'; }
+function imprimanteRendre() {
+  const I = MAISON.impr, s = haV(I.etat), p = parseFloat(haV(I.prog)) || 0, actif = IMPR_ACTIF.includes(s);
+  $('#m-p-etat').textContent = !HA.ok ? '—' : s ? (IMPR_NOMS[s] || s) : 'Injoignable';
+  const tache = haV(I.tache); $('#mp-fichier').textContent = tache && tache !== 'None' ? tache.replace(/(\.gcode)?\.3mf$|\.gcode$/i, '').replace(/[_-]+/g, ' ') : '';
+  const img = haS(I.image), im = $('#mp-img');
+  if (HA.ok && img && img.state !== 'unavailable' && img.attributes.entity_picture && tache) { const src = haUrl() + img.attributes.entity_picture; if (im.dataset.src !== src) { im.dataset.src = src; im.src = src; } im.hidden = false; } else im.hidden = true;
+  $('#m-p-bar').style.width = (actif || s === 'finish' ? p : 0) + '%';
   let info = '';
-  if (s && !['idle', 'offline', 'unavailable'].includes(s)) {
+  if (actif) {
     info = p + ' %';
-    const h = reste ? parseFloat(reste.state) : NaN; if (h > 0) info += ` · reste ${Math.floor(h)} h ${String(Math.round((h % 1) * 60)).padStart(2, '0')}`;
-    if (fin && fin.state && !['unknown', 'unavailable'].includes(fin.state)) info += ' · fin vers ' + new Date(fin.state).toLocaleTimeString('fr-BE', {hour: '2-digit', minute: '2-digit'});
+    const h = parseFloat(haV(I.reste)); if (h > 0) info += ' · reste ' + dureeH(h);
+    const f = haV(I.fin); if (f) info += ' · fin vers ' + heureHA(f);
   }
   $('#m-p-info').textContent = info;
+  const deg = (a, c) => { const x = parseFloat(haV(a)), y = parseFloat(haV(c)); return isNaN(x) ? '—' : Math.round(x) + (y > 0 && Math.abs(y - x) > 2 ? ' → ' + Math.round(y) : '') + ' °C'; };
+  $('#mp-buse').textContent = deg(I.buse, I.buseC); $('#mp-lit').textContent = deg(I.lit, I.litC);
+  const c = haV(I.couche), cs = haV(I.couches); $('#mp-couche').textContent = actif && c ? c + (cs && +cs > 0 ? ' / ' + cs : '') : '—';
+  const hms = haS(I.hms), err = haV(I.erreur) === 'on', nh = hms && hms.state === 'on' ? (hms.attributes.Count || 1) : 0;
+  const al = $('#mp-alerte');
+  al.hidden = !(err || nh || s === 'failed');
+  al.textContent = s === 'failed' ? '⚠️ L’impression a échoué. Regarde l’écran de l’imprimante.' : err ? '⚠️ L’imprimante signale une erreur : regarde son écran.' : nh ? `⚠️ ${nh} alerte${nh > 1 ? 's' : ''} de l’imprimante : regarde son écran.` : '';
+  const box = $('#mp-ams');
+  if (!box.children.length) MAISON.ams.forEach(() => box.append(mk('div', 'mp-slot')));
+  MAISON.ams.forEach((id, i) => {
+    const e = haS(id), a = (e && e.attributes) || {}, d = box.children[i];
+    const col = a.color ? '#' + String(a.color).replace('#', '').slice(0, 6) : 'transparent';
+    d.classList.toggle('actif', !!a.active && actif);
+    d.replaceChildren(); const r = mk('i'); r.style.setProperty('--sc', a.empty ? 'transparent' : col); d.append(r, mk('b', '', a.empty ? 'Vide' : (a.type || '—')), mk('span', '', (i + 1) + (a.remain >= 0 && !a.empty ? ` · ${a.remain} %` : '')));
+    d.title = e ? e.state : '';
+  });
+  $('#mp-pause').hidden = !['running', 'printing', 'prepare'].includes(s);
+  $('#mp-reprise').hidden = !['pause', 'paused'].includes(s);
+  $('#mp-arret').hidden = !actif;
+  $('#mp-lampe').classList.toggle('on', lumOn(I.lampe));
+  $('#mp-cam-b').classList.toggle('on', HA.cam);
 }
+function cameraTic() {
+  clearTimeout(HA.camT);
+  const box = $('#mp-cam'), on = HA.cam && surMaison && HA.ok && !document.hidden;
+  box.hidden = !HA.cam;
+  if (!on) return;
+  const e = haS(MAISON.impr.camera);
+  if (!e || !e.attributes.entity_picture || e.state === 'unavailable') { box.replaceChildren(document.createTextNode('Caméra indisponible')); return; }
+  let img = $('#mp-cam-img'); if (!img) { img = mk('img'); img.id = 'mp-cam-img'; img.alt = 'Caméra de l’imprimante'; box.replaceChildren(img); }
+  const n = new Image();
+  n.onload = () => { img.src = n.src; HA.camT = setTimeout(cameraTic, 2500); };
+  n.onerror = () => { HA.camT = setTimeout(cameraTic, 6000); };
+  n.src = haUrl() + e.attributes.entity_picture + '&_=' + Date.now();
+}
+
+/* Echo */
+function minuteurRendre() {
+  const v = haV(MAISON.minuteur), el = $('#m-minuteur'); const t = v ? new Date(v) : null;
+  if (t && !isNaN(t) && t > Date.now()) { const m = Math.ceil((t - Date.now()) / 60000); el.textContent = `⏲️ Minuteur : sonne à ${heureHA(t)} (dans ${m} min)`; }
+  else el.textContent = '⏲️ Aucun minuteur';
+}
+
+/* Rendu de l'écran + tuile */
+function maisonPlanifier() { if (!HA.raf) HA.raf = requestAnimationFrame(() => { HA.raf = 0; maisonRendre(); }); }
+function maisonRendre() {
+  maisonTuile(); etatAfficher();
+  if (!surMaison && $('#fiche-lumiere').hidden) return;
+  const box = $('#m-lights');
+  if (!box.children.length) MAISON.lumieres.forEach(([id, nom]) => box.append(lumTuile(id, nom)));
+  $$('#m-lights .m-light').forEach((b) => {
+    if (b.classList.contains('drag')) return;
+    const id = b.dataset.id, e = haS(id), on = lumOn(id), ko = !e || e.state === 'unavailable';
+    b.classList.toggle('allume', on); b.classList.toggle('ko', HA.ok && ko);
+    b.style.setProperty('--c', lumCouleur(id)); b.style.setProperty('--b', lumPct(id) + '%');
+    b.querySelector('small').textContent = !HA.ok || !e ? '—' : ko ? 'Injoignable' : on ? lumPct(id) + ' %' : 'Éteint';
+  });
+  $('#m-spots').textContent = MAISON.spots.some(lumOn) ? '💡 Éteindre les spots' : '💡 Allumer les spots';
+  imprimanteRendre(); minuteurRendre(); lumFicheRendre();
+}
+function maisonTuile() {
+  const v = $('#t-maison-v'), s = $('#t-maison-s'); if (!v) return;
+  if (!haConfig()) { v.textContent = '—'; s.textContent = 'Touche pour connecter ta maison'; return; }
+  if (!HA.ok) { v.textContent = '—'; s.textContent = HA.etat[0]; return; }
+  const n = MAISON.lumieres.filter(([id]) => lumOn(id)).length;
+  v.textContent = n ? `${n} allumée${n > 1 ? 's' : ''}` : 'Tout éteint';
+  const I = MAISON.impr, st = haV(I.etat), t = parseFloat(haV(MAISON.temp));
+  if (IMPR_ACTIF.includes(st)) { const f = haV(I.fin); s.textContent = `🖨️ ${parseFloat(haV(I.prog)) || 0} %` + (f ? ' · fin ' + heureHA(f) : ''); }
+  else if (st === 'finish' && maisonFiniRecent()) s.textContent = '🖨️ Impression terminée 🎉';
+  else s.textContent = isNaN(t) ? 'Lumières de la chambre' : `🌡️ ${n1(Math.round(t * 10) / 10)} °C dans la chambre`;
+}
+
+/* Pousse réagit à la maison */
+const maisonFiniRecent = () => Date.now() - (+store.get('pousse-impr-fin', '0')) < 3 * 3600 * 1000;
+function maisonDodo() {
+  if (typeof HA === 'undefined' || !HA.ok) return false;
+  const t = (id) => { const v = haV(id); const d = v ? Date.parse(v) : NaN; return isNaN(d) ? 0 : d; };
+  const dodo = t('scene.dodo');
+  return dodo > 0 && Date.now() - dodo < 10 * 3600 * 1000 && dodo > t('scene.film') && dodo > t('scene.travail') && !MAISON.lumieres.some(([id]) => lumOn(id));
+}
+function maisonMsg() {
+  if (typeof HA === 'undefined' || !HA.ok) return null;
+  const s = haV(MAISON.impr.etat);
+  if (s === 'finish' && maisonFiniRecent()) return {msg: 'Ton impression 3D est terminée, va voir le plateau ! 🖨️', ex: '🖨️ impression terminée'};
+  if (IMPR_ACTIF.includes(s)) return {msg: null, ex: `🖨️ impression en cours : ${parseFloat(haV(MAISON.impr.prog)) || 0} %`};
+  return null;
+}
+let dodoAvant = false, pousseT = 0;
+function maisonPousse(force) {
+  const d = maisonDodo(); if (d === dodoAvant && !force) return; dodoAvant = d;
+  clearTimeout(pousseT); pousseT = setTimeout(() => { if (!ouverte) rendre(); }, 600);
+}
+
+/* Navigation */
 function versMaison() {
   if (surMaison || ouverte) return; surMaison = true;
   $('#accueil').classList.add('gauche'); $('#tuiles').classList.add('gauche'); $('#fab').classList.add('off');
   $('#maison').classList.add('on'); maisonRendre();
-  if (!HA.ok) haConnecter();
+  if (!HA.ok) { HA.essai = 0; haConnecter(); }
+  clearInterval(HA.tic); HA.tic = setInterval(() => { if (!document.hidden) maisonRendre(); }, 20000);
+  cameraTic();
 }
 function quitterMaison() {
   if (!surMaison) return; surMaison = false;
   $('#maison').classList.remove('on'); $('#accueil').classList.remove('gauche'); $('#tuiles').classList.remove('gauche');
   if (surTuiles) $('#fab').classList.remove('off');
+  clearInterval(HA.tic); clearTimeout(HA.camT);
 }
 (function () {
   let x0 = null, y0 = null;
@@ -1557,7 +1840,7 @@ function quitterMaison() {
     if (x0 === null || ouverte) { x0 = null; return; }
     const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
     if (Math.abs(dx) < 70 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
-    if (e.target.closest && e.target.closest('input,textarea,select')) return;
+    if (e.target.closest && e.target.closest('input,textarea,select,.m-light')) return;
     if (!surMaison && dx < 0 && e.target.closest('#accueil,#tuiles')) { e.stopPropagation(); versMaison(); }
     else if (surMaison && dx > 0) { e.stopPropagation(); quitterMaison(); }
   }, {capture: true});
@@ -1571,10 +1854,37 @@ $('#m-connect').addEventListener('click', () => {
   store.set('pousse-ha-url', u); if (t) store.set('pousse-ha-token', t);
   HA.essai = 0; haConnecter();
 });
-$$('.m-scene').forEach((b) => b.addEventListener('click', () => haAction('scene', 'turn_on', {}, {entity_id: b.dataset.scene}).then(() => toast(b.querySelector('b').textContent + ' ✨'))));
-$('#m-say-go').addEventListener('click', () => { const t = $('#m-say').value.trim(); if (!t) return; haAction('notify', 'send_message', {message: t}, {entity_id: MAISON.echo}).then(() => { $('#m-say').value = ''; toast('Message envoyé à l’Echo 🔊'); }); });
+$$('.m-scene').forEach((b) => b.addEventListener('click', async () => { if (await haAction('scene', 'turn_on', {}, {entity_id: b.dataset.scene})) toast(b.querySelector('b').textContent + ' ✨'); }));
+(function () {
+  const b = $('#m-spots'); let t = null, long = false;
+  b.addEventListener('pointerdown', () => { long = false; t = setTimeout(() => { long = true; vibrer(25); lumFiche(MAISON.spots, 'Les 5 spots'); }, 520); });
+  ['pointerup', 'pointerleave', 'pointercancel'].forEach((ev) => b.addEventListener(ev, () => clearTimeout(t)));
+  b.addEventListener('contextmenu', (e) => e.preventDefault());
+  b.addEventListener('click', () => { if (long) { long = false; return; } haAction('light', MAISON.spots.some(lumOn) ? 'turn_off' : 'turn_on', {}, {entity_id: MAISON.spots}); });
+})();
+$('#m-tout').addEventListener('click', async () => { if (await haAction('light', 'turn_off', {}, {entity_id: MAISON.lumieres.map((l) => l[0])})) toast('Tout est éteint 🌑'); });
+$('#ml-power').addEventListener('click', () => haAction('light', LUM.ids.some(lumOn) ? 'turn_off' : 'turn_on', {}, {entity_id: LUM.ids}));
+$('#ml-bri').addEventListener('input', (e) => { const v = +e.target.value; e.target.style.setProperty('--v', v + '%'); $('#ml-pct').textContent = v + ' %'; });
+$('#ml-bri').addEventListener('change', (e) => { lumRegler(LUM.ids, +e.target.value); e.target.blur(); });
+$('#ml-color').addEventListener('change', (e) => { const h = e.target.value; haAction('light', 'turn_on', {rgb_color: [1, 3, 5].map((i) => parseInt(h.substr(i, 2), 16))}, {entity_id: LUM.ids}); });
+$('#mp-pause').addEventListener('click', async () => { if (await haAction('button', 'press', {}, {entity_id: MAISON.impr.pause})) toast('Impression en pause ⏸'); });
+$('#mp-reprise').addEventListener('click', async () => { if (await haAction('button', 'press', {}, {entity_id: MAISON.impr.reprise})) toast('C’est reparti ▶️'); });
+(function () {
+  const b = $('#mp-arret'); let t = null;
+  b.addEventListener('click', async () => {
+    if (!b.classList.contains('confirm')) { b.classList.add('confirm'); b.textContent = 'Sûr ? Touche encore'; vibrer(30); clearTimeout(t); t = setTimeout(() => { b.classList.remove('confirm'); b.textContent = '⏹ Arrêter'; }, 4000); return; }
+    clearTimeout(t); b.classList.remove('confirm'); b.textContent = '⏹ Arrêter';
+    if (await haAction('button', 'press', {}, {entity_id: MAISON.impr.arret})) toast('Impression arrêtée ⏹');
+  });
+})();
+$('#mp-lampe').addEventListener('click', () => haAction('light', 'toggle', {}, {entity_id: MAISON.impr.lampe}));
+$('#mp-cam-b').addEventListener('click', () => { HA.cam = !HA.cam; $('#mp-cam-b').classList.toggle('on', HA.cam); cameraTic(); });
+$$('[data-alexa]').forEach((b) => b.addEventListener('click', async () => { if (await alexa(b.dataset.alexa)) toast('Demandé à Alexa 🗣️'); }));
+$('#m-say-go').addEventListener('click', async () => { const t = $('#m-say').value.trim(); if (!t) return; if (await haAction('notify', 'send_message', {message: t}, {entity_id: MAISON.echo})) { $('#m-say').value = ''; toast('Message envoyé à l’Echo 🔊'); } });
+$('#m-alexa-go').addEventListener('click', async () => { const t = $('#m-alexa').value.trim().replace(/^alexa[,\s]*/i, ''); if (!t) return; if (await alexa(t)) { $('#m-alexa').value = ''; toast('Demandé à Alexa 🗣️'); } });
+[['#m-say', '#m-say-go'], ['#m-alexa', '#m-alexa-go']].forEach(([i, b]) => $(i).addEventListener('keydown', (e) => { if (e.key === 'Enter') $(b).click(); }));
 document.addEventListener('keydown', (e) => { if (ouverte || e.target.closest('input,textarea')) return; if (e.key === 'ArrowRight' && !surMaison) versMaison(); else if (e.key === 'ArrowLeft' && surMaison) quitterMaison(); });
-document.addEventListener('visibilitychange', () => { if (!document.hidden && surMaison && !HA.ok) { HA.essai = 0; haConnecter(); } });
+document.addEventListener('visibilitychange', () => { if (document.hidden) { clearTimeout(HA.camT); return; } if (!HA.ok && haConfig()) { HA.essai = 0; haConnecter(); } else maisonRendre(); cameraTic(); });
 
 /* ---------- Démarrage ---------- */
 appliquerPerso();
@@ -1583,6 +1893,7 @@ if (!api()) $('#setup').hidden = false; else charger(true);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) { rendre(); charger(true); } });
 setInterval(() => { if (!document.hidden && !ouverte) rendre(); }, 5 * 60 * 1000);
 window.addEventListener('resize', () => { if (ouverte) rendre(); });
+if (haConfig()) haConnecter(); else maisonTuile();
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 
 </script>
