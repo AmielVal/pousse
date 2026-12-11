@@ -116,6 +116,8 @@ h3{margin:8px 0 0;font-size:16px;font-weight:600}
 .x{background:none;border:0;color:var(--muted);font-size:20px;padding:0 4px;cursor:pointer}
 .cb{width:22px;height:22px;flex:0 0 auto;margin:0;accent-color:var(--c)}
 .done .title{text-decoration:line-through;color:var(--muted)}
+.ec-h{font-size:15px;margin:16px 0 2px;font-weight:600}
+.time.urgent{background:color-mix(in srgb,var(--bad) 22%,transparent);color:var(--bad)}
 .form{display:flex;flex-wrap:wrap;gap:8px;align-items:end;border-top:1px dashed var(--line);padding-top:12px}
 .form p{flex-basis:100%;margin:0;font-weight:600}
 .form label{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--muted);flex:1 1 90px;min-width:0}
@@ -508,6 +510,7 @@ html.th-verre .m-btn2{background:rgba(255,255,255,.06)}
     <button class="tile" data-open="mails" style="--c:#8A5CF6"><span class="tile-h">✉️ Mails <span class="pastille" id="t-mails-p"></span></span><span class="tile-v" id="t-mails-v">—</span><span class="tile-s" id="t-mails-s"></span></button>
     <button class="tile" data-open="taches" style="--c:#F07A2E"><span class="tile-h">✅ Tâches</span><span class="tile-v" id="t-taches-v">—</span><span class="tile-s" id="t-taches-s"></span></button>
     <button class="tile" data-open="badges" style="--c:#C9852C"><span class="tile-h">🏆 Badges</span><span class="tile-v" id="t-badges-v">—</span><span class="tile-s" id="t-badges-s"></span></button>
+    <button class="tile" data-open="ecole" style="--c:#D9534F"><span class="tile-h">🎓 École <span class="pastille" id="t-ecole-p"></span></span><span class="tile-v" id="t-ecole-v">—</span><span class="tile-s" id="t-ecole-s"></span></button>
     <button class="tile" data-open="maison" style="--c:#2BA0B8"><span class="tile-h">🏠 Maison</span><span class="tile-v" id="t-maison-v">—</span><span class="tile-s" id="t-maison-s"></span></button>
     <button class="tile w2" data-open="recap" style="--c:#6C63FF"><span class="tile-h">🌙 Récap</span><span class="tile-v" id="t-recap-v" style="font-size:19px;white-space:normal">—</span><span class="tile-s" id="t-recap-s"></span></button>
     <button class="tile w2 bilan-tile" data-open="bilan" id="t-bilan" hidden><span class="tile-h">🎁 Bilan</span><span class="tile-v" id="t-bilan-v" style="font-size:22px;white-space:normal">Ton année</span><span class="tile-s">Pousse te raconte ton année en 7 écrans</span></button>
@@ -677,6 +680,17 @@ html.th-verre .m-btn2{background:rgba(255,255,255,.06)}
   </div>
 </section>
 
+<section class="sheet" id="fiche-ecole" style="--c:#D9534F" aria-label="École">
+  <div class="sh-h"><div class="grab"></div><div class="sh-t"><h2><span class="ico">🎓</span>École</h2><button class="close" aria-label="Fermer">×</button></div></div>
+  <div class="sh-b">
+    <p class="sub">Tes devoirs eCampus et ce que tu as noté dans ton agenda. Coche ce qui est rendu.</p>
+    <h3 class="ec-h">📝 À rendre</h3><ul class="list" id="ecole-rendre"></ul>
+    <label class="sub" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="ecole-voir-faits"> Afficher ce qui est déjà rendu</label>
+    <h3 class="ec-h">📅 Agenda de l’école</h3><ul class="list" id="ecole-agenda"></ul>
+    <p class="sub" style="margin-top:14px"><a href="https://elearning.condorcet.be/my/" target="_blank" rel="noopener" style="color:var(--c)">Ouvrir eCampus ↗</a></p>
+  </div>
+</section>
+
 <section class="sheet" id="fiche-agenda" style="--c:#4F7CFF" aria-label="Agenda">
   <div class="sh-h"><div class="grab"></div><div class="sh-t"><h2><span class="ico">📅</span>Agenda</h2><button class="close" aria-label="Fermer">×</button></div></div>
   <div class="sh-b"><p class="sub">Ton Google Agenda, des 30 prochains jours.</p><ul class="list" id="agenda-list"></ul></div>
@@ -825,7 +839,7 @@ const store = {get: (k, d) => { try { const v = localStorage.getItem(k); return 
 const vibrer = (ms) => { try { if (navigator.vibrate) navigator.vibrate(ms); } catch (e) {} };
 
 /* ---------- Données ---------- */
-let S = {sport: [], sante: [], taches: [], objectifs: [], fin: {lignes: [], jours: []}, recap: [], agenda: [], mails: [], mails_fin: [], maj: null};
+let S = {sport: [], sante: [], taches: [], objectifs: [], fin: {lignes: [], jours: []}, recap: [], agenda: [], ecole: null, mails: [], mails_fin: [], maj: null};
 try { const c = JSON.parse(store.get('pousse-data', 'null')); if (c) S = Object.assign(S, c); } catch (e) {}
 const api = () => store.get('pousse-api', '');
 const save = () => store.set('pousse-data', JSON.stringify(S));
@@ -924,7 +938,7 @@ function persoDepuisFeuille() {
   const r = ligneReglages(); if (!r) { if (perso.t) envoyerPerso(); return; }
   try { const p = JSON.parse(r.montant); if ((p.t || 0) > (perso.t || 0)) { perso = fusionPerso(p); store.set('pousse-perso', JSON.stringify(perso)); appliquerPerso(); } else if ((perso.t || 0) > (p.t || 0)) envoyerPerso(); } catch (e) {}
 }
-const TUILES = [['finances', '💶 Finances'], ['sport', '🏃 Sport'], ['sante', '❤️ Santé'], ['agenda', '📅 Agenda'], ['mails', '✉️ Mails'], ['taches', '✅ Tâches'], ['badges', '🏆 Badges'], ['maison', '🏠 Maison'], ['recap', '🌙 Récap']];
+const TUILES = [['finances', '💶 Finances'], ['sport', '🏃 Sport'], ['sante', '❤️ Santé'], ['agenda', '📅 Agenda'], ['ecole', '🎓 École'], ['mails', '✉️ Mails'], ['taches', '✅ Tâches'], ['badges', '🏆 Badges'], ['maison', '🏠 Maison'], ['recap', '🌙 Récap']];
 const ordreTuiles = () => { const o = (perso.tuiles || []).filter((id) => TUILES.some((t) => t[0] === id)); TUILES.forEach((t) => { if (!o.includes(t[0])) o.push(t[0]); }); return o; };
 const DECORS = [['jardin', 'Jardin', '🌳'], ['plage', 'Plage', '🏖️'], ['montagne', 'Montagne', '🏔️'], ['ville', 'Ville', '🌃'], ['espace', 'Espace', '🚀']];
 const POLICES = [['elegante', 'Élégante', "'New York','Iowan Old Style',Georgia,serif"], ['ronde', 'Ronde', "ui-rounded,'SF Pro Rounded','Arial Rounded MT Bold',system-ui,sans-serif"], ['moderne', 'Moderne', "'Avenir Next',Futura,'Helvetica Neue',sans-serif"], ['manuscrite', 'Manuscrite', "'Bradley Hand',Noteworthy,'Segoe Print',cursive"], ['machine', 'Machine à écrire', "'American Typewriter','Courier New',monospace"]];
@@ -1289,6 +1303,50 @@ function mailItems(rows, max) {
   return rows.slice(0, max).map((r) => { const li = mk('li', 'item'); li.append(mk('span', 'dot' + (r.non_lu === true || r.non_lu === 'true' ? '' : ' read'))); const m = mk('div', 'main'); m.append(lnk(r.sujet, r.lien, 'title'), mk('span', 'meta', r.expediteur + ' · ' + quand(r.date))); li.append(m); if (r.a_traiter === true || r.a_traiter === 'true') li.append(mk('span', 'tag', 'À traiter')); return li; });
 }
 
+
+/* ---------- École ---------- */
+const ECOLE_FAITS = () => { try { return JSON.parse(store.get('pousse-ecole-fait', '[]')); } catch (e) { return []; } };
+const ecoleFait = (id) => ECOLE_FAITS().includes(id);
+function ecoleMarquer(id, oui) { const f = ECOLE_FAITS().filter((x) => x !== id); if (oui) f.push(id); store.set('pousse-ecole-fait', JSON.stringify(f.slice(-300))); }
+function ecoleQuand(d, now) {
+  const j = Math.round((new Date(key(d) + 'T00:00:00') - new Date(key(now) + 'T00:00:00')) / 864e5);
+  const jour = j === 0 ? 'Aujourd’hui' : j === 1 ? 'Demain' : d.toLocaleDateString('fr-BE', {weekday: 'short', day: 'numeric', month: 'short'});
+  const h = d.getHours() || d.getMinutes() ? ' ' + d.toLocaleTimeString('fr-BE', {hour: '2-digit', minute: '2-digit'}) : '';
+  return {j, txt: jour + h};
+}
+function ecoleDate(e) { const s = String(e.date || ''); return /^\d{4}-\d{2}-\d{2}$/.test(s) ? new Date(s + 'T00:00:00') : new Date(s); }
+function rendreEcole(now) {
+  const E = Array.isArray(S.ecole) ? S.ecole : null;
+  const tv = $('#t-ecole-v'), ts = $('#t-ecole-s'), tp = $('#t-ecole-p');
+  if (!E) {
+    tv.textContent = '—'; ts.textContent = 'Script Pousse à mettre à jour'; tp.textContent = '';
+    liste($('#ecole-rendre'), [], 'Le script Pousse doit être mis à jour pour lire eCampus. Demande à Claude.'); liste($('#ecole-agenda'), [], '—'); return;
+  }
+  const voir = $('#ecole-voir-faits').checked, lim = now.getTime() - 7 * 864e5;
+  const aRendre = E.filter((e) => e.type === 'rendu').map((e) => Object.assign({d: ecoleDate(e), fait: ecoleFait(e.id)}, e)).filter((e) => !isNaN(e.d) && e.d.getTime() >= lim && (voir || !e.fait));
+  aRendre.sort((a, b) => (a.fait !== b.fait ? (a.fait ? 1 : -1) : a.d - b.d));
+  const restants = aRendre.filter((e) => !e.fait && e.d >= new Date(key(now) + 'T00:00:00'));
+  const proche = restants.filter((e) => ecoleQuand(e.d, now).j <= 7).length;
+  tp.textContent = proche ? proche : '';
+  if (restants.length) { const q = ecoleQuand(restants[0].d, now); tv.textContent = q.txt.replace(/ \d{2}:\d{2}$/, ''); ts.textContent = restants[0].titre + (restants.length > 1 ? ' · +' + (restants.length - 1) : ''); }
+  else { tv.textContent = '🎉'; ts.textContent = 'Rien à rendre'; }
+  liste($('#ecole-rendre'), aRendre.map((e) => {
+    const q = ecoleQuand(e.d, now); const li = mk('li', 'item' + (e.fait ? ' done' : ''));
+    const cb = mk('input', 'cb'); cb.type = 'checkbox'; cb.checked = e.fait; cb.setAttribute('aria-label', 'Rendu');
+    cb.onchange = () => { ecoleMarquer(e.id, cb.checked); if (cb.checked) bravo('Rendu ! 🎓'); rendre(); };
+    const m = mk('div', 'main'); m.append(mk('span', 'title', e.titre));
+    const me = mk('span', 'meta', [q.txt, e.cours].filter(Boolean).join(' · '));
+    if (!e.fait && q.j < 0) { me.classList.add('bad'); me.textContent = 'En retard · ' + me.textContent; }
+    m.append(me);
+    const t = mk('span', 'time' + (!e.fait && q.j >= 0 && q.j <= 2 ? ' urgent' : ''), q.j < 0 ? '!' : q.j === 0 ? 'Auj.' : 'J-' + q.j);
+    li.append(cb, m, t); return li;
+  }), voir ? 'Aucun devoir.' : 'Rien à rendre pour l’instant 🎉');
+  const ag = E.filter((e) => e.type !== 'rendu').map((e) => Object.assign({d: ecoleDate(e)}, e)).filter((e) => !isNaN(e.d) && key(e.d) >= key(now)).sort((a, b) => a.d - b.d).slice(0, 30);
+  const al = $('#ecole-agenda'); al.replaceChildren(); let last = null;
+  if (!ag.length) al.append(mk('li', 'empty', 'Rien de prévu.'));
+  ag.forEach((e) => { const q = ecoleQuand(e.d, now); const k = key(e.d); if (k !== last) { last = k; al.append(mk('li', 'day', q.j === 0 ? 'Aujourd’hui' : q.j === 1 ? 'Demain' : e.d.toLocaleDateString('fr-BE', {weekday: 'long', day: 'numeric', month: 'long'}))); } const li = mk('li', 'item'); const h = e.d.getHours() || e.d.getMinutes(); li.append(mk('span', 'time', h ? e.d.toLocaleTimeString('fr-BE', {hour: '2-digit', minute: '2-digit'}) : 'Journée')); const m = mk('div', 'main'); m.append(mk('span', 'title', e.titre)); if (e.cours) m.append(mk('span', 'meta', e.cours)); li.append(m); al.append(li); });
+}
+
 function rendre() {
   const now = new Date();
   const C = calc(now);
@@ -1384,6 +1442,7 @@ function rendre() {
   // Santé
   $('#k-poids').textContent = C.poids !== null ? n1(C.poids) : '—'; $('#k-sommeil').textContent = C.sommeil !== null ? n1(C.sommeil) : '—';
   if (!$('#fiche-sante').hidden) lineChart($('#sante-chart'), $('#sante-cap'), C.sante.filter((r) => r.poids > 0 && r.date).map((r) => ({d: new Date(r.date + 'T00:00:00'), v: r.poids})).sort((a, b) => a.d - b.d));
+  try { rendreEcole(now); } catch (e) {}
   // Agenda
   const al = $('#agenda-list'); al.replaceChildren(); let last = null; const tm2 = new Date(); tm2.setDate(tm2.getDate() + 1);
   if (!S.agenda.length) al.append(mk('li', 'empty', 'Rien de prévu dans les 30 prochains jours.'));
@@ -1497,6 +1556,7 @@ $('#scrim').addEventListener('click', () => fermer());
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { if (BL) fermerBilan(); else fermer(); } if (BL && e.key === 'ArrowRight') montrer(BL.i + 1); if (BL && e.key === 'ArrowLeft') montrer(BL.i - 1); });
 $$('.sheet').forEach((sh) => { const h = sh.querySelector('.sh-h'); let sy = null, dy = 0; h.addEventListener('touchstart', (e) => { sy = e.touches[0].clientY; dy = 0; sh.style.transition = 'none'; }, {passive: true}); h.addEventListener('touchmove', (e) => { if (sy === null) return; dy = Math.max(0, e.touches[0].clientY - sy); sh.style.transform = `translateY(${dy}px)`; }, {passive: true}); h.addEventListener('touchend', () => { sy = null; sh.style.transition = ''; if (dy > 100) fermer(); else sh.style.transform = ''; }); });
 $('#show-done').addEventListener('change', rendre);
+$('#ecole-voir-faits').addEventListener('change', rendre);
 
 /* ---------- Formulaires & saisie rapide ---------- */
 let tt; function toast(m) { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 2600); }
