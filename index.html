@@ -687,6 +687,7 @@ html.th-verre .m-btn2{background:rgba(255,255,255,.06)}
     <h3 class="ec-h">📝 À rendre</h3><ul class="list" id="ecole-rendre"></ul>
     <label class="sub" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="ecole-voir-faits"> Afficher ce qui est déjà rendu</label>
     <h3 class="ec-h">📅 Agenda de l’école</h3><ul class="list" id="ecole-agenda"></ul>
+    <h3 class="ec-h">✉️ Mails de l’école</h3><ul class="list" id="ecole-mails"></ul>
     <p class="sub" style="margin-top:14px"><a href="https://elearning.condorcet.be/my/" target="_blank" rel="noopener" style="color:var(--c)">Ouvrir eCampus ↗</a></p>
   </div>
 </section>
@@ -1344,6 +1345,7 @@ function rendreEcole(now) {
   const ag = E.filter((e) => e.type !== 'rendu').map((e) => Object.assign({d: ecoleDate(e)}, e)).filter((e) => !isNaN(e.d) && key(e.d) >= key(now)).sort((a, b) => a.d - b.d).slice(0, 30);
   const al = $('#ecole-agenda'); al.replaceChildren(); let last = null;
   if (!ag.length) al.append(mk('li', 'empty', 'Rien de prévu.'));
+  if (Array.isArray(S.mails_ecole)) liste($('#ecole-mails'), mailItems(S.mails_ecole, 10), 'Aucun mail de l’école ces 30 derniers jours.'); else liste($('#ecole-mails'), [], 'Bientôt : tes mails @condorcet.be apparaîtront ici.');
   ag.forEach((e) => { const q = ecoleQuand(e.d, now); const k = key(e.d); if (k !== last) { last = k; al.append(mk('li', 'day', q.j === 0 ? 'Aujourd’hui' : q.j === 1 ? 'Demain' : e.d.toLocaleDateString('fr-BE', {weekday: 'long', day: 'numeric', month: 'long'}))); } const li = mk('li', 'item'); const h = e.d.getHours() || e.d.getMinutes(); li.append(mk('span', 'time', h ? e.d.toLocaleTimeString('fr-BE', {hour: '2-digit', minute: '2-digit'}) : 'Journée')); const m = mk('div', 'main'); m.append(mk('span', 'title', e.titre)); if (e.cours) m.append(mk('span', 'meta', e.cours)); li.append(m); al.append(li); });
 }
 
