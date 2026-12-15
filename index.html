@@ -117,6 +117,34 @@ h3{margin:8px 0 0;font-size:16px;font-weight:600}
 .cb{width:22px;height:22px;flex:0 0 auto;margin:0;accent-color:var(--c)}
 .done .title{text-decoration:line-through;color:var(--muted)}
 .ec-h{font-size:15px;margin:16px 0 2px;font-weight:600}
+.ex-hero{margin:12px 0 4px;padding:16px;border-radius:20px;color:#fff;background:linear-gradient(135deg,#D9534F,#B23A7A 60%,#6A4BC4);box-shadow:0 10px 24px rgba(178,58,122,.25);position:relative;overflow:hidden}
+.ex-hero::after{content:'🎓';position:absolute;right:-6px;bottom:-14px;font-size:84px;opacity:.16;transform:rotate(-12deg)}
+.ex-hero small{display:block;font-size:12px;opacity:.85;text-transform:uppercase;letter-spacing:.07em;font-weight:600}
+.ex-big{font-family:var(--serif);font-size:30px;line-height:1.1;margin:4px 0 2px;font-weight:700}
+.ex-next{font-size:14px;opacity:.95}
+.ex-bar{height:7px;border-radius:999px;background:rgba(255,255,255,.28);margin-top:12px;overflow:hidden}
+.ex-bar i{display:block;height:100%;border-radius:999px;background:#fff}
+.ex-prog{font-size:12px;opacity:.9;margin-top:5px}
+.ex-cal{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:12px 0 4px}
+.ex-cal .wd{font-size:11px;color:var(--muted);text-align:center;text-transform:uppercase;letter-spacing:.05em}
+.ex-d{aspect-ratio:1/1;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:14px;font-weight:600;background:var(--panel);box-shadow:inset 0 0 0 1px var(--line);color:var(--muted);position:relative}
+.ex-d em{font-style:normal;font-size:10px;font-weight:700;margin-top:1px}
+.ex-d.on{color:#fff;background:var(--m);box-shadow:0 4px 10px color-mix(in srgb,var(--m) 40%,transparent)}
+.ex-d.passe{opacity:.45}
+.ex-d.auj{outline:2px solid var(--fg);outline-offset:1px}
+.ex-leg{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin:6px 0 2px}
+.ex-leg span{display:flex;align-items:center;gap:5px}.ex-leg i{width:10px;height:10px;border-radius:3px;background:var(--m)}
+.ex-list{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.ex-c{display:flex;gap:12px;align-items:center;padding:10px;border-radius:16px;background:var(--panel);box-shadow:inset 0 0 0 1px var(--line)}
+.ex-c.passe{opacity:.5}.ex-c.passe .ex-t{text-decoration:line-through}
+.ex-c.proche{box-shadow:inset 0 0 0 2px var(--m)}
+.ex-date{flex:0 0 52px;height:56px;border-radius:12px;background:var(--m);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.ex-date b{font-size:22px}.ex-date small{font-size:10px;text-transform:uppercase;letter-spacing:.06em;margin-top:3px;opacity:.9}
+.ex-info{flex:1;min-width:0}
+.ex-t{display:block;font-weight:600;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ex-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.ex-tags span{font-size:12px;padding:2px 8px;border-radius:999px;background:color-mix(in srgb,var(--m) 14%,transparent);color:var(--fg)}
+.ex-j{font-size:12px;font-weight:700;color:var(--m);white-space:nowrap}
 .time.urgent{background:color-mix(in srgb,var(--bad) 22%,transparent);color:var(--bad)}
 .form{display:flex;flex-wrap:wrap;gap:8px;align-items:end;border-top:1px dashed var(--line);padding-top:12px}
 .form p{flex-basis:100%;margin:0;font-weight:600}
@@ -684,6 +712,7 @@ html.th-verre .m-btn2{background:rgba(255,255,255,.06)}
   <div class="sh-h"><div class="grab"></div><div class="sh-t"><h2><span class="ico">🎓</span>École</h2><button class="close" aria-label="Fermer">×</button></div></div>
   <div class="sh-b">
     <p class="sub">Tes devoirs eCampus et ce que tu as noté dans ton agenda. Coche ce qui est rendu.</p>
+    <div id="examens"></div>
     <h3 class="ec-h">📝 À rendre</h3><ul class="list" id="ecole-rendre"></ul>
     <label class="sub" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="ecole-voir-faits"> Afficher ce qui est déjà rendu</label>
     <h3 class="ec-h">📅 Agenda de l’école</h3><ul class="list" id="ecole-agenda"></ul>
@@ -1306,6 +1335,76 @@ function mailItems(rows, max) {
 
 
 /* ---------- École ---------- */
+/* Session d'examens de janvier 2027 (Bloc 2, développement d'applications).
+   « ligne » = numéro de la ligne dans l'horaire officiel ; « cours » = nom du cours. */
+const EXAMENS = [
+  {ligne: 7, date: '2027-01-04', h: '13:30', local: 'H1.6', mode: 'E', cours: ''},
+  {ligne: 10, date: '2027-01-05', h: '13:30', local: 'F9', mode: 'P', cours: ''},
+  {ligne: 9, date: '2027-01-07', h: '13:30', local: 'H1.6', mode: 'E', cours: ''},
+  {ligne: 1, date: '2027-01-08', h: '13:30', local: 'F4', mode: 'E', cours: ''},
+  {ligne: 6, date: '2027-01-11', h: '13:30', local: 'H1.6', mode: 'E', cours: ''},
+  {ligne: 2, date: '2027-01-12', h: '13:30', local: 'F5-F6', mode: 'E', cours: ''},
+  {ligne: 11, date: '2027-01-13', h: '13:30', local: 'B13', mode: 'E', cours: ''},
+  {ligne: 8, date: '2027-01-14', h: '08:20', local: 'F6', mode: 'O', cours: ''},
+  {ligne: 4, date: '2027-01-18', h: '13:30', local: 'F9', mode: 'E', cours: ''},
+  {ligne: 3, date: '2027-01-19', h: '13:30', local: 'F5-F6', mode: 'E', cours: ''},
+  {ligne: 5, date: '2027-01-21', h: '13:30', local: 'F8-F9', mode: 'E', cours: ''}
+];
+const EX_MODE = {E: ['Écrit', '#4F7CFF', '✍️'], O: ['Oral', '#F08A24', '🗣️'], P: ['Pratique', '#1E9E5A', '💻']};
+function rendreExamens(now) {
+  const box = $('#examens'); if (!box) return;
+  const L = EXAMENS.map((e, i) => Object.assign({d: new Date(e.date + 'T' + e.h + ':00'), n: i + 1}, e));
+  const fin = new Date(L[L.length - 1].d.getTime() + 4 * 36e5);
+  if (now > new Date(fin.getTime() + 3 * 864e5)) { box.replaceChildren(); return; }
+  const jours = (d) => Math.round((new Date(key(d) + 'T00:00:00') - new Date(key(now) + 'T00:00:00')) / 864e5);
+  const nom = (e) => e.cours || 'Examen ' + e.n;
+  const passe = (e) => now.getTime() > e.d.getTime() + 3 * 36e5;
+  const faits = L.filter(passe).length, prochain = L.find((e) => !passe(e));
+  box.replaceChildren();
+  const hero = mk('div', 'ex-hero');
+  if (prochain) {
+    const j = jours(prochain.d);
+    hero.append(mk('small', '', j > 0 && faits === 0 ? 'Session d’examens · janvier' : 'Prochain examen'));
+    hero.append(mk('div', 'ex-big', j <= 0 ? 'Aujourd’hui ' + prochain.h.replace(':', 'h').replace(/^0/, '') : j === 1 ? 'Demain !' : 'J − ' + j));
+    hero.append(mk('div', 'ex-next', nom(prochain) + ' · ' + prochain.d.toLocaleDateString('fr-BE', {weekday: 'long', day: 'numeric', month: 'long'}) + ' · ' + prochain.local));
+  } else {
+    hero.append(mk('small', '', 'Session terminée'));
+    hero.append(mk('div', 'ex-big', 'Bravo ! 🎉'));
+    hero.append(mk('div', 'ex-next', 'Tous tes examens sont passés.'));
+  }
+  const bar = mk('div', 'ex-bar'), bi = mk('i'); bi.style.width = Math.round(faits / L.length * 100) + '%'; bar.append(bi); hero.append(bar);
+  hero.append(mk('div', 'ex-prog', faits + ' / ' + L.length + ' examens passés'));
+  box.append(hero);
+  // Calendrier des 3 semaines
+  box.append(mk('h3', 'ec-h', '🗓️ Ta session en un coup d’œil'));
+  const cal = mk('div', 'ex-cal');
+  ['Lu', 'Ma', 'Me', 'Je', 'Ve'].forEach((w) => cal.append(mk('div', 'wd', w)));
+  const parJour = {}; L.forEach((e) => { parJour[e.date] = e; });
+  const d0 = new Date('2027-01-04T00:00:00');
+  for (let k = 0; k < 21; k++) {
+    const d = new Date(d0.getTime() + k * 864e5); if (d.getDay() === 0 || d.getDay() === 6) continue;
+    const e = parJour[key(d)], c = mk('div', 'ex-d' + (e ? ' on' : '') + (e && passe(e) ? ' passe' : '') + (key(d) === key(now) ? ' auj' : ''), String(d.getDate()));
+    if (e) { c.style.setProperty('--m', EX_MODE[e.mode][1]); c.append(mk('em', '', e && passe(e) ? '✓' : e.h.replace(':', 'h').replace(/^0/, ''))); }
+    cal.append(c);
+  }
+  box.append(cal);
+  const leg = mk('div', 'ex-leg');
+  Object.values(EX_MODE).forEach(([t, c, ic]) => { const s = mk('span'); const i = mk('i'); i.style.setProperty('--m', c); s.append(i, document.createTextNode(ic + ' ' + t)); leg.append(s); });
+  box.append(leg);
+  // Liste détaillée
+  box.append(mk('h3', 'ec-h', '📚 Tes examens'));
+  const ul = mk('ul', 'ex-list');
+  L.forEach((e) => {
+    const j = jours(e.d), [mt, mc, mi] = EX_MODE[e.mode];
+    const li = mk('li', 'ex-c' + (passe(e) ? ' passe' : '') + (e === prochain ? ' proche' : '')); li.style.setProperty('--m', mc);
+    const dt = mk('div', 'ex-date'); dt.append(mk('b', '', String(e.d.getDate())), mk('small', '', e.d.toLocaleDateString('fr-BE', {weekday: 'short'}).replace('.', '')));
+    const inf = mk('div', 'ex-info'); inf.append(mk('span', 'ex-t', nom(e)));
+    const tg = mk('div', 'ex-tags'); tg.append(mk('span', '', mi + ' ' + mt), mk('span', '', '🕐 ' + e.h.replace(':', 'h').replace(/^0/, '')), mk('span', '', '📍 ' + e.local)); inf.append(tg);
+    li.append(dt, inf, mk('span', 'ex-j', passe(e) ? '✓' : j <= 0 ? 'Auj.' : j === 1 ? 'Demain' : 'J−' + j));
+    ul.append(li);
+  });
+  box.append(ul);
+}
 const ECOLE_FAITS = () => { try { return JSON.parse(store.get('pousse-ecole-fait', '[]')); } catch (e) { return []; } };
 const ecoleFait = (id) => ECOLE_FAITS().includes(id);
 function ecoleMarquer(id, oui) { const f = ECOLE_FAITS().filter((x) => x !== id); if (oui) f.push(id); store.set('pousse-ecole-fait', JSON.stringify(f.slice(-300))); }
@@ -1445,6 +1544,7 @@ function rendre() {
   $('#k-poids').textContent = C.poids !== null ? n1(C.poids) : '—'; $('#k-sommeil').textContent = C.sommeil !== null ? n1(C.sommeil) : '—';
   if (!$('#fiche-sante').hidden) lineChart($('#sante-chart'), $('#sante-cap'), C.sante.filter((r) => r.poids > 0 && r.date).map((r) => ({d: new Date(r.date + 'T00:00:00'), v: r.poids})).sort((a, b) => a.d - b.d));
   try { rendreEcole(now); } catch (e) {}
+  try { rendreExamens(now); } catch (e) {}
   // Agenda
   const al = $('#agenda-list'); al.replaceChildren(); let last = null; const tm2 = new Date(); tm2.setDate(tm2.getDate() + 1);
   if (!S.agenda.length) al.append(mk('li', 'empty', 'Rien de prévu dans les 30 prochains jours.'));
