@@ -1338,17 +1338,17 @@ function mailItems(rows, max) {
 /* Session d'examens de janvier 2027 (Bloc 2, développement d'applications).
    « ligne » = numéro de la ligne dans l'horaire officiel ; « cours » = nom du cours. */
 const EXAMENS = [
-  {ligne: 7, date: '2027-01-04', h: '13:30', local: 'H1.6', mode: 'E', cours: ''},
-  {ligne: 10, date: '2027-01-05', h: '13:30', local: 'F9', mode: 'P', cours: ''},
-  {ligne: 9, date: '2027-01-07', h: '13:30', local: 'H1.6', mode: 'E', cours: ''},
-  {ligne: 1, date: '2027-01-08', h: '13:30', local: 'F4', mode: 'E', cours: ''},
-  {ligne: 6, date: '2027-01-11', h: '13:30', local: 'H1.6', mode: 'E', cours: ''},
-  {ligne: 2, date: '2027-01-12', h: '13:30', local: 'F5-F6', mode: 'E', cours: ''},
-  {ligne: 11, date: '2027-01-13', h: '13:30', local: 'B13', mode: 'E', cours: ''},
-  {ligne: 8, date: '2027-01-14', h: '08:20', local: 'F6', mode: 'O', cours: ''},
-  {ligne: 4, date: '2027-01-18', h: '13:30', local: 'F9', mode: 'E', cours: ''},
-  {ligne: 3, date: '2027-01-19', h: '13:30', local: 'F5-F6', mode: 'E', cours: ''},
-  {ligne: 5, date: '2027-01-21', h: '13:30', local: 'F8-F9', mode: 'E', cours: ''}
+  {ligne: 7, date: '2027-01-04', h: '13:30', local: 'H1.6', mode: 'E', cours: 'Gestion II', prof: 'Godart V.', duree: ''},
+  {ligne: 10, date: '2027-01-05', h: '13:30', local: 'F9', mode: 'P', cours: 'Systèmes informatiques III', prof: 'Berradja A.', duree: ''},
+  {ligne: 9, date: '2027-01-07', h: '13:30', local: 'H1.6', mode: 'E', cours: 'Statistiques appliquées', prof: 'Djennas S.', duree: ''},
+  {ligne: 1, date: '2027-01-08', h: '13:30', local: 'F4', mode: 'E', cours: 'Analyse I', prof: 'Berradja A.', duree: ''},
+  {ligne: 6, date: '2027-01-11', h: '13:30', local: 'H1.6', mode: 'E', cours: 'English III', prof: 'Galante C.', duree: ''},
+  {ligne: 2, date: '2027-01-12', h: '13:30', local: 'F5-F6', mode: 'E', cours: 'Programmation objet I', prof: 'Legrand N.', duree: '4h'},
+  {ligne: 11, date: '2027-01-13', h: '13:30', local: 'B13', mode: 'E', cours: 'Droit', prof: 'Derumier ML. / Vigneron V.', duree: ''},
+  {ligne: 8, date: '2027-01-14', h: '08:20', local: 'F6', mode: 'O', cours: 'Technologies Internet I', prof: 'De Luca S.', duree: '4h'},
+  {ligne: 4, date: '2027-01-18', h: '13:30', local: 'F9', mode: 'E', cours: 'SGBD III', prof: 'Legrand N.', duree: '3h'},
+  {ligne: 3, date: '2027-01-19', h: '13:30', local: 'F5-F6', mode: 'E', cours: 'Applications informatiques II', prof: 'De Luca S. / Legrand N.', duree: '3h'},
+  {ligne: 5, date: '2027-01-21', h: '13:30', local: 'F8-F9', mode: 'E', cours: 'Réseaux I', prof: 'Tagne Z.', duree: '3h'}
 ];
 const EX_MODE = {E: ['Écrit', '#4F7CFF', '✍️'], O: ['Oral', '#F08A24', '🗣️'], P: ['Pratique', '#1E9E5A', '💻']};
 function rendreExamens(now) {
@@ -1399,7 +1399,8 @@ function rendreExamens(now) {
     const li = mk('li', 'ex-c' + (passe(e) ? ' passe' : '') + (e === prochain ? ' proche' : '')); li.style.setProperty('--m', mc);
     const dt = mk('div', 'ex-date'); dt.append(mk('b', '', String(e.d.getDate())), mk('small', '', e.d.toLocaleDateString('fr-BE', {weekday: 'short'}).replace('.', '')));
     const inf = mk('div', 'ex-info'); inf.append(mk('span', 'ex-t', nom(e)));
-    const tg = mk('div', 'ex-tags'); tg.append(mk('span', '', mi + ' ' + mt), mk('span', '', '🕐 ' + e.h.replace(':', 'h').replace(/^0/, '')), mk('span', '', '📍 ' + e.local)); inf.append(tg);
+    if (e.prof) inf.append(mk('span', 'meta', '👤 ' + e.prof));
+    const tg = mk('div', 'ex-tags'); tg.append(mk('span', '', mi + ' ' + mt), mk('span', '', '🕐 ' + e.h.replace(':', 'h').replace(/^0/, '') + (e.duree ? ' · ' + e.duree : '')), mk('span', '', '📍 ' + e.local)); inf.append(tg);
     li.append(dt, inf, mk('span', 'ex-j', passe(e) ? '✓' : j <= 0 ? 'Auj.' : j === 1 ? 'Demain' : 'J−' + j));
     ul.append(li);
   });
