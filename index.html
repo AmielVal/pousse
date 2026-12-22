@@ -13,6 +13,7 @@
 <link rel="manifest" href="manifest.webmanifest" id="lien-manifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png" id="lien-icone">
 <script>(function(){var m=location.search.match(/[?&]icone=(\w+)/),i=m?m[1]:null;try{if(i)localStorage.setItem('pousse-icone',i);else i=localStorage.getItem('pousse-icone')}catch(e){}if(i&&i!=='classique'){document.getElementById('lien-icone').href='icones/'+i+'.png';document.getElementById('lien-manifest').href='icones/'+i+'.webmanifest'}})();</script>
+<script>(function(){try{var L=localStorage,t=L.getItem('pousse-theme');if(!L.getItem('pousse-v3')){L.setItem('pousse-v3','1');if(t)L.setItem('pousse-theme-avant',t);L.setItem('pousse-theme',t='cockpit')}if(t==='cockpit')document.documentElement.classList.add('th-verre','ck')}catch(e){}})();</script>
 <link rel="icon" type="image/png" href="icon-192.png">
 <style>
 :root{--fg:#1B1F24;--muted:#6B7280;--bg:#F4F2EE;--panel:#FFFFFF;--line:rgba(0,0,0,.08);--ok:#1E9E5A;--bad:#D23B4E;--grid:rgba(0,0,0,.07);--mood:#7CC6A4;--serif:'New York','Iowan Old Style',Georgia,serif;--sans:-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',system-ui,sans-serif;--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px)}
@@ -511,6 +512,7 @@ html.th-verre .m-btn2{background:rgba(255,255,255,.06)}
 .m-dot.ok{background:var(--ok)}.m-dot.ko{background:var(--bad)}
 @media (prefers-reduced-motion:reduce){.m-scene .m-sc-deco,.m-scene .m-sc-deco i,.mp-slot.actif svg,.m-plan.edit .m-pt,.m-plan.edit .m-neon{animation:none}}
 </style>
+<link rel="stylesheet" href="cockpit.css">
 </head>
 <body>
 <section class="screen" id="accueil" role="button" tabindex="0" aria-label="Touche ou glisse vers le haut pour ouvrir ton tableau de bord">
@@ -566,7 +568,7 @@ html.th-verre .m-btn2{background:rgba(255,255,255,.06)}
     <button class="m-scene sc-travail" data-scene="scene.travail"><span class="m-sc-deco"></span><i class="m-sc-ic" data-ic="laptop"></i><span class="m-pill">En cours</span><b>Travail</b><small>Bureau à fond</small></button>
     <button class="m-scene sc-dodo" data-scene="scene.dodo"><span class="m-sc-deco" id="m-etoiles"></span><i class="m-sc-ic" data-ic="moon"></i><span class="m-pill">En cours</span><b>Dodo</b><small>Tout s’éteint</small></button>
   </div>
-  <h3 class="m-h">Ma chambre</h3>
+  <h3 class="m-h m-hc">Ma chambre</h3>
   <div class="m-3d" id="m-3d">
     <button class="m-place m-eteint" id="m-tout"><i data-ic="power"></i><span>Tout éteindre</span></button>
     <button class="m-place" id="m-recentrer" aria-label="Recentrer la vue"><i data-ic="recentrer"></i></button>
@@ -595,7 +597,7 @@ html.th-verre .m-btn2{background:rgba(255,255,255,.06)}
     <p class="ml-lbl">Couleurs</p>
     <div class="ml-sw" id="ml-couleurs"></div>
   </div>
-  <p class="m-muted" style="text-align:center;margin-top:22px">Glisse vers la droite pour revenir</p>
+  <p class="m-muted m-fin" style="text-align:center;margin-top:22px">Glisse vers la droite pour revenir</p>
  </div>
 </section>
 <div id="scrim"></div>
@@ -665,7 +667,7 @@ html.th-verre .m-btn2{background:rgba(255,255,255,.06)}
     <ul class="reasons" id="raisons"></ul>
     <p class="sub" id="extras"></p>
     <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center"><button class="chip" data-open="journal">📖 Journal de Pousse</button><button class="chip" data-open="garderobe">🎨 Personnaliser</button><button class="chip" data-open="bilan">🎁 Bilan de l’année</button></div>
-    <button class="chip" data-accueil>↩ Revenir à l’écran Pousse</button>
+    <button class="chip pas-ck" data-accueil>↩ Revenir à l’écran Pousse</button>
   </div></div>
 </section>
 
@@ -753,6 +755,7 @@ html.th-verre .m-btn2{background:rgba(255,255,255,.06)}
 <section class="sheet" id="fiche-ajout" style="--c:#2FA66B" aria-label="Noter rapidement">
   <div class="sh-h"><div class="grab"></div><div class="sh-t"><h2><span class="ico">➕</span>Noter rapidement</h2><button class="close" aria-label="Fermer">×</button></div></div>
   <div class="sh-b">
+    <form class="ck-seul" id="f-malin" autocomplete="off"><div class="ck-malin"><input class="in" aria-label="Écris ce que tu veux noter" placeholder="Écris ce que tu veux noter" enterkeyhint="done" maxlength="200"><div class="lu"><span></span><button class="ck-b">Noter</button></div></div></form>
     <p class="sub">En un geste :</p>
     <div class="quick" id="quick">
       <button data-q="sport30" style="--qc:#2FA66B">🏃 30 min de sport</button>
@@ -766,6 +769,19 @@ html.th-verre .m-btn2{background:rgba(255,255,255,.06)}
     <form class="form" id="f-sport-q"><p>🏃 Une séance</p><label>Date<input class="in" type="date" name="date" required data-today></label><label>Activité<select class="in" name="activite"><option>Course</option><option>Muscu</option><option>Vélo</option><option>Natation</option><option>Marche</option><option>Foot</option><option>Autre</option></select></label><label>Durée (min)<input class="in" type="number" name="duree" min="1" max="600" inputmode="numeric" required></label><button class="btn">OK</button></form>
     <form class="form" id="f-sante-q"><p>❤️ Ma journée</p><label>Date<input class="in" type="date" name="date" required data-today></label><label>Poids (kg)<input class="in" type="number" name="poids" min="20" max="300" step="0.1" inputmode="decimal"></label><label>Sommeil (h)<input class="in" type="number" name="sommeil" min="0" max="24" step="0.25" inputmode="decimal"></label><label>Humeur<select class="in" name="humeur"><option value="">—</option><option value="1">😞 1</option><option value="2">🙁 2</option><option value="3">😐 3</option><option value="4">🙂 4</option><option value="5">😄 5</option></select></label><button class="btn">OK</button></form>
     <form class="form" id="f-tache-q"><p>✅ Une tâche</p><label class="wide">Tâche<input class="in" name="titre" required maxlength="200" placeholder="Ex. : appeler le dentiste"></label><label>Pour le<input class="in" type="date" name="echeance"></label><button class="btn">OK</button></form>
+  </div>
+</section>
+
+<section class="sheet" id="fiche-focus" aria-label="Session de révision">
+  <div class="sh-h"><div class="grab"></div><div class="sh-t"><h2><span class="ico"><i data-ic="timer"></i></span>Réviser</h2><button class="close" aria-label="Fermer">×</button></div></div>
+  <div class="sh-b">
+    <div class="fo-c"><div class="fo-r" id="fo-r"></div></div>
+    <select class="in" id="fo-sujet" aria-label="Cours"></select>
+    <div id="fo-prep">
+      <div class="ck-seg" id="fo-durees"><button type="button" data-m="25">25 min</button><button type="button" data-m="50">50 min</button><button type="button" data-m="90">1 h 30</button></div>
+      <div id="fo-ha" style="margin-top:12px"><label class="fo-o">Ambiance Travail<input type="checkbox" id="fo-amb"></label><label class="fo-o">Minuteur sur l’Echo<input type="checkbox" id="fo-echo"></label></div>
+    </div>
+    <div class="fo-b"><button type="button" class="ck-b" id="fo-go">Commencer</button><button type="button" class="ck-b doux" id="fo-pause" hidden>Pause</button><button type="button" class="ck-b doux" id="fo-stop" hidden>Terminer</button></div>
   </div>
 </section>
 
@@ -794,7 +810,7 @@ html.th-verre .m-btn2{background:rgba(255,255,255,.06)}
   <div class="sh-h"><div class="grab"></div><div class="sh-t"><h2><span class="ico">⚙️</span>Réglages</h2><button class="close" aria-label="Fermer">×</button></div></div>
   <div class="sh-b">
     <h3>Thème</h3>
-    <div class="seg"><button data-theme="classique">Classique</button><button data-theme="verre">Verre fumé</button><button data-theme="saison">Saison</button></div>
+    <div class="seg"><button data-theme="cockpit">Cockpit</button><button data-theme="classique">Classique</button><button data-theme="verre">Verre fumé</button><button data-theme="saison">Saison</button></div>
     <h3>Ton anniversaire 🎂</h3>
     <p class="sub">Pour que Pousse le fête avec toi.</p>
     <input class="in" type="date" id="anniv" style="max-width:220px">
@@ -804,13 +820,13 @@ html.th-verre .m-btn2{background:rgba(255,255,255,.06)}
       <label>💶 Épargne par mois<span><input class="in" type="number" inputmode="numeric" min="10" max="100000" step="10" id="obj-epargne"> €</span></label>
       <label>😴 Sommeil par nuit<span><input class="in" type="number" inputmode="decimal" min="4" max="12" step="0.5" id="obj-sommeil"> h</span></label>
     </div>
-    <h3>Décor 🏞️</h3>
-    <div class="choix" id="choix-decor"></div>
-    <h3>Écriture ✍️</h3>
-    <div class="choix" id="choix-police"></div>
-    <h3>Tuiles du tableau de bord 🧩</h3>
-    <p class="sub">Change l’ordre avec les flèches, décoche celles que tu ne veux pas voir.</p>
-    <ul class="ordre" id="ordre-tuiles"></ul>
+    <h3 class="pas-ck">Décor 🏞️</h3>
+    <div class="choix pas-ck" id="choix-decor"></div>
+    <h3 class="pas-ck">Écriture ✍️</h3>
+    <div class="choix pas-ck" id="choix-police"></div>
+    <h3 class="pas-ck">Tuiles du tableau de bord 🧩</h3>
+    <p class="sub pas-ck">Change l’ordre avec les flèches, décoche celles que tu ne veux pas voir.</p>
+    <ul class="ordre pas-ck" id="ordre-tuiles"></ul>
     <h3>Icône de l’app 🖼️</h3>
     <div class="choix icones" id="choix-icone"></div>
     <p class="sub" id="icone-aide">L’iPhone ne change l’icône qu’en réinstallant l’app : choisis-en une, puis suis les étapes.</p>
@@ -828,7 +844,7 @@ html.th-verre .m-btn2{background:rgba(255,255,255,.06)}
     <p class="sub" id="maj-info"></p>
     <button class="chip" id="refresh" style="align-self:flex-start">🔄 Actualiser maintenant</button>
     <button class="chip" id="reset-link" style="align-self:flex-start">🔑 Changer mon lien Pousse</button>
-    <button class="chip" data-accueil style="align-self:flex-start">↩ Revenir à l’écran Pousse</button>
+    <button class="chip pas-ck" data-accueil style="align-self:flex-start">↩ Revenir à l’écran Pousse</button>
   </div>
 </section>
 
@@ -1695,12 +1711,12 @@ $$('#quick [data-q]').forEach((b) => b.addEventListener('click', async () => {
 /* ---------- Thème & réglages ---------- */
 function theme(t, garder) {
   const c = document.documentElement.classList; c.remove('th-verre', 'th-saison', 's-hiver', 's-printemps', 's-ete', 's-automne');
-  if (t === 'verre') c.add('th-verre'); if (t === 'saison') c.add('th-saison', saisonClass());
+  if (t === 'verre') c.add('th-verre'); if (t === 'cockpit') c.add('th-verre', 'ck'); if (t === 'saison') c.add('th-saison', saisonClass());
   $$('[data-theme]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.theme === t)));
   if (garder) store.set('pousse-theme', t);
   rendre();
 }
-$$('[data-theme]').forEach((b) => b.addEventListener('click', () => theme(b.dataset.theme, true)));
+$$('[data-theme]').forEach((b) => b.addEventListener('click', () => { const t = b.dataset.theme, a = store.get('pousse-theme', 'classique'); if (t !== a && (t === 'cockpit' || a === 'cockpit')) { store.set('pousse-theme', t); location.reload(); return; } theme(t, true); }));
 $('#anniv').addEventListener('change', (e) => { store.set('pousse-anniv', e.target.value || ''); rendre(); if (fete(new Date()) === 'anniv') bravo('Joyeux anniversaire ! 🎂'); else toast('C’est noté, Pousse s’en souviendra 🎂'); });
 $('#refresh').addEventListener('click', () => { charger(); toast('Actualisation…'); });
 $('#reset-link').addEventListener('click', () => { fermer(); $('#setup').hidden = false; $('#setup-in').value = api(); });
@@ -2227,6 +2243,7 @@ function quitterMaison() {
     const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
     if (Math.abs(dx) < 70 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
     if (e.target.closest && e.target.closest('input,textarea,select,.m-plan.edit,.m-3d')) return;
+    if (document.documentElement.classList.contains('ck')) return;
     if (!surMaison && dx < 0 && e.target.closest('#accueil,#tuiles')) { e.stopPropagation(); versMaison(); }
     else if (surMaison && dx > 0) { e.stopPropagation(); quitterMaison(); }
   }, {capture: true});
@@ -2287,5 +2304,6 @@ if (haConfig()) haConnecter(); else maisonTuile();
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 
 </script>
+<script src="cockpit.js"></script>
 </body>
 </html>
