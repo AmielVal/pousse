@@ -13,6 +13,7 @@ Object.assign(ICONES_M, {
   oeilno: '<path d="M4 4l16 16M9.5 5.900A9 9 0 0 1 12 5.500c6 0 9.5 6.5 9.5 6.500a16 16 0 0 1-3 3.700M6 7.600A16 16 0 0 0 2.5 12S6 18.5 12 18.500a9 9 0 0 0 4-.9"/>',
   chev: '<path d="M9 6l6 6-6 6"/>', mail: '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 8l8 5.500L20 8"/>', livre: '<path d="M12 6.500C10 5 7 4.5 4 5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.500V5c-3-.5-6 0-8 1.500zM12 6.500v13"/>',
   serie: '<path d="M12 3c1 4 5 5.5 5 10.500a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5.3 1.5 1 2.3 2 2.5 0-3-1-5 1-8.500z"/>', poids: '<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8 9a5.5 5.5 0 0 1 8 0l-2.5 2.500h-3z"/>',
+  biere: '<path d="M6 8h10v10a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2zM16 10h2a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2h-2M9.500 11.500v5M12.500 11.500v5M6 8a2.500 2.500 0 0 1 2-4 3.500 3.500 0 0 1 6 0 2.500 2.500 0 0 1 2 4"/>',
   coche: '<circle cx="12" cy="12" r="8.5"/><path d="M8.5 12.200l2.5 2.5 4.5-5"/>', pousse: '<path d="M12 21v-9M12 12C12 8 9 6 4.5 6 4.5 10 7.5 12 12 12zM12 10c0-3.5 3-5.5 7.5-5.500C19.5 8 16.5 10 12 10z"/>',
   haltere: '<path d="M8 12h8M5.5 7.500v9M8 6v12M16 6v12M18.5 7.500v9"/>', cadeau: '<rect x="4" y="10" width="16" height="10" rx="2"/><path d="M3 7h18v3H3zM12 7v13M12 7c-2 0-4.5-.7-4.5-2.400C7.5 2.5 11 3 12 7zM12 7c2 0 4.5-.7 4.5-2.400C16.5 2.5 13 3 12 7z"/>'
 });
@@ -76,6 +77,7 @@ function ckConstruire() {
       <div class="ck-n xl eur" id="ck-tot" style="margin-top:4px">—</div><p class="ck-d" id="ck-tot-s" style="margin:4px 0 12px"></p><div class="ck-g" id="ck-g1"></div><div style="height:10px"></div>${ckPer('ck-p1')}</section>
     <div class="ck-duo"><button type="button" class="ck-c ck-tuile" data-va="forme"><span class="ck-h"><span>Sport</span><span id="ck-sp-p"></span></span><span class="ck-n" id="ck-sp"></span><span class="ck-jauge" style="display:block"><i id="ck-sp-j"></i></span></button>
       <button type="button" class="ck-c ck-tuile" data-va="forme"><span class="ck-h"><span>Sommeil</span><span>7 nuits</span></span><span class="ck-n" id="ck-so"></span><span class="ck-barres" id="ck-so-b"></span></button></div>
+    <section class="ck-c" id="ck-biere"><div class="ck-h"><h2>Bière</h2><button type="button" data-o="biere">Détails</button></div><div class="ck-n" id="ck-bi" style="margin-top:6px"></div><p class="ck-d" id="ck-bi-s" style="margin:4px 0 12px"></p><div class="biere-q" id="ck-bi-q" data-biere-q></div></section>
     <section class="ck-c"><div class="ck-h"><h2>À venir</h2><button type="button" data-o="agenda">Agenda</button></div><ul class="ck-l" id="ck-ag"></ul></section>
     <section class="ck-c"><div class="ck-h"><h2>Tâches</h2><button type="button" data-o="taches">Tout voir</button></div><ul class="ck-l" id="ck-ta"></ul></section>
     <section class="ck-c" id="ck-chambre"></section>
@@ -111,7 +113,7 @@ function ckConstruire() {
   $('#maison').after(nav, pill);
   $('#ck-ecole').append($('#fiche-ecole .sh-b'));
   // Icônes des fiches
-  Object.entries({pousse: 'pousse', finances: 'argent', sport: 'haltere', sante: 'forme', agenda: 'jour', mails: 'mail', taches: 'coche', badges: 'serie', recap: 'moon', ajout: 'plus', journal: 'livre', garderobe: 'edit', reglages: 'reglage'}).forEach(([f, i]) => { const e = $('#fiche-' + f + ' .ico'); if (e) e.innerHTML = icone(i); });
+  Object.entries({pousse: 'pousse', finances: 'argent', sport: 'haltere', sante: 'forme', agenda: 'jour', mails: 'mail', taches: 'coche', badges: 'serie', biere: 'biere', recap: 'moon', ajout: 'plus', journal: 'livre', garderobe: 'edit', reglages: 'reglage'}).forEach(([f, i]) => { const e = $('#fiche-' + f + ' .ico'); if (e) e.innerHTML = icone(i); });
   // Chambre : points de vue de la caméra
   const vues = el(`<div class="ck-vues" aria-label="Point de vue">${[['ensemble', 'Vue d’ensemble'], ['bureau', 'Bureau'], ['lit', 'Lit'], ['tv', 'Télé'], ['imprimante', 'Imprimante']].map(([k, t], i) => `<button type="button" data-vue="${k}" aria-pressed="${!i}">${t}</button>`).join('')}</div>`);
   $('#m-plan').after(vues);
@@ -170,6 +172,11 @@ function ckJour(C, now) {
   $('#ck-so').innerHTML = C.sommeil !== null ? n1(C.sommeil) + ' <small>h / nuit</small>' : '— <small>à noter</small>';
   const nu = nuits(C, 7, now), mx = Math.max(OBJ().sommeil, ...nu.map((x) => x.v));
   $('#ck-so-b').innerHTML = nu.map((x) => `<i class="${!x.v ? 'vide' : x.v >= OBJ().sommeil ? 'on' : ''}" style="height:${x.v ? Math.max(12, x.v / mx * 100) : 10}%"></i>`).join('');
+  // Bière
+  const bi = biereBilan(), bo = !!perso.biere;
+  $('#ck-biere').hidden = perso.cachees.includes('biere');
+  $('#ck-bi').innerHTML = bo ? bi.oui + ` <small>${bi.oui > 1 ? 'jours' : 'jour'} avec au moins une</small>` : '— <small>à démarrer dans Détails</small>';
+  $('#ck-bi-s').textContent = bo ? biereTexte(bi) : 'Choisis ton premier jour.'; $('#ck-bi-q').hidden = !bo; $('#ck-bi-q').style.display = bo ? '' : 'none';
   // Agenda
   const ag = S.agenda.map((e) => { const jo = vrai(e.journee); return {e, jo, d: jo ? jourDe(e.debut) : new Date(e.debut), f: new Date(e.fin || e.debut)}; }).filter((x) => !isNaN(x.d) && (x.jo ? (String(x.e.fin || '').slice(0, 10) > key(now) || key(x.d) >= key(now)) : x.f >= now)).sort((a, b) => a.d - b.d).slice(0, 3);
   liste($('#ck-ag'), ag.map(({e, jo, d}) => { const li = mk('li'); const t = mk('div', 't'); t.append(mk('b', '', e.titre), mk('span', '', maj1(dansJ(d < now && jo ? now : d, now)) + (e.lieu ? ', ' + e.lieu : ''))); li.append(mk('span', 'h', jo ? 'Journée' : d.toLocaleTimeString('fr-BE', {hour: '2-digit', minute: '2-digit'})), t); return li; }), 'Rien de prévu ces 30 prochains jours.');

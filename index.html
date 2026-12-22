@@ -258,6 +258,10 @@ html.fete-nouvelan #accueil::after{background-image:radial-gradient(4px 8px at 8
 .journal button{aspect-ratio:1;border:0;border-radius:8px;cursor:pointer;padding:0;min-width:0}
 .journal button.vide{background:var(--grid)}
 .journal button.auj{outline:2px solid var(--fg);outline-offset:1px}
+.biere-q{display:flex;gap:8px}
+.biere-q button{flex:1;min-height:46px;border:0;border-radius:999px;background:var(--grid);color:var(--fg);font:inherit;font-size:15px;font-weight:600;cursor:pointer}
+.biere-q button[aria-pressed=true]{background:#D08A1E;color:#1B1204}
+.biere-q button.non[aria-pressed=true]{background:#4FB286;color:#06231A}
 .legende{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--muted)}
 .legende i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:4px;vertical-align:-1px}
 .wardrobe{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:10px}
@@ -541,6 +545,7 @@ html.th-verre .m-btn2{background:rgba(255,255,255,.06)}
     <button class="tile" data-open="taches" style="--c:#F07A2E"><span class="tile-h">✅ Tâches</span><span class="tile-v" id="t-taches-v">—</span><span class="tile-s" id="t-taches-s"></span></button>
     <button class="tile" data-open="badges" style="--c:#C9852C"><span class="tile-h">🏆 Badges</span><span class="tile-v" id="t-badges-v">—</span><span class="tile-s" id="t-badges-s"></span></button>
     <button class="tile" data-open="ecole" style="--c:#D9534F"><span class="tile-h">🎓 École <span class="pastille" id="t-ecole-p"></span></span><span class="tile-v" id="t-ecole-v">—</span><span class="tile-s" id="t-ecole-s"></span></button>
+    <button class="tile" data-open="biere" style="--c:#D08A1E"><span class="tile-h">🍺 Bière <span class="pastille" id="t-biere-p"></span></span><span class="tile-v" id="t-biere-v">—</span><span class="tile-s" id="t-biere-s"></span></button>
     <button class="tile" data-open="maison" style="--c:#2BA0B8"><span class="tile-h">🏠 Maison</span><span class="tile-v" id="t-maison-v">—</span><span class="tile-s" id="t-maison-s"></span></button>
     <button class="tile w2" data-open="recap" style="--c:#6C63FF"><span class="tile-h">🌙 Récap</span><span class="tile-v" id="t-recap-v" style="font-size:19px;white-space:normal">—</span><span class="tile-s" id="t-recap-s"></span></button>
     <button class="tile w2 bilan-tile" data-open="bilan" id="t-bilan" hidden><span class="tile-h">🎁 Bilan</span><span class="tile-v" id="t-bilan-v" style="font-size:22px;white-space:normal">Ton année</span><span class="tile-s">Pousse te raconte ton année en 7 écrans</span></button>
@@ -745,6 +750,22 @@ html.th-verre .m-btn2{background:rgba(255,255,255,.06)}
 <section class="sheet" id="fiche-badges" style="--c:#C9852C" aria-label="Séries et badges">
   <div class="sh-h"><div class="grab"></div><div class="sh-t"><h2><span class="ico">🏆</span>Séries et badges</h2><button class="close" aria-label="Fermer">×</button></div></div>
   <div class="sh-b"><div class="streaks" id="series"></div><p class="sub">Badges obtenus : <b id="badges-n">—</b></p><ul class="badges" id="badges"></ul></div>
+</section>
+
+<section class="sheet" id="fiche-biere" style="--c:#D08A1E" aria-label="Bière">
+  <div class="sh-h"><div class="grab"></div><div class="sh-t"><h2><span class="ico">🍺</span>Bière</h2><button class="close" aria-label="Fermer">×</button></div></div>
+  <div class="sh-b">
+    <form class="form" id="f-biere" style="border-top:0;padding-top:0" hidden><p>Tu comptes depuis quand ?</p><label class="wide">Premier jour<input class="in" type="date" name="debut" required></label><button class="btn">Commencer</button><p class="sub" style="font-weight:400">Tous les jours jusqu’à hier seront notés « oui ». Tu pourras corriger chaque jour ensuite.</p></form>
+    <div id="biere-corps" style="display:grid;gap:14px">
+      <div class="kpis"><div class="kpi"><b id="k-biere-oui">—</b><span>jours avec au moins une bière</span></div><div class="kpi"><b id="k-biere-non">—</b><span>jours sans</span></div></div>
+      <h3>Aujourd’hui, au moins une bière ?</h3>
+      <div class="biere-q" data-biere-q></div>
+      <h3>Jour par jour</h3>
+      <div class="journal" id="biere-cal"></div>
+      <div class="legende"><span><i style="background:#D08A1E"></i>Avec</span><span><i style="background:#4FB286"></i>Sans</span><span><i style="background:var(--grid)"></i>Pas répondu</span></div>
+      <p class="cap" id="biere-cap">Touche un jour pour le corriger.</p>
+    </div>
+  </div>
 </section>
 
 <section class="sheet" id="fiche-recap" style="--c:#6C63FF" aria-label="Récap du dimanche">
@@ -984,7 +1005,7 @@ function persoDepuisFeuille() {
   const r = ligneReglages(); if (!r) { if (perso.t) envoyerPerso(); return; }
   try { const p = JSON.parse(r.montant); if ((p.t || 0) > (perso.t || 0)) { perso = fusionPerso(p); store.set('pousse-perso', JSON.stringify(perso)); appliquerPerso(); } else if ((perso.t || 0) > (p.t || 0)) envoyerPerso(); } catch (e) {}
 }
-const TUILES = [['finances', '💶 Finances'], ['sport', '🏃 Sport'], ['sante', '❤️ Santé'], ['agenda', '📅 Agenda'], ['ecole', '🎓 École'], ['mails', '✉️ Mails'], ['taches', '✅ Tâches'], ['badges', '🏆 Badges'], ['maison', '🏠 Maison'], ['recap', '🌙 Récap']];
+const TUILES = [['finances', '💶 Finances'], ['sport', '🏃 Sport'], ['sante', '❤️ Santé'], ['agenda', '📅 Agenda'], ['ecole', '🎓 École'], ['mails', '✉️ Mails'], ['taches', '✅ Tâches'], ['badges', '🏆 Badges'], ['biere', '🍺 Bière'], ['maison', '🏠 Maison'], ['recap', '🌙 Récap']];
 const ordreTuiles = () => { const o = (perso.tuiles || []).filter((id) => TUILES.some((t) => t[0] === id)); TUILES.forEach((t) => { if (!o.includes(t[0])) o.push(t[0]); }); return o; };
 const DECORS = [['jardin', 'Jardin', '🌳'], ['plage', 'Plage', '🏖️'], ['montagne', 'Montagne', '🏔️'], ['ville', 'Ville', '🌃'], ['espace', 'Espace', '🚀']];
 const POLICES = [['elegante', 'Élégante', "'New York','Iowan Old Style',Georgia,serif"], ['ronde', 'Ronde', "ui-rounded,'SF Pro Rounded','Arial Rounded MT Bold',system-ui,sans-serif"], ['moderne', 'Moderne', "'Avenir Next',Futura,'Helvetica Neue',sans-serif"], ['manuscrite', 'Manuscrite', "'Bradley Hand',Noteworthy,'Segoe Print',cursive"], ['machine', 'Machine à écrire', "'American Typewriter','Courier New',monospace"]];
@@ -1465,7 +1486,49 @@ function rendreEcole(now) {
   ag.forEach((e) => { const q = ecoleQuand(e.d, now); const k = key(e.d); if (k !== last) { last = k; al.append(mk('li', 'day', q.j === 0 ? 'Aujourd’hui' : q.j === 1 ? 'Demain' : e.d.toLocaleDateString('fr-BE', {weekday: 'long', day: 'numeric', month: 'long'}))); } const li = mk('li', 'item'); const h = e.d.getHours() || e.d.getMinutes(); li.append(mk('span', 'time', h ? e.d.toLocaleTimeString('fr-BE', {hour: '2-digit', minute: '2-digit'}) : 'Journée')); const m = mk('div', 'main'); m.append(mk('span', 'title', e.titre)); if (e.cours) m.append(mk('span', 'meta', e.cours)); li.append(m); al.append(li); });
 }
 
+/* ---------- Bière : une réponse par jour (oui / non), gardée avec les réglages synchronisés ---------- */
+const jourPlus = (k, n) => { const d = new Date(k + 'T12:00:00'); d.setDate(d.getDate() + n); return key(d); };
+// debut : premier jour compté ; avant : les jours d'avant cette date valent « oui » ; j : réponses, qui priment
+const biereJour = (k) => { const b = perso.biere; if (!b || k < b.debut) return null; if (k in b.j) return b.j[k]; return k < b.avant ? 1 : null; };
+function biereBilan() {
+  const o = {oui: 0, non: 0, trous: 0, auj: null}, b = perso.biere, t = key(new Date()); if (!b) return o;
+  for (let k = b.debut; k <= t; k = jourPlus(k, 1)) { const v = biereJour(k); if (v === 1) o.oui++; else if (v === 0) o.non++; else if (k < t) o.trous++; }
+  o.auj = biereJour(t); return o;
+}
+function biereNoter(k, v) { const b = perso.biere; if (!b) return; vibrer(12); majPerso({biere: Object.assign({}, b, {j: Object.assign({}, b.j, {[k]: v})})}); }
+const biereTexte = (B) => !perso.biere ? 'À démarrer' : B.trous ? (B.trous > 1 ? B.trous + ' jours à compléter' : '1 jour à compléter') : B.auj === null ? 'À valider aujourd’hui' : 'Aujourd’hui : ' + (B.auj ? 'oui' : 'non');
+function rendreBiere() {
+  const b = perso.biere, B = biereBilan(), t = key(new Date());
+  $('#t-biere-v').textContent = b ? B.oui + ' j' : '—';
+  $('#t-biere-s').textContent = biereTexte(B);
+  $('#t-biere-p').textContent = b && B.auj === null ? '1' : '';
+  $$('[data-biere-q]').forEach((q) => {
+    q.replaceChildren(...[[1, 'Oui', ''], [0, 'Non', 'non']].map(([v, txt, c]) => { const x = mk('button', c, txt); x.type = 'button'; x.setAttribute('aria-pressed', String(B.auj === v)); x.onclick = () => biereNoter(key(new Date()), v); return x; }));
+  });
+  if ($('#fiche-biere').hidden) return;
+  $('#f-biere').hidden = !!b; $('#biere-corps').hidden = !b; $('#biere-corps').style.display = b ? 'grid' : 'none';
+  $('#f-biere [name=debut]').max = t;
+  if (!b) return;
+  $('#k-biere-oui').textContent = B.oui; $('#k-biere-non').textContent = B.non;
+  const box = $('#biere-cal'); box.replaceChildren(mk('span')); ['L', 'M', 'M', 'J', 'V', 'S', 'D'].forEach((l) => box.append(mk('span', 'jl', l)));
+  for (let w = weekKey(t); w >= weekKey(b.debut); w = jourPlus(w, -7)) {
+    box.append(mk('span', 'jw', new Date(w + 'T12:00:00').toLocaleDateString('fr-BE', {day: 'numeric', month: 'short'})));
+    for (let i = 0; i < 7; i++) {
+      const k = jourPlus(w, i), x = mk('button', 'vide'), v = biereJour(k); x.type = 'button';
+      if (k > t || k < b.debut) { x.style.opacity = '.35'; x.disabled = true; box.append(x); continue; }
+      const nom = new Date(k + 'T12:00:00').toLocaleDateString('fr-BE', {weekday: 'long', day: 'numeric', month: 'long'});
+      if (v !== null) { x.className = ''; x.style.background = v ? '#D08A1E' : '#4FB286'; }
+      if (k === t) x.classList.add('auj');
+      x.setAttribute('aria-label', nom + ' : ' + (v === null ? 'pas répondu' : v ? 'oui' : 'non'));
+      x.onclick = () => { const n = v === 1 ? 0 : 1; biereNoter(k, n); $('#biere-cap').textContent = nom + ' : ' + (n ? 'oui' : 'non'); };
+      box.append(x);
+    }
+  }
+}
+$('#f-biere').addEventListener('submit', (e) => { e.preventDefault(); const d = new FormData(e.target).get('debut'), t = key(new Date()); if (!d || d > t) return; majPerso({biere: {debut: d, avant: t, j: {}}}); });
+
 function rendre() {
+  rendreBiere();
   const now = new Date();
   const C = calc(now);
   const cl = document.documentElement.classList;
