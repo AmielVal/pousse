@@ -23,7 +23,9 @@ export function creerChambre(el, opts = {}) {
   controls.enableDamping = true; controls.dampingFactor = 0.08; controls.enablePan = false;
   controls.minDistance = 4.5; controls.maxDistance = 13; controls.minPolarAngle = 0.35; controls.maxPolarAngle = 1.22;
   controls.target.set(0, 0.7, 0);
-  const VUE = new THREE.Vector3(4.9, 5.5, 6.3);
+  const ck = document.documentElement.classList.contains('ck'), CADRE = ck ? 0.85 : 0.7; // un peu de recul dans le thème Cockpit
+  const VUE = new THREE.Vector3(4.9, 5.5, 6.3).multiplyScalar(ck ? 1.13 : 1);
+  controls.target.set(0, CADRE, 0);
   camera.position.copy(VUE);
 
   // Matières « cartoon » (3 tons)
@@ -244,10 +246,22 @@ export function creerChambre(el, opts = {}) {
     E.echo = !!etat.echoParle;
   }
 
+  // --- Points de vue : la caméra glisse d'un coin à l'autre
+  const VUES = {ensemble: [VUE.toArray(), [0, CADRE, 0]], bureau: [[0.5, 2.5, 2.3], [-1.4, 0.95, -1.35]], lit: [[-1.1, 3.2, 3.1], [1.2, 0.5, -0.6]], tv: [[1.05, 1.75, 1.0], [-2.2, 1.25, 0.25]], imprimante: [[0.55, 2.5, -1.7], [1.9, 0.75, 1.4]]};
+  let trajet = null;
+  function aller(nom) {
+    const v = VUES[nom]; if (!v) return;
+    controls.minDistance = nom === 'ensemble' ? 4.5 : 2;
+    const court = window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches;
+    trajet = {t: performance.now(), ms: court ? 1 : 900, p0: camera.position.clone(), c0: controls.target.clone(), p1: new THREE.Vector3(...v[0]), c1: new THREE.Vector3(...v[1])};
+  }
+  controls.addEventListener('start', () => { trajet = null; });
+
   // --- Boucle d'animation
   let actif = true, t0 = performance.now(), dirty = true;
   function anim(now) {
     const dt = Math.min(0.05, (now - t0) / 1000); t0 = now;
+    if (trajet) { const k = Math.min(1, (now - trajet.t) / trajet.ms), e = 1 - Math.pow(1 - k, 3); camera.position.lerpVectors(trajet.p0, trajet.p1, e); controls.target.lerpVectors(trajet.c0, trajet.c1, e); if (k >= 1) trajet = null; }
     controls.update(); coupes();
     Object.values(spots).forEach((s) => { const c = s.cible || {i: 0, c: 0, t: 0}; s.l.intensity += (c.i - s.l.intensity) * 0.15; s.cone.material.opacity += (c.c - s.cone.material.opacity) * 0.15; s.tache.material.opacity += (c.t - s.tache.material.opacity) * 0.15; });
     const ne = E.neon || {i: 0, o: 0}, pulse = 1 + Math.sin(now / 900) * 0.08;
@@ -290,7 +304,8 @@ export function creerChambre(el, opts = {}) {
     maj,
     pause() { if (actif) { actif = false; renderer.setAnimationLoop(null); } },
     reprendre() { if (!actif) { actif = true; t0 = performance.now(); renderer.setAnimationLoop(anim); } },
-    recentrer() { camera.position.copy(VUE); controls.target.set(0, 0.7, 0); },
+    recentrer() { this.aller('ensemble'); },
+    aller,
     vue(pos, cible) { camera.position.set(...pos); if (cible) controls.target.set(...cible); },
     detruire() { renderer.setAnimationLoop(null); ro.disconnect(); renderer.dispose(); el.replaceChildren(); }
   };
